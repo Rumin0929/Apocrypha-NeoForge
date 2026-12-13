@@ -22,21 +22,21 @@ public enum RainFireAndBrimstone {
     SODOM_FIRE_AND_BRIMSTONE(12,4,7,11);
 
     RainFireAndBrimstone(double selectRadius, int selectCountOrigin, int selectCountBound, float damage) {
-        this.SELECT_RADIUS = selectRadius;
-        this.SELECT_COUNT_ORIGIN = selectCountOrigin;
-        this.SELECT_COUNT_BOUND = selectCountBound;
-        this.DAMAGE = damage;
+        this.selectRadius = selectRadius;
+        this.selectCountOrigin = selectCountOrigin;
+        this.selectCountBound = selectCountBound;
+        this.damage = damage;
     }
 
-    private final double SELECT_RADIUS;
-    private final int SELECT_COUNT_ORIGIN;
-    private final int SELECT_COUNT_BOUND;
-    private final float DAMAGE;
+    private final double selectRadius;
+    private final int selectCountOrigin;
+    private final int selectCountBound;
+    private final float damage;
 
     public List<BlockPos> selectTarget(ServerLevel serverLevel, Player player) {
         List<BlockPos> blockPosList = new ArrayList<>();
-        int count = player.getRandom().nextInt(SELECT_COUNT_ORIGIN, SELECT_COUNT_BOUND);
-        List<Mob> mobs = serverLevel.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(SELECT_RADIUS));
+        int count = player.getRandom().nextInt(selectCountOrigin, selectCountBound);
+        List<Mob> mobs = serverLevel.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(selectRadius));
         int size = mobs.size();
         if (size < count) {
             count = size;
@@ -77,7 +77,7 @@ public enum RainFireAndBrimstone {
 
         List<Mob> mobs = serverLevel.getEntitiesOfClass(Mob.class, column);
         for (Mob mob : mobs) {
-            mob.hurtServer(serverLevel, new DamageSource(type, player), DAMAGE);
+            mob.hurtServer(serverLevel, new DamageSource(type, player), damage);
         }
 
         for (int i = 0; i < 8; i++) {

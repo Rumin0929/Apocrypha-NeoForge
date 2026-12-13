@@ -11,15 +11,15 @@ public enum LookedAtMob {
     LOVERS_CARD(12),
     ECHO_STAFF(30);
 
-    private final double FIND_RADIUS;
+    private final double findRadius;
 
     LookedAtMob(double FIND_RADIUS) {
-        this.FIND_RADIUS = FIND_RADIUS;
+        this.findRadius = FIND_RADIUS;
     }
 
     public Mob findMob(ServerPlayer serverPlayer) {
         ServerLevel serverLevel = serverPlayer.level();
-        List<Mob> nearbyMobs = serverLevel.getEntitiesOfClass(Mob.class, serverPlayer.getBoundingBox().inflate(FIND_RADIUS));
+        List<Mob> nearbyMobs = serverLevel.getEntitiesOfClass(Mob.class, serverPlayer.getBoundingBox().inflate(findRadius));
 
         Vec3 lookDirection = serverPlayer.getLookAngle();
         Vec3 eyePosition = serverPlayer.getEyePosition();
