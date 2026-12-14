@@ -61,6 +61,7 @@
   "item.apocrypha.sculk_zombie_spawn_egg": "Sculk Zombie Spawn Egg",
   "item.apocrypha.sculk_skeleton_spawn_egg": "Sculk Skeleton Spawn Egg",
   "item.apocrypha.echo_spider_spawn_egg": "Echo Spider Spawn Egg",
+  "item.apocrypha.shriek_spider_spawn_egg": "Shriek Spider Spawn Egg",
 
   "block.apocrypha.silver_block": "Block of Silver",
   "block.apocrypha.silver_ore": "Silver Ore",
@@ -82,6 +83,7 @@
   "entity.apocrypha.sculk_zombie": "Sculk Zombie",
   "entity.apocrypha.sculk_skeleton": "Sculk Skeleton",
   "entity.apocrypha.echo_spider": "Echo Spider",
+  "entity.apocrypha.shriek_spider": "Shriek Spider",
 
   "enchantment.apocrypha.fool_upright": "The Fool",
 

@@ -1,9 +1,6 @@
 package com.rumin.apocrypha;
 
-import com.rumin.apocrypha.client.BloodsuckingZombieRenderer;
-import com.rumin.apocrypha.client.EchoSpiderRenderer;
-import com.rumin.apocrypha.client.SculkSkeletonRenderer;
-import com.rumin.apocrypha.client.SculkZombieRenderer;
+import com.rumin.apocrypha.client.*;
 import com.rumin.apocrypha.entity.ModEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.VexRenderer;
@@ -32,6 +29,7 @@ public class ApocryphaClient {
         ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_ZOMBIE, SculkZombieRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_SKELETON, SculkSkeletonRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.ECHO_SPIDER, EchoSpiderRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntities.SHRIEK_SPIDER, ShriekSpiderRenderer::new);
     }
 
     public ApocryphaClient(IEventBus modEventBus, ModContainer container) {

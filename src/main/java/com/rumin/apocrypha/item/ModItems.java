@@ -136,6 +136,8 @@ public class ModItems {
             p->new SpawnEggItem(p.spawns(ModEntities.SCULK_SKELETON.get())));
     public static final DeferredItem<Item> ECHO_SPIDER_SPAWN_EGG =ITEMS.registerItem("echo_spider_spawn_egg",
             p->new SpawnEggItem(p.spawns(ModEntities.ECHO_SPIDER.get())));
+    public static final DeferredItem<Item> SHRIEK_SPIDER_SPAWN_EGG =ITEMS.registerItem("shriek_spider_spawn_egg",
+            p->new SpawnEggItem(p.spawns(ModEntities.SHRIEK_SPIDER.get())));
 
 
     //    圣遗物

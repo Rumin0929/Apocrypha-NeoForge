@@ -146,6 +146,7 @@ public class Apocrypha {
             event.accept(ModItems.SCULK_ZOMBIE_SPAWN_EGG);
             event.accept(ModItems.SCULK_SKELETON_SPAWN_EGG);
             event.accept(ModItems.ECHO_SPIDER_SPAWN_EGG);
+            event.accept(ModItems.SHRIEK_SPIDER_SPAWN_EGG);
         }
     }
 

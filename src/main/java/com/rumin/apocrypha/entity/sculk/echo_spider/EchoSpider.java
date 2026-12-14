@@ -1,0 +1,40 @@
+package com.rumin.apocrypha.entity.sculk.echo_spider;
+
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.monster.spider.Spider;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+public class EchoSpider extends Spider {
+    public EchoSpider(EntityType<? extends Spider> type, Level level) {
+        super(type, level);
+    }
+
+    private EchoSpiderSonicGoal sonicGoal;
+
+    @Override
+    protected void registerGoals() {
+        this.sonicGoal = new EchoSpiderSonicGoal(this);
+
+        this.goalSelector.addGoal(0, new FloatGoal(this));
+        this.goalSelector.addGoal(1, this.sonicGoal);
+        this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.0, false));
+        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
+        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
+        this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
+
+        this.targetSelector.addGoal(1, new EchoSpiderTargetGoal(this));
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float amount) {
+        boolean hurt = super.hurtServer(serverLevel, damageSource, amount);
+        if (hurt && this.sonicGoal != null) {
+            this.sonicGoal.interruptCharge();
+        }
+        return hurt;
+    }
+}

@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.entity.sculk;
+package com.rumin.apocrypha.entity.sculk.echo_spider;
 
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.Mob;

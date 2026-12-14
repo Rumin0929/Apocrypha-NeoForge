@@ -61,6 +61,7 @@
   "item.apocrypha.sculk_zombie_spawn_egg": "幽匿僵尸刷怪蛋",
   "item.apocrypha.sculk_skeleton_spawn_egg": "幽骸刷怪蛋",
   "item.apocrypha.echo_spider_spawn_egg": "回响蜘蛛刷怪蛋",
+  "item.apocrypha.shriek_spider_spawn_egg": "尖啸蜘蛛刷怪蛋",
 
 
   "block.apocrypha.silver_block":"银块",
@@ -83,6 +84,7 @@
   "entity.apocrypha.sculk_zombie": "幽匿僵尸",
   "entity.apocrypha.sculk_skeleton": "幽骸",
   "entity.apocrypha.echo_spider": "回响蜘蛛",
+  "entity.apocrypha.shriek_spider": "尖啸蜘蛛",
 
   "enchantment.apocrypha.fool_upright": "愚者",
 
