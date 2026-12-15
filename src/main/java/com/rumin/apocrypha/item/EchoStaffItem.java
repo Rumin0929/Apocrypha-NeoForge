@@ -2,6 +2,7 @@ package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.util.CurrentExperiencePoints;
 import com.rumin.apocrypha.util.functions.LookedAtMob;
+import com.rumin.apocrypha.util.functions.SonicBoom;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
@@ -67,42 +68,29 @@ public class EchoStaffItem extends Item {
         LookedAtMob lookedAtMob = LookedAtMob.ECHO_STAFF;
         Mob target = lookedAtMob.findMob(serverPlayer);
         if (target == null) return stack;
-        serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);
 
         if (target.getType().equals(EntityTypes.WARDEN)) {
-            level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 1.0F, 1.0F);
             serverPlayer.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0));
+            level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 1.0F, 1.0F);
+
+            serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);
             return stack;
         }
 
-        target.hurtServer((ServerLevel) level, level.damageSources().sonicBoom(serverPlayer), 7);
+        SonicBoom sonicBoom = new SonicBoom();
+        sonicBoom.hurt((ServerLevel) level, serverPlayer, target, 7);
+
 
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, target.getBoundingBox().inflate(4));
         for (Mob mob : mobs) {
-            double knockbackVertical = 0.5 * (1 - mob.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
-            double knockbackHorizonal = 3.5 * (1 - mob.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
-
-            Vec3 direction = mob.getBoundingBox().getCenter().subtract(serverPlayer.getEyePosition());
-            if (direction.lengthSqr() < 1.0E-4) continue;
-            direction = direction.normalize();
-            mob.push(direction.x * knockbackHorizonal, direction.y * knockbackVertical, direction.z * knockbackHorizonal);
+            sonicBoom.push(serverPlayer, mob, 0.5, 3.5);
         }
 
+        sonicBoom.sendParticles((ServerLevel) level, serverPlayer, target);
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.0F, 1.0F);
-        sendParticles((ServerLevel) level, serverPlayer, target);
 
+        serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);
         stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());
         return stack;
-    }
-
-    private static void sendParticles(ServerLevel serverLevel, ServerPlayer serverPlayer, Mob target) {
-        Vec3 source = serverPlayer.getEyePosition();
-        Vec3 direction = target.getBoundingBox().getCenter().subtract(source).normalize();
-        int distance = Mth.floor(target.getBoundingBox().getCenter().subtract(source).length()) + 7;
-
-        for (int i = 1; i < distance; i++) {
-            Vec3 position = source.add(direction.scale(i));
-            serverLevel.sendParticles(ParticleTypes.SONIC_BOOM, position.x, position.y, position.z, 1, 0, 0, 0, 0);
-        }
     }
 }

@@ -52,15 +52,16 @@ public class SodomFireAndBrimstoneItem extends Item {
         if (level.isClientSide()) return stack;
         if (CurrentExperiencePoints.get(player) < EXPERIENCE_COST) return stack;
 
-        player.giveExperiencePoints(-EXPERIENCE_COST);
+
         level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSoundEvents.FIRE_AND_BRIMSTONE, SoundSource.PLAYERS, 1.0F, 1.0F);
         ServerLevel serverLevel = (ServerLevel) level;
-        RainFireAndBrimstone rainFireAndBrimstone =RainFireAndBrimstone.SODOM_FIRE_AND_BRIMSTONE;
+        RainFireAndBrimstone rainFireAndBrimstone = RainFireAndBrimstone.SODOM_FIRE_AND_BRIMSTONE;
         List<BlockPos> blockPosList = rainFireAndBrimstone.selectTarget(serverLevel, player);
         for (BlockPos blockPos : blockPosList) {
             rainFireAndBrimstone.destroyTarget(blockPos, serverLevel, player);
         }
 
+        player.giveExperiencePoints(-EXPERIENCE_COST);
         return stack;
     }
 }

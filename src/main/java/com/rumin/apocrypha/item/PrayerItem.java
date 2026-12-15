@@ -45,8 +45,9 @@ public class PrayerItem extends Item {
     @Override
     public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remainingTicks) {
         if (!(entity instanceof Player player)) return false;
-        int heldTicks = getUseDuration(stack, player) - remainingTicks;
         if (level.isClientSide()) return false;
+
+        int heldTicks = getUseDuration(stack, player) - remainingTicks;
         if (CurrentExperiencePoints.get(player) == 0) return false;
         if (CurrentExperiencePoints.get(player) < heldTicks / 3) {
             heldTicks = CurrentExperiencePoints.get(player) * 3;
@@ -62,9 +63,10 @@ public class PrayerItem extends Item {
                 mob.addEffect(new MobEffectInstance(MobEffects.WITHER, heldTicks, 2));
             }
         }
-        player.giveExperiencePoints(-(heldTicks / 3));
         level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.0F);
 
+
+        player.giveExperiencePoints(-(heldTicks / 3));
         return true;
     }
 }

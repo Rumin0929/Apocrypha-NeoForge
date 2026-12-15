@@ -1,5 +1,6 @@
 package com.rumin.apocrypha.entity.sculk.echo_spider;
 
+import com.rumin.apocrypha.util.functions.SonicBoom;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -159,27 +160,14 @@ public class EchoSpiderSonicGoal extends Goal {
 
         if (!(this.mob.level() instanceof ServerLevel serverLevel)) return;
 
-        Vec3 source = this.mob.getEyePosition();
-        Vec3 delta = player.getEyePosition().subtract(source);
-        double distance = delta.length();
-        if (distance < 1.0E-4) return;
-        Vec3 direction = delta.normalize();
-
-        int steps = Mth.floor(distance) + 7;
-        for (int i = 1; i < steps; i++) {
-            Vec3 position = source.add(direction.scale(i));
-            serverLevel.sendParticles(ParticleTypes.SONIC_BOOM, position.x, position.y, position.z, 1, 0.0, 0.0, 0.0, 0.0);
-        }
+        SonicBoom sonicBoom = new SonicBoom();
+        sonicBoom.sendParticles(serverLevel, this.mob, player);
         this.mob.playSound(SoundEvents.WARDEN_SONIC_BOOM, 3.0F, 1.0F);
 
-        if (distance > MAX_ATTACK_RANGE) return;
+        if (this.mob.distanceTo(player) > MAX_ATTACK_RANGE) return;
 
-        if (player.hurtServer(serverLevel, serverLevel.damageSources().sonicBoom(this.mob), DAMAGE)) {
-            double resist = player.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE);
-            player.push(direction.x * 2.5 * (1.0 - resist),
-                    0.5 * (1.0 - resist),
-                    direction.z * 2.5 * (1.0 - resist));
-        }
+        sonicBoom.hurt(serverLevel, this.mob, player, DAMAGE);
+        sonicBoom.push(this.mob, player, 0.5, 2.5);
     }
 
     private void beginCharge() {

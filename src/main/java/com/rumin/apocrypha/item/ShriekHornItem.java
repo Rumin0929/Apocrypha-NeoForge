@@ -1,6 +1,7 @@
 package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.util.CurrentExperiencePoints;
+import com.rumin.apocrypha.util.functions.SonicBoom;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,22 +51,17 @@ public class ShriekHornItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (!(user instanceof ServerPlayer serverPlayer)) return stack;
-        if (level.isClientSide()) return stack;
+        if (!(level instanceof ServerLevel serverLevel)) return stack;
         if (CurrentExperiencePoints.get(serverPlayer) < EXPERIENCE_COST) return stack;
 
+        SonicBoom sonicBoom = new SonicBoom();
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, serverPlayer.getBoundingBox().inflate(5));
         for (Mob mob : mobs) {
-            mob.hurtServer((ServerLevel) level, level.damageSources().sonicBoom(serverPlayer), 3);
-
-            double knockbackVertical = 0.3 * (1 - mob.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
-            double knockbackHorizonal = 4 * (1 - mob.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
-            Vec3 direction = mob.getBoundingBox().getCenter().subtract(serverPlayer.getBoundingBox().getCenter());
-            if (direction.lengthSqr() < 1.0E-4) continue;
-            direction = direction.normalize();
-            mob.push(direction.x * knockbackHorizonal, direction.y * knockbackVertical, direction.z * knockbackHorizonal);
+            sonicBoom.hurt(serverLevel, serverPlayer, mob, 3);
+            sonicBoom.push(serverPlayer, mob, 0.3, 4);
         }
 
-        sendParticles((ServerLevel) level, serverPlayer);
+        sendParticles(serverLevel, serverPlayer);
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 1.0F, 1.0F);
 
         serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);
