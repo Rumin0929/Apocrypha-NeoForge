@@ -41,26 +41,26 @@ public class ModEntities {
                     .fireImmune()
                     .sized(0.4F, 0.8F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
-    public static final DeferredHolder<EntityType<?>,EntityType<SculkZombie>> SCULK_ZOMBIE =
-            ENTITIES.register("sculk_zombie",id->EntityType.Builder
-                    .of(SculkZombie::new,MobCategory.MONSTER)
-                    .sized(0.6F,1.95F)
-                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
-    public static final DeferredHolder<EntityType<?>,EntityType<SculkSkeleton>> SCULK_SKELETON =
-            ENTITIES.register("sculk_skeleton",id->EntityType.Builder
-                    .of(SculkSkeleton::new,MobCategory.MONSTER)
-                    .sized(0.6F,1.99F)
-                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
-    public static final DeferredHolder<EntityType<?>,EntityType<EchoSpider>> ECHO_SPIDER =
-            ENTITIES.register("echo_spider",id->EntityType.Builder
-                    .of(EchoSpider::new,MobCategory.MONSTER)
-                    .sized(1.4F,0.9F)
-                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
-    public static final DeferredHolder<EntityType<?>,EntityType<ShriekSpider>> SHRIEK_SPIDER =
-            ENTITIES.register("shriek_spider",id->EntityType.Builder
-                    .of(ShriekSpider::new,MobCategory.MONSTER)
-                    .sized(1.4F,0.9F)
-                    .build(ResourceKey.create(Registries.ENTITY_TYPE,id)));
+    public static final DeferredHolder<EntityType<?>, EntityType<SculkZombie>> SCULK_ZOMBIE =
+            ENTITIES.register("sculk_zombie", id -> EntityType.Builder
+                    .of(SculkZombie::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    public static final DeferredHolder<EntityType<?>, EntityType<SculkSkeleton>> SCULK_SKELETON =
+            ENTITIES.register("sculk_skeleton", id -> EntityType.Builder
+                    .of(SculkSkeleton::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.99F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    public static final DeferredHolder<EntityType<?>, EntityType<EchoSpider>> ECHO_SPIDER =
+            ENTITIES.register("echo_spider", id -> EntityType.Builder
+                    .of(EchoSpider::new, MobCategory.MONSTER)
+                    .sized(1.4F, 0.9F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    public static final DeferredHolder<EntityType<?>, EntityType<ShriekSpider>> SHRIEK_SPIDER =
+            ENTITIES.register("shriek_spider", id -> EntityType.Builder
+                    .of(ShriekSpider::new, MobCategory.MONSTER)
+                    .sized(1.4F, 0.9F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
 
 
     public static void register(IEventBus bus) {
@@ -73,24 +73,25 @@ public class ModEntities {
                 .add(Attributes.ATTACK_DAMAGE, 4)
                 .build());
         event.put(MINION_VEX.get(), Vex.createAttributes().build());
-        event.put(SCULK_ZOMBIE.get(),Zombie.createAttributes()
-                .add(Attributes.ATTACK_DAMAGE,5)
-                .add(Attributes.MAX_HEALTH,28)
-                .add(Attributes.ARMOR,8)
+        event.put(SCULK_ZOMBIE.get(), Zombie.createAttributes()
+                .add(Attributes.ATTACK_DAMAGE, 5)
+                .add(Attributes.MAX_HEALTH, 28)
+                .add(Attributes.ARMOR, 8)
                 .build());
         event.put(SCULK_SKELETON.get(), Skeleton.createAttributes()
-                .add(Attributes.ATTACK_DAMAGE,5)
-                .add(Attributes.ARMOR,2)
+                .add(Attributes.ATTACK_DAMAGE, 5)
+                .add(Attributes.ARMOR, 2)
                 .build());
         event.put(ECHO_SPIDER.get(), Spider.createAttributes()
-                .add(Attributes.MAX_HEALTH,18)
-                .add(Attributes.ARMOR,4)
-                .add(Attributes.MOVEMENT_SPEED,0.4F)
+                .add(Attributes.MAX_HEALTH, 18)
+                .add(Attributes.ARMOR, 4)
+                .add(Attributes.MOVEMENT_SPEED, 0.4F)
                 .build());
-        event.put(SHRIEK_SPIDER.get(),Spider.createAttributes()
-                .add(Attributes.ARMOR,8)
-                .add(Attributes.MOVEMENT_SPEED,0.4F)
-                .add(Attributes.ATTACK_DAMAGE,0)
+        event.put(SHRIEK_SPIDER.get(), Spider.createAttributes()
+                .add(Attributes.ATTACK_DAMAGE, 0)
+                .add(Attributes.MAX_HEALTH, 24)
+                .add(Attributes.ARMOR, 8)
+                .add(Attributes.MOVEMENT_SPEED, 0.4F)
                 .build());
     }
 

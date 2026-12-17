@@ -179,5 +179,6 @@ public class ShriekSpiderCurseGoal extends Goal {
         if (!(player instanceof ServerPlayer serverPlayer)) return;
         serverPlayer.addEffect(new MobEffectInstance(MobEffects.DARKNESS, CURSE_TICKS, 0));
         serverPlayer.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, CURSE_TICKS, 1));
+        serverPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, CURSE_TICKS, 0));
     }
 }

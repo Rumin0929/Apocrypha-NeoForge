@@ -132,12 +132,12 @@ public class ModItems {
             p -> new SpawnEggItem(p.spawns(ModEntities.BLOODSUCKING_ZOMBIE.get())));
     public static final DeferredItem<Item> SCULK_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("sculk_zombie_spawn_egg",
             p -> new SpawnEggItem(p.spawns(ModEntities.SCULK_ZOMBIE.get())));
-    public static final DeferredItem<Item> SCULK_SKELETON_SPAWN_EGG =ITEMS.registerItem("sculk_skeleton_spawn_egg",
-            p->new SpawnEggItem(p.spawns(ModEntities.SCULK_SKELETON.get())));
-    public static final DeferredItem<Item> ECHO_SPIDER_SPAWN_EGG =ITEMS.registerItem("echo_spider_spawn_egg",
-            p->new SpawnEggItem(p.spawns(ModEntities.ECHO_SPIDER.get())));
-    public static final DeferredItem<Item> SHRIEK_SPIDER_SPAWN_EGG =ITEMS.registerItem("shriek_spider_spawn_egg",
-            p->new SpawnEggItem(p.spawns(ModEntities.SHRIEK_SPIDER.get())));
+    public static final DeferredItem<Item> SCULK_SKELETON_SPAWN_EGG = ITEMS.registerItem("sculk_skeleton_spawn_egg",
+            p -> new SpawnEggItem(p.spawns(ModEntities.SCULK_SKELETON.get())));
+    public static final DeferredItem<Item> ECHO_SPIDER_SPAWN_EGG = ITEMS.registerItem("echo_spider_spawn_egg",
+            p -> new SpawnEggItem(p.spawns(ModEntities.ECHO_SPIDER.get())));
+    public static final DeferredItem<Item> SHRIEK_SPIDER_SPAWN_EGG = ITEMS.registerItem("shriek_spider_spawn_egg",
+            p -> new SpawnEggItem(p.spawns(ModEntities.SHRIEK_SPIDER.get())));
 
 
     //    圣遗物
@@ -164,6 +164,9 @@ public class ModItems {
     public static final DeferredItem<Item> SHRIEK_HORN = ITEMS.registerItem("shriek_horn",
             ShriekHornItem::new,
             props -> props.durability(350).useCooldown(2.0F));
+    public static final DeferredItem<Item> SEVERED_STRING_ECHO = ITEMS.registerItem("severed_string_echo",
+            SeveredStringEcho::new,
+            props -> props.durability(350).component(DataComponents.USE_EFFECTS, new UseEffects(false, true, 0.5F)).useCooldown(0.2F));
 
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);

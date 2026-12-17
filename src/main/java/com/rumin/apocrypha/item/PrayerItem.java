@@ -46,9 +46,9 @@ public class PrayerItem extends Item {
     public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remainingTicks) {
         if (!(entity instanceof Player player)) return false;
         if (level.isClientSide()) return false;
+        if (CurrentExperiencePoints.get(player) == 0) return false;
 
         int heldTicks = getUseDuration(stack, player) - remainingTicks;
-        if (CurrentExperiencePoints.get(player) == 0) return false;
         if (CurrentExperiencePoints.get(player) < heldTicks / 3) {
             heldTicks = CurrentExperiencePoints.get(player) * 3;
         }
