@@ -11,14 +11,14 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
 public class FriendlyMonster {
     private static final float PLAY_SOUND_CHANCE = 0.1F;
-    private static final String PREFIX ="apocrypha:lovers_card_";
+    private static final String PREFIX = "apocrypha:lovers_card_";
 
-    public static String getTargetClass (ServerPlayer serverPlayer){
-        for (String tag :serverPlayer.entityTags()){
-            if (tag.startsWith(PREFIX)){
+    public static String getTargetClass(ServerPlayer serverPlayer) {
+        for (String tag : serverPlayer.entityTags()) {
+            if (tag.startsWith(PREFIX)) {
                 try {
                     return tag.substring(PREFIX.length());
-                }catch (NumberFormatException e){
+                } catch (NumberFormatException e) {
                     return null;
                 }
             }
@@ -31,8 +31,8 @@ public class FriendlyMonster {
         if (event.getEntity().level().isClientSide()) return;
         if (!(event.getNewAboutToBeSetTarget() instanceof ServerPlayer serverPlayer)) return;
 
-        String targetClass =getTargetClass(serverPlayer);
-        if (targetClass==null)return;
+        String targetClass = getTargetClass(serverPlayer);
+        if (targetClass == null) return;
         if (!event.getEntity().getClass().getSimpleName().equals(targetClass)) return;
         event.setNewAboutToBeSetTarget(null);
 
@@ -44,7 +44,7 @@ public class FriendlyMonster {
         );
     }
 
-    public static void deathClearTag(ServerPlayer serverPlayer){
-        serverPlayer.entityTags().removeIf(tag->tag.startsWith(PREFIX));
+    public static void deathClearTag(ServerPlayer serverPlayer) {
+        serverPlayer.entityTags().removeIf(tag -> tag.startsWith(PREFIX));
     }
 }

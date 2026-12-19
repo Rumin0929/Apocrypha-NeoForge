@@ -64,6 +64,14 @@ public class ApocryphaMobEffects {
     public static final DeferredHolder<MobEffect, MobEffect> FANG_TARGET =
             EFFECTS.register("fang_target", () -> new MobEffect(MobEffectCategory.NEUTRAL, 338482) {
             });
+    public static final DeferredHolder<MobEffect, MobEffect> LION_HEART =
+            EFFECTS.register("lion_heart", () -> new LionHeartEffect(MobEffectCategory.BENEFICIAL, 16752172) {
+                {
+                    addAttributeModifier(Attributes.KNOCKBACK_RESISTANCE,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.lion_heart"),
+                            0.8, AttributeModifier.Operation.ADD_VALUE);
+                }
+            });
 
 
     //  圣遗物

@@ -12,7 +12,7 @@ import net.minecraft.world.item.consume_effects.ClearAllStatusEffectsConsumeEffe
 import java.util.List;
 
 public class ModConsumables {
-//    塔罗牌
+    //    塔罗牌
     public static final Consumable FOOL_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ClearAllStatusEffectsConsumeEffect()
@@ -46,9 +46,7 @@ public class ModConsumables {
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
                             List.of(
-                                    new MobEffectInstance(MobEffects.STRENGTH, 400, 2),
-                                    new MobEffectInstance(MobEffects.HASTE, 2400, 0),
-                                    new MobEffectInstance(MobEffects.SPEED, 2400, 0)
+                                    new MobEffectInstance(ApocryphaMobEffects.LION_HEART, 180 * 20, 0)
                             )
                     )).build();
 
@@ -93,7 +91,7 @@ public class ModConsumables {
     public static final Consumable CARD_MOON = ModConsumables.defaultTarot().build();
     public static final Consumable CARD_SUN = ModConsumables.defaultTarot().build();
 
-//    其他消耗道具
+    //    其他消耗道具
     public static final Consumable WHITE_KEY = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
@@ -101,18 +99,18 @@ public class ModConsumables {
                     )
             ).build();
 
-//    食物
+    //    食物
     public static final Consumable OOZING_ROTTEN_FLESH = ModConsumables.defaultFood()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
                             List.of(
                                     new MobEffectInstance(MobEffects.HUNGER, 600, 0),
                                     new MobEffectInstance(ApocryphaMobEffects.BLOODLUST, 100, 0)
-                            ),0.8F
+                            ), 0.8F
                     )).build();
 
 
-//    圣遗物
+    //    圣遗物
     public static final Consumable RELIC = ModConsumables.defaultRelic().build();
 
 
