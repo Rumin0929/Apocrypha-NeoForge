@@ -1,6 +1,6 @@
 package com.rumin.apocrypha;
 
-import com.rumin.apocrypha.client.*;
+import com.rumin.apocrypha.client.entity.*;
 import com.rumin.apocrypha.entity.ModEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.VexRenderer;
@@ -24,7 +24,7 @@ public class ApocryphaClient {
             DependentDeferredRegister.createEntityRenderers(Apocrypha.MOD_ID);
 
     static {
-        ENTITY_RENDERERS.registerRenderer(ModEntities.BLOODSUCKING_ZOMBIE,BloodsuckingZombieRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntities.BLOODSUCKING_ZOMBIE, BloodsuckingZombieRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.MINION_VEX,VexRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_ZOMBIE, SculkZombieRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_SKELETON, SculkSkeletonRenderer::new);

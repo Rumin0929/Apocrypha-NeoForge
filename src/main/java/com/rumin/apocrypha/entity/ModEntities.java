@@ -104,6 +104,7 @@ public class ModEntities {
                 .add(Attributes.MAX_HEALTH, 32)
                 .add(Attributes.ARMOR, 12)
                 .add(Attributes.MOVEMENT_SPEED, 0.4F)
+                .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
                 .build());
     }
 

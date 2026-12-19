@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.client;
+package com.rumin.apocrypha.client.entity;
 
 import com.rumin.apocrypha.Apocrypha;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
