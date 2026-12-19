@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.item.relic;
 
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import com.rumin.apocrypha.tag.ModEffectTags;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -35,7 +35,7 @@ public class WaferItem extends Item {
                     }
                 }
 
-                serverPlayer.addEffect(new MobEffectInstance(ApocryphaModEffects.WAFER, -1, 0, false, false, false));
+                serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.WAFER, -1, 0, false, false, false));
                 return result;
             }
         }

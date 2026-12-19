@@ -63,6 +63,7 @@
   "item.apocrypha.sculk_skeleton_spawn_egg": "Sculk Skeleton Spawn Egg",
   "item.apocrypha.echo_spider_spawn_egg": "Echo Spider Spawn Egg",
   "item.apocrypha.shriek_spider_spawn_egg": "Shriek Spider Spawn Egg",
+  "item.apocrypha.fang_spider_spawn_egg": "Fangs Spider Spawn Egg",
 
   "block.apocrypha.silver_block": "Block of Silver",
   "block.apocrypha.silver_ore": "Silver Ore",
@@ -78,6 +79,7 @@
   "effect.apocrypha.hanged_man": "The Hanged Man",
   "effect.apocrypha.bloodlust": "Bloodlust",
   "effect.apocrypha.shechem_curse": "Curse of Shechem",
+  "effect.apocrypha.fang_target": "Fangs Target",
 
   "entity.apocrypha.bloodsucking_zombie": "Bloodsucking Zombie",
   "entity.apocrypha.minion_vex": "Minion Vex",
@@ -85,6 +87,7 @@
   "entity.apocrypha.sculk_skeleton": "Sculk Skeleton",
   "entity.apocrypha.echo_spider": "Echo Spider",
   "entity.apocrypha.shriek_spider": "Shriek Spider",
+  "entity.apocrypha.fang_spider": "Fangs Spider",
 
   "enchantment.apocrypha.fool_upright": "The Fool",
 

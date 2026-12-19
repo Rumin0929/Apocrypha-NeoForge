@@ -2,7 +2,7 @@ package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.attachment.ModAttachments;
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -32,7 +32,7 @@ public class SwordOfShechemItem extends Item {
 
     @Override
     public void hurtEnemy(ItemStack stack, LivingEntity victim, LivingEntity attacker) {
-        if (victim.hasEffect(ApocryphaModEffects.SHECHEM_CURSE)) {
+        if (victim.hasEffect(ApocryphaMobEffects.SHECHEM_CURSE)) {
             if (!attacker.level().isClientSide()) {
                 ServerLevel serverLevel = (ServerLevel) attacker.level();
                 List<Mob> mobs = serverLevel.getEntitiesOfClass(
@@ -64,7 +64,7 @@ public class SwordOfShechemItem extends Item {
         if (event.getHealthDamage() <= 0) return;
         if (!event.getEntity().getMainHandItem().is(ModItems.SWORD_OF_SHECHEM)) return;
         if (!(event.getSource().getEntity() instanceof LivingEntity livingEntity)) return;
-        livingEntity.addEffect(new MobEffectInstance(ApocryphaModEffects.SHECHEM_CURSE, 200, 0));
+        livingEntity.addEffect(new MobEffectInstance(ApocryphaMobEffects.SHECHEM_CURSE, 200, 0));
         livingEntity.setData(ModAttachments.SHECHEM_CURSED, true);
     }
 }

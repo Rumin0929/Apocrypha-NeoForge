@@ -2,7 +2,6 @@ package com.rumin.apocrypha.effect;
 
 import com.rumin.apocrypha.Apocrypha;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
@@ -45,7 +44,7 @@ public class TemperanceEffect extends MobEffect {
     public static void addCumulateDamage(ServerTickEvent.Post event){
         MinecraftServer server=event.getServer();
         for (ServerPlayer serverPlayer:server.getPlayerList().getPlayers()){
-            if (!serverPlayer.hasEffect(ApocryphaModEffects.TEMPERANCE))continue;
+            if (!serverPlayer.hasEffect(ApocryphaMobEffects.TEMPERANCE))continue;
             long hungerTime=TemperanceEffect.getHungerTime(serverPlayer);
             serverPlayer.entityTags().removeIf(tag->tag.startsWith(PREFIX));
             serverPlayer.addTag(PREFIX+(hungerTime+1));
@@ -74,7 +73,7 @@ public class TemperanceEffect extends MobEffect {
     public static void noEat(LivingEntityUseItemEvent.Finish event){
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
         if (!event.getItem().has(DataComponents.FOOD))return;
-        serverPlayer.removeEffect(ApocryphaModEffects.TEMPERANCE);
+        serverPlayer.removeEffect(ApocryphaMobEffects.TEMPERANCE);
     }
 
     @SubscribeEvent
@@ -82,7 +81,7 @@ public class TemperanceEffect extends MobEffect {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
         MobEffectInstance instance =event.getEffectInstance();
         if (instance==null)return;
-        if (instance.getEffect().value()!=ApocryphaModEffects.TEMPERANCE.get())return;
+        if (instance.getEffect().value()!= ApocryphaMobEffects.TEMPERANCE.get())return;
         TemperanceEffect.clearModifier(serverPlayer);
     }
 
@@ -91,7 +90,7 @@ public class TemperanceEffect extends MobEffect {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
         MobEffectInstance instance =event.getEffectInstance();
         if (instance==null)return;
-        if (instance.getEffect().value()!=ApocryphaModEffects.TEMPERANCE.get())return;
+        if (instance.getEffect().value()!= ApocryphaMobEffects.TEMPERANCE.get())return;
         TemperanceEffect.clearModifier(serverPlayer);
     }
 }

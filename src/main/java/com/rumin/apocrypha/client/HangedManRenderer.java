@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.client;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -23,7 +23,7 @@ public class HangedManRenderer {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) return;
         Entity entity = level.getEntity(event.getRenderState().id);
-        if (entity instanceof Player player && player.hasEffect(ApocryphaModEffects.HANGED_MAN)) {
+        if (entity instanceof Player player && player.hasEffect(ApocryphaMobEffects.HANGED_MAN)) {
             event.getRenderState().isUpsideDown = true;
         }
     }
@@ -34,7 +34,7 @@ public class HangedManRenderer {
         LocalPlayer player = Minecraft.getInstance().player;
         if (player == null) return;
 
-        float targetRoll = player.hasEffect(ApocryphaModEffects.HANGED_MAN) ? 180.0F : 0.0F;
+        float targetRoll = player.hasEffect(ApocryphaMobEffects.HANGED_MAN) ? 180.0F : 0.0F;
         currentRoll += (targetRoll - currentRoll) * 0.15F;
         if (Math.abs(targetRoll-currentRoll)<0.05F){
             currentRoll=targetRoll;

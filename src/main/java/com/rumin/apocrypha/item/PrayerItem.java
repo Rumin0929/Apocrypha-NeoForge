@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.item;
 
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import com.rumin.apocrypha.tag.ModEntityTypeTags;
 import com.rumin.apocrypha.util.CurrentExperiencePoints;
 import net.minecraft.sounds.SoundEvents;
@@ -59,7 +59,7 @@ public class PrayerItem extends Item {
             mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, heldTicks, 3));
             mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, heldTicks * 2, 1));
             if (mob.is(EntityTypeTags.UNDEAD) || mob.is(ModEntityTypeTags.VAMPIRE)) {
-                mob.removeEffect(ApocryphaModEffects.BLOODLUST);
+                mob.removeEffect(ApocryphaMobEffects.BLOODLUST);
                 mob.addEffect(new MobEffectInstance(MobEffects.WITHER, heldTicks, 2));
             }
         }

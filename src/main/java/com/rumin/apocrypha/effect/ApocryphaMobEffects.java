@@ -15,7 +15,7 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
-public class ApocryphaModEffects {
+public class ApocryphaMobEffects {
     public static final DeferredRegister<MobEffect> EFFECTS =
             DeferredRegister.create(Registries.MOB_EFFECT, Apocrypha.MOD_ID);
 
@@ -61,6 +61,9 @@ public class ApocryphaModEffects {
     public static final DeferredHolder<MobEffect, MobEffect> SHECHEM_CURSE =
             EFFECTS.register("shechem_curse", () -> new MobEffect(MobEffectCategory.HARMFUL, 5639186) {
             });
+    public static final DeferredHolder<MobEffect, MobEffect> FANG_TARGET =
+            EFFECTS.register("fang_target", () -> new MobEffect(MobEffectCategory.NEUTRAL, 338482) {
+            });
 
 
     //  圣遗物
@@ -74,8 +77,8 @@ public class ApocryphaModEffects {
                             8.0, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
-    public static final DeferredHolder<MobEffect,MobEffect> BERSERK_BLOOD_RING =
-            EFFECTS.register("berserk_blood_ring",()->new BerserkBloodRingEffect(MobEffectCategory.NEUTRAL,7606302));
+    public static final DeferredHolder<MobEffect, MobEffect> BERSERK_BLOOD_RING =
+            EFFECTS.register("berserk_blood_ring", () -> new BerserkBloodRingEffect(MobEffectCategory.NEUTRAL, 7606302));
 
 
     public static void register(IEventBus bus) {

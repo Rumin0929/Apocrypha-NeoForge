@@ -17,12 +17,12 @@ public class DivineAegisEffect extends MobEffect {
 
     public static void damageHandler(LivingIncomingDamageEvent event){
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
-        if (!serverPlayer.hasEffect(ApocryphaModEffects.DIVINE_AEGIS))return;
+        if (!serverPlayer.hasEffect(ApocryphaMobEffects.DIVINE_AEGIS))return;
         if (event.getSource().is(ModDamageTypeTags.HOSTILE_DAMAGE)){
             event.setCanceled(true);
             serverPlayer.addEffect(
-                    new MobEffectInstance(ApocryphaModEffects.INVULNERABILITY,20,0));
-            serverPlayer.removeEffect(ApocryphaModEffects.DIVINE_AEGIS);
+                    new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY,20,0));
+            serverPlayer.removeEffect(ApocryphaMobEffects.DIVINE_AEGIS);
             Level level=serverPlayer.level();
             level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), ModSoundEvents.SHIELD_BROKE, SoundSource.PLAYERS, 1.0F, 1.0F);
         }

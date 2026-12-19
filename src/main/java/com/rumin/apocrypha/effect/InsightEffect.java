@@ -24,7 +24,7 @@ public class InsightEffect extends MobEffect {
     @SubscribeEvent
     public static void insight(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
-        if (!(serverPlayer.hasEffect(ApocryphaModEffects.INSIGHT))) return;
+        if (!(serverPlayer.hasEffect(ApocryphaMobEffects.INSIGHT))) return;
         if (serverPlayer.tickCount % 200 != 0) return;
 
         ServerLevel serverLevel = (ServerLevel) serverPlayer.level();

@@ -2,7 +2,7 @@ package com.rumin.apocrypha;
 
 import com.rumin.apocrypha.attachment.ModAttachments;
 import com.rumin.apocrypha.block.ModBlocks;
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import com.rumin.apocrypha.entity.ModEntities;
 import com.rumin.apocrypha.item.ModCreativeModeTabs;
 import com.rumin.apocrypha.item.ModItems;
@@ -49,7 +49,7 @@ public class Apocrypha {
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
-        ApocryphaModEffects.register(modEventBus);
+        ApocryphaMobEffects.register(modEventBus);
         ModEntities.register(modEventBus);
         ModSoundEvents.register(modEventBus);
         ModAttachments.register(modEventBus);
@@ -148,6 +148,7 @@ public class Apocrypha {
             event.accept(ModItems.SCULK_SKELETON_SPAWN_EGG);
             event.accept(ModItems.ECHO_SPIDER_SPAWN_EGG);
             event.accept(ModItems.SHRIEK_SPIDER_SPAWN_EGG);
+            event.accept(ModItems.FANG_SPIDER_SPAWN_EGG);
         }
     }
 

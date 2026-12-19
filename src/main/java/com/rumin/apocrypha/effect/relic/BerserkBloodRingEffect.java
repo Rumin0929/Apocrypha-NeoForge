@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.effect.relic;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
@@ -22,19 +22,19 @@ public class BerserkBloodRingEffect extends MobEffect {
     public static void bloodSuck(LivingDamageEvent.Post event) {
         if (event.getHealthDamage() <= 0) return;
         if (!(event.getSource().getEntity() instanceof LivingEntity livingEntity)) return;
-        if (!livingEntity.hasEffect(ApocryphaModEffects.BERSERK_BLOOD_RING)) return;
+        if (!livingEntity.hasEffect(ApocryphaMobEffects.BERSERK_BLOOD_RING)) return;
 
         float healAmount;
-        if (livingEntity.hasEffect(ApocryphaModEffects.BLOODLUST)) {
+        if (livingEntity.hasEffect(ApocryphaMobEffects.BLOODLUST)) {
             healAmount = (float) (event.getHealthDamage() * 0.2);
         } else {
             healAmount = (float) (event.getHealthDamage() * 0.1);
         }
 
         livingEntity.heal(healAmount);
-        if (!livingEntity.hasEffect(ApocryphaModEffects.BLOODLUST)) {
+        if (!livingEntity.hasEffect(ApocryphaMobEffects.BLOODLUST)) {
             livingEntity.level().playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), SoundEvents.WITHER_AMBIENT, SoundSource.PLAYERS, 0.5F, 0.5F);
         }
-        livingEntity.addEffect(new MobEffectInstance(ApocryphaModEffects.BLOODLUST, 60, 0));
+        livingEntity.addEffect(new MobEffectInstance(ApocryphaMobEffects.BLOODLUST, 60, 0));
     }
 }

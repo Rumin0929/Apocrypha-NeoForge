@@ -1,10 +1,11 @@
 package com.rumin.apocrypha.entity;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.entity.sculk.echo_spider.EchoSpider;
+import com.rumin.apocrypha.entity.sculk.sculk_spiders.echo_spider.EchoSpider;
 import com.rumin.apocrypha.entity.sculk.SculkSkeleton;
 import com.rumin.apocrypha.entity.sculk.SculkZombie;
-import com.rumin.apocrypha.entity.sculk.shriek_spider.ShriekSpider;
+import com.rumin.apocrypha.entity.sculk.sculk_spiders.fang_spider.FangSpider;
+import com.rumin.apocrypha.entity.sculk.sculk_spiders.shriek_spider.ShriekSpider;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -61,6 +62,11 @@ public class ModEntities {
                     .of(ShriekSpider::new, MobCategory.MONSTER)
                     .sized(1.4F, 0.9F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    public static final DeferredHolder<EntityType<?>, EntityType<FangSpider>> FANG_SPIDER =
+            ENTITIES.register("fang_spider", id -> EntityType.Builder
+                    .of(FangSpider::new, MobCategory.MONSTER)
+                    .sized(1.4F, 0.9F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
 
 
     public static void register(IEventBus bus) {
@@ -91,6 +97,12 @@ public class ModEntities {
                 .add(Attributes.ATTACK_DAMAGE, 0)
                 .add(Attributes.MAX_HEALTH, 24)
                 .add(Attributes.ARMOR, 8)
+                .add(Attributes.MOVEMENT_SPEED, 0.4F)
+                .build());
+        event.put(FANG_SPIDER.get(), Spider.createAttributes()
+                .add(Attributes.ATTACK_DAMAGE, 6)
+                .add(Attributes.MAX_HEALTH, 32)
+                .add(Attributes.ARMOR, 12)
                 .add(Attributes.MOVEMENT_SPEED, 0.4F)
                 .build());
     }

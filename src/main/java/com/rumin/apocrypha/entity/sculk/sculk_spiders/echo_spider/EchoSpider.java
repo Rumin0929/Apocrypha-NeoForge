@@ -1,5 +1,6 @@
-package com.rumin.apocrypha.entity.sculk.echo_spider;
+package com.rumin.apocrypha.entity.sculk.sculk_spiders.echo_spider;
 
+import com.rumin.apocrypha.entity.sculk.sculk_spiders.CloseToNearbyFangSpidersGoal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -21,7 +22,8 @@ public class EchoSpider extends Spider {
 
         this.goalSelector.addGoal(0, new FloatGoal(this));
         this.goalSelector.addGoal(1, this.sonicGoal);
-        this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.0, false));
+        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.0, false));
+        this.goalSelector.addGoal(4, new CloseToNearbyFangSpidersGoal(this));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));

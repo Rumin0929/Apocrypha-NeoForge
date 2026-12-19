@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.item.tarot_card;
 
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -20,11 +20,11 @@ public class HierophantCardItem extends Item {
 
         if (!level.isClientSide()){
             if (player instanceof ServerPlayer serverPlayer){
-                if (serverPlayer.hasEffect(ApocryphaModEffects.GHOST)){
-                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaModEffects.INVULNERABILITY,70,0));
+                if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)){
+                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY,70,0));
                 }else {
-                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaModEffects.INVULNERABILITY,140,0));
-                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaModEffects.HEMOPHOBIA,140,0));
+                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY,140,0));
+                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.HEMOPHOBIA,140,0));
                 }
             }
         }

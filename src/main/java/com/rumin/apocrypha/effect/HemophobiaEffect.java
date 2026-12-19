@@ -14,7 +14,7 @@ public class HemophobiaEffect extends MobEffect {
 
     @SubscribeEvent
     public static void attackHandler(AttackEntityEvent event){
-        if (event.getEntity().hasEffect(ApocryphaModEffects.HEMOPHOBIA)){
+        if (event.getEntity().hasEffect(ApocryphaMobEffects.HEMOPHOBIA)){
             event.setCanceled(true);
         }
 

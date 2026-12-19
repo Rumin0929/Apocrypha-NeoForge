@@ -1,7 +1,6 @@
 package com.rumin.apocrypha.item;
 
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -25,7 +24,7 @@ public class ModConsumables {
     public static final Consumable HIGH_PRIESTESS_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.INSIGHT, 180 * 20, 0)
+                            new MobEffectInstance(ApocryphaMobEffects.INSIGHT, 180 * 20, 0)
                     )
             ).build();
 
@@ -38,7 +37,7 @@ public class ModConsumables {
                             List.of(
                                     new MobEffectInstance(MobEffects.SPEED, 2400, 31),
                                     new MobEffectInstance(MobEffects.JUMP_BOOST, 2400, 2),
-                                    new MobEffectInstance(ApocryphaModEffects.HEMOPHOBIA, 2400, 0)
+                                    new MobEffectInstance(ApocryphaMobEffects.HEMOPHOBIA, 2400, 0)
                             )
                     )
             ).build();
@@ -65,21 +64,21 @@ public class ModConsumables {
     public static final Consumable HANGED_MAN_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.HANGED_MAN, 60 * 20, 0)
+                            new MobEffectInstance(ApocryphaMobEffects.HANGED_MAN, 60 * 20, 0)
                     )
             ).build();
 
     public static final Consumable DEATH_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.GHOST, 1200 * 20, 0, false, true)
+                            new MobEffectInstance(ApocryphaMobEffects.GHOST, 1200 * 20, 0, false, true)
                     )
             ).build();
 
     public static final Consumable TEMPERANCE_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.TEMPERANCE, -1, 0)
+                            new MobEffectInstance(ApocryphaMobEffects.TEMPERANCE, -1, 0)
                     )
             ).build();
 
@@ -98,7 +97,7 @@ public class ModConsumables {
     public static final Consumable WHITE_KEY = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaModEffects.DIVINE_AEGIS, -1, 0)
+                            new MobEffectInstance(ApocryphaMobEffects.DIVINE_AEGIS, -1, 0)
                     )
             ).build();
 
@@ -108,7 +107,7 @@ public class ModConsumables {
                     new ApplyStatusEffectsConsumeEffect(
                             List.of(
                                     new MobEffectInstance(MobEffects.HUNGER, 600, 0),
-                                    new MobEffectInstance(ApocryphaModEffects.BLOODLUST, 100, 0)
+                                    new MobEffectInstance(ApocryphaMobEffects.BLOODLUST, 100, 0)
                             ),0.8F
                     )).build();
 

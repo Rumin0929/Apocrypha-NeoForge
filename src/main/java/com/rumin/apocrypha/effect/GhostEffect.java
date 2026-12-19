@@ -19,7 +19,7 @@ public class GhostEffect extends MobEffect {
 
     public static void damageHandler(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
-        if (serverPlayer.hasEffect(ApocryphaModEffects.GHOST)) {
+        if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)) {
             if (event.getSource().is(ModDamageTypeTags.GHOST_IMMUNE_TO)) {
                 event.setCanceled(true);
             } else {
@@ -31,7 +31,7 @@ public class GhostEffect extends MobEffect {
     @SubscribeEvent
     public static void noHeal(LivingHealEvent event){
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
-        if (serverPlayer.hasEffect(ApocryphaModEffects.GHOST)){
+        if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)){
             event.setCanceled(true);
         }
     }

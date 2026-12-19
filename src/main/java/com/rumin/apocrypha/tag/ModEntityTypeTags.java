@@ -9,6 +9,7 @@ import net.minecraft.world.entity.EntityType;
 public class ModEntityTypeTags {
     public static TagKey<EntityType<?>> IMMUNE_TO_LOVERS_CARD =bind("immune_to_lovers_card");
     public static TagKey<EntityType<?>> VAMPIRE =bind("vampire");
+    public static TagKey<EntityType<?>> SCULK_SPIDERS =bind("sculk_spiders");
 
 
     private static TagKey<EntityType<?>> bind(String name) {

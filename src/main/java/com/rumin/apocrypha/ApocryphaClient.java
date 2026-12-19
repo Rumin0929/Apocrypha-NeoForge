@@ -30,6 +30,7 @@ public class ApocryphaClient {
         ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_SKELETON, SculkSkeletonRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.ECHO_SPIDER, EchoSpiderRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SHRIEK_SPIDER, ShriekSpiderRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntities.FANG_SPIDER, FangSpiderRenderer::new);
     }
 
     public ApocryphaClient(IEventBus modEventBus, ModContainer container) {

@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.item;
 
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,7 +17,7 @@ public class OozingSwordItem extends Item {
         if (victim.level().isClientSide()) return;
         if (attacker.level().isClientSide())return;
         if (victim.isAlive()) return;
-        if (attacker.hasEffect(ApocryphaModEffects.BLOODLUST)) {
+        if (attacker.hasEffect(ApocryphaMobEffects.BLOODLUST)) {
             attacker.heal(Math.min(victim.getMaxHealth()/8,5));
         }else {
             attacker.heal(Math.min(victim.getMaxHealth()/10,4));

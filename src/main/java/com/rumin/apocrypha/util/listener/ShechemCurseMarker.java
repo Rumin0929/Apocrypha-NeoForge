@@ -2,7 +2,7 @@ package com.rumin.apocrypha.util.listener;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.attachment.ModAttachments;
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -13,18 +13,18 @@ import net.neoforged.neoforge.event.tick.EntityTickEvent;
 public class ShechemCurseMarker {
 
     @SubscribeEvent
-    public static void onEntityTick(EntityTickEvent.Post event) {
+    public static void removeAttachment(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof LivingEntity livingEntity)) return;
         if (livingEntity.level().isClientSide()) return;
         if (!livingEntity.hasData(ModAttachments.SHECHEM_CURSED)) return;
-        if (hasCurse(livingEntity)) return;
+        if (hasShechemCurseEffect(livingEntity)) return;
         livingEntity.setData(ModAttachments.SHECHEM_CURSED, false);
 
     }
 
-    private static boolean hasCurse(LivingEntity livingEntity) {
+    private static boolean hasShechemCurseEffect(LivingEntity livingEntity) {
         for (MobEffectInstance instance : livingEntity.getActiveEffects()) {
-            if (instance.getEffect().value() == ApocryphaModEffects.SHECHEM_CURSE.value()) {
+            if (instance.getEffect().value() == ApocryphaMobEffects.SHECHEM_CURSE.value()) {
                 return true;
             }
         }

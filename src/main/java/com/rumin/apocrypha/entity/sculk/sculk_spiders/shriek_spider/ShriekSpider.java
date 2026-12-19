@@ -1,5 +1,6 @@
-package com.rumin.apocrypha.entity.sculk.shriek_spider;
+package com.rumin.apocrypha.entity.sculk.sculk_spiders.shriek_spider;
 
+import com.rumin.apocrypha.entity.sculk.sculk_spiders.CloseToNearbyFangSpidersGoal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
@@ -23,7 +24,8 @@ public class ShriekSpider extends Spider {
         this.curseGoal = new ShriekSpiderCurseGoal(this);
 
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, curseGoal);
+        this.goalSelector.addGoal(1, this.curseGoal);
+        this.goalSelector.addGoal(2, new CloseToNearbyFangSpidersGoal(this));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));

@@ -2,7 +2,7 @@ package com.rumin.apocrypha.entity;
 
 import com.mojang.logging.LogUtils;
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.effect.ApocryphaModEffects;
+import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import com.rumin.apocrypha.tag.ModItemTags;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -29,14 +29,14 @@ public class BloodsuckingZombie extends Zombie {
         if (!(event.getSource().getEntity() instanceof BloodsuckingZombie bloodsuckingZombie))return;
 
         float healAmount;
-        if (!bloodsuckingZombie.hasEffect(ApocryphaModEffects.BLOODLUST)) {
+        if (!bloodsuckingZombie.hasEffect(ApocryphaMobEffects.BLOODLUST)) {
             healAmount =event.getHealthDamage();
         }else {
             healAmount = (float) (event.getHealthDamage()*1.5);
         }
         bloodsuckingZombie.heal(healAmount);
         if (healAmount<=0)return;
-        bloodsuckingZombie.addEffect(new MobEffectInstance(ApocryphaModEffects.BLOODLUST,100,0));
+        bloodsuckingZombie.addEffect(new MobEffectInstance(ApocryphaMobEffects.BLOODLUST,100,0));
         bloodsuckingZombie.playSound(SoundEvents.WITHER_AMBIENT,0.5F,0.5F);
     }
 
@@ -47,7 +47,7 @@ public class BloodsuckingZombie extends Zombie {
         if (weapon==null)return;
         if (weapon.is(ModItemTags.SILVER_TOOL)){
             event.setAmount(event.getAmount()+2.5F);
-            bloodsuckingZombie.removeEffect(ApocryphaModEffects.BLOODLUST);
+            bloodsuckingZombie.removeEffect(ApocryphaMobEffects.BLOODLUST);
         }
     }
 }
