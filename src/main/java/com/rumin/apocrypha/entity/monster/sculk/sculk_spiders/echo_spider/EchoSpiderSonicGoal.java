@@ -1,12 +1,11 @@
-package com.rumin.apocrypha.entity.sculk.sculk_spiders.shriek_spider;
+package com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.echo_spider;
 
 import com.rumin.apocrypha.effect.ApocryphaMobEffects;
-import net.minecraft.core.particles.ShriekParticleOption;
+import com.rumin.apocrypha.util.functions.SonicBoom;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -17,31 +16,33 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
 
-public class ShriekSpiderCurseGoal extends Goal {
+public class EchoSpiderSonicGoal extends Goal {
+    private static final double BITE_RANGE = 2.0;
+    private static final double KEEP_AWAY_RANGE = 7.0;
     private static final double ENGAGE_RANGE = 32.0;
-    private static final double KEEP_AWAY_RANGE = 13.0;
-    private static final double MAX_CURSE_RANGE = 30.0;
+    private static final double MAX_ATTACK_RANGE = 30.0;
 
     private static final int CHARGE_TICKS_NEED = 60;
-    private static final int COOLDOWN_TICKS_NEED = 220;
-    private static final int STAGGER_TICKS_NEED = 50;
-    private static final int CURSE_TICKS = 260;
+    private static final int COOLDOWN_TICKS_NEED = 160;
+    private static final int STAGGER_TICKS_NEED = 30;
     private static final int FORCE_CHARGE_TICKS = -100;
 
-    private static final double KEEP_AWAY_SPEED = 1.3;
+    private static final double KEEP_AWAY_SPEED = 1.25;
+    private static final double BACKOFF_SPEED = 0.75;
+    private static final float DAMAGE = 8.0F;
+
+    private enum State {WAIT, CHARGE}
 
     private final PathfinderMob mob;
     private final PathNavigation navigation;
 
-    private enum State {WAIT, CHARGE}
-
     private State state = State.WAIT;
     private Player target;
-    private int cooldown;
     private int chargeTicks;
+    private int cooldown;
     private int rePathCooldown;
 
-    public ShriekSpiderCurseGoal(PathfinderMob mob) {
+    public EchoSpiderSonicGoal(PathfinderMob mob) {
         this.mob = mob;
         this.navigation = mob.getNavigation();
         this.setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
@@ -56,6 +57,7 @@ public class ShriekSpiderCurseGoal extends Goal {
     public boolean canUse() {
         Player player = this.findEngagedPlayer();
         if (player == null) return false;
+        if (this.mob.distanceTo(player) <= BITE_RANGE) return false;
         this.target = player;
         return true;
     }
@@ -65,7 +67,7 @@ public class ShriekSpiderCurseGoal extends Goal {
         Player player = this.target;
         if (player == null || !player.isAlive() || player.isSpectator() || player.isCreative()) return false;
         double distance = this.mob.distanceTo(player);
-        return distance <= ENGAGE_RANGE;
+        return distance > BITE_RANGE && distance <= ENGAGE_RANGE;
     }
 
     @Override
@@ -80,7 +82,6 @@ public class ShriekSpiderCurseGoal extends Goal {
         this.state = State.WAIT;
         this.chargeTicks = 0;
         this.target = null;
-        this.rePathCooldown = 0;
         this.navigation.stop();
     }
 
@@ -89,17 +90,16 @@ public class ShriekSpiderCurseGoal extends Goal {
         this.cooldown--;
 
 
-        Player player = this.findEngagedPlayer();
+        Player player = this.target;
         if (player == null) {
             this.state = State.WAIT;
             return;
         }
-
         double distance = this.mob.distanceTo(player);
 
         if (this.state == State.WAIT) {
             if (distance < KEEP_AWAY_RANGE) {
-                this.stepAway(player);
+                this.stepAway(player, KEEP_AWAY_SPEED);
             } else if (!this.navigation.isDone()) {
                 this.navigation.stop();
             }
@@ -116,11 +116,14 @@ public class ShriekSpiderCurseGoal extends Goal {
         }
 
         if (this.state == State.CHARGE) {
-            if (!this.navigation.isDone()) {
+            this.mob.getLookControl().setLookAt(player, 30.0F, 30.0F);
+            if (distance < KEEP_AWAY_RANGE) {
+                this.stepAway(player, BACKOFF_SPEED);
+            } else if (!this.navigation.isDone()) {
                 this.navigation.stop();
             }
-            if (--chargeTicks <= 0) {
-                this.curse(player);
+            if (--this.chargeTicks <= 0) {
+                this.fire(player);
             }
         }
     }
@@ -131,36 +134,48 @@ public class ShriekSpiderCurseGoal extends Goal {
                 ENGAGE_RANGE, EntitySelector.NO_CREATIVE_OR_SPECTATOR);
     }
 
-    private void stepAway(Player player) {
+    private void stepAway(Player player, double speed) {
         if (--this.rePathCooldown > 0 && !this.navigation.isDone()) {
-            this.navigation.setSpeedModifier(KEEP_AWAY_SPEED);
+            this.navigation.setSpeedModifier(speed);
             return;
         }
         this.rePathCooldown = 10;
 
-        Vec3 position = LandRandomPos.getPosAway(this.mob, 13, 4, player.position());
+        Vec3 position = LandRandomPos.getPosAway(this.mob, 8, 4, player.position());
         if (position != null) {
-            this.navigation.moveTo(position.x, position.y, position.z, KEEP_AWAY_SPEED);
+            this.navigation.moveTo(position.x, position.y, position.z, speed);
             return;
         }
 
         Vec3 direction = new Vec3(this.mob.getX() - player.getX(), 0.0, this.mob.getZ() - player.getZ());
         if (direction.lengthSqr() < 1.0E-4) return;
-        direction = direction.normalize().scale(13.0);
-        this.navigation.moveTo(this.mob.getX() + direction.x, this.mob.getY(), this.mob.getZ() + direction.z, KEEP_AWAY_SPEED);
+        direction = direction.normalize().scale(8.0);
+        this.navigation.moveTo(this.mob.getX() + direction.x, this.mob.getY(), this.mob.getZ() + direction.z, speed);
+    }
+
+    private void fire(Player player) {
+        this.state = State.WAIT;
+        this.cooldown = COOLDOWN_TICKS_NEED;
+
+        if (!(this.mob.level() instanceof ServerLevel serverLevel)) return;
+
+        SonicBoom sonicBoom = new SonicBoom();
+        sonicBoom.sendParticles(serverLevel, this.mob, player);
+        this.mob.playSound(SoundEvents.WARDEN_SONIC_BOOM, 3.0F, 1.0F);
+
+        if (this.mob.distanceTo(player) > MAX_ATTACK_RANGE) return;
+        if (!(player instanceof ServerPlayer serverPlayer)) return;
+        serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.FANG_TARGET, 400, 0, false, false, false));
+
+        sonicBoom.hurt(serverLevel, this.mob, serverPlayer, DAMAGE);
+        sonicBoom.push(this.mob, serverPlayer, 0.5, 2.5);
     }
 
     private void beginCharge() {
-        this.navigation.setSpeedModifier(0);
-        this.navigation.stop();
         this.state = State.CHARGE;
         this.chargeTicks = CHARGE_TICKS_NEED;
-        this.mob.playSound(SoundEvents.SCULK_SHRIEKER_SHRIEK, 3.0F, 1.0F);
-
-        if (!(this.mob.level() instanceof ServerLevel serverLevel)) return;
-        for (int i = 1; i <= 6; i++) {
-            serverLevel.sendParticles(new ShriekParticleOption((i - 1) * 10), this.mob.getX(), this.mob.getY() + 1, this.mob.getZ(), 1, 0.0, 0.0, 0.0, 0.0);
-        }
+        this.navigation.stop();
+        this.mob.playSound(SoundEvents.WARDEN_SONIC_CHARGE, 3.0F, 1.0F);
     }
 
     public void interruptCharge() {
@@ -168,19 +183,6 @@ public class ShriekSpiderCurseGoal extends Goal {
         this.state = State.WAIT;
         this.chargeTicks = 0;
         this.cooldown = STAGGER_TICKS_NEED;
-    }
-
-    private void curse(Player player) {
-        this.state = State.WAIT;
-        this.cooldown = COOLDOWN_TICKS_NEED;
-
-        if (this.mob.distanceTo(player) > MAX_CURSE_RANGE) return;
-
-        if (!(player instanceof ServerPlayer serverPlayer)) return;
-        serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.FANG_TARGET, 400, 0, false, false, false));
-
-        serverPlayer.addEffect(new MobEffectInstance(MobEffects.DARKNESS, CURSE_TICKS, 0));
-        serverPlayer.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, CURSE_TICKS, 1));
-        serverPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, CURSE_TICKS, 0));
+        this.navigation.stop();
     }
 }

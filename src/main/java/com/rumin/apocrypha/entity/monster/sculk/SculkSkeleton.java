@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.entity.sculk;
+package com.rumin.apocrypha.entity.monster.sculk;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.skeleton.Skeleton;

@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.entity.sculk.sculk_spiders.fang_spider;
+package com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.fang_spider;
 
 import com.rumin.apocrypha.effect.ApocryphaMobEffects;
 import net.minecraft.world.entity.EntitySelector;

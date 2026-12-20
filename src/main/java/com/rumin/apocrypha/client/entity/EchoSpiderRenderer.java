@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.client.entity;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.entity.sculk.sculk_spiders.echo_spider.EchoSpider;
+import com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.echo_spider.EchoSpider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.SpiderRenderer;
 import net.minecraft.client.renderer.entity.layers.SpiderEyesLayer;

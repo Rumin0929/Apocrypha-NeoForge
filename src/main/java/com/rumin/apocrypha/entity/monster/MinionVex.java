@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.entity;
+package com.rumin.apocrypha.entity.monster;
 
 import com.rumin.apocrypha.Apocrypha;
 import net.minecraft.world.damagesource.DamageTypes;

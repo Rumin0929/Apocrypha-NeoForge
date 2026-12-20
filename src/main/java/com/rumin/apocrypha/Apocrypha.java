@@ -79,14 +79,14 @@ public class Apocrypha {
 
 //原版创造模式物品栏
 
-//    建筑方块
-    public void addCreative1(BuildCreativeModeTabContentsEvent event){
-        if (event.getTabKey()==CreativeModeTabs.BUILDING_BLOCKS){
+    //    建筑方块
+    public void addCreative1(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
             event.accept(ModBlocks.SILVER_BLOCK);
         }
     }
 
-//    自然方块
+    //    自然方块
     public void addCreative3(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
             event.accept(ModBlocks.SILVER_ORE);
@@ -95,9 +95,9 @@ public class Apocrypha {
         }
     }
 
-//    工具与实用物品
-    public void addCreative8(BuildCreativeModeTabContentsEvent event){
-        if (event.getTabKey()==CreativeModeTabs.TOOLS_AND_UTILITIES){
+    //    工具与实用物品
+    public void addCreative8(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.SILVER_SHOVEL);
             event.accept(ModItems.SILVER_PICKAXE);
             event.accept(ModItems.SILVER_AXE);
@@ -105,9 +105,9 @@ public class Apocrypha {
         }
     }
 
-//    战斗用品
-    public void addCreative9(BuildCreativeModeTabContentsEvent event){
-        if (event.getTabKey()==CreativeModeTabs.COMBAT){
+    //    战斗用品
+    public void addCreative9(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             event.accept(ModItems.SILVER_SWORD);
             event.accept(ModItems.SILVER_HELMET);
             event.accept(ModItems.SILVER_CHESTPLATE);
@@ -121,28 +121,29 @@ public class Apocrypha {
             event.accept(ModItems.SHRIEK_HORN);
             event.accept(ModItems.SWORD_OF_SHECHEM);
             event.accept(ModItems.OOZING_SWORD);
+            event.accept(ModItems.CRACKED_ECHO);
         }
     }
 
-//    食物与饮品
-    public void addCreative10(BuildCreativeModeTabContentsEvent event){
-        if (event.getTabKey()==CreativeModeTabs.FOOD_AND_DRINKS){
+    //    食物与饮品
+    public void addCreative10(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(ModItems.OOZING_ROTTEN_FLESH);
         }
     }
 
-//    原材料
-    public void addCreative11(BuildCreativeModeTabContentsEvent event){
-        if (event.getTabKey()==CreativeModeTabs.INGREDIENTS){
+    //    原材料
+    public void addCreative11(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.EMERALD_SHARD);
             event.accept(ModItems.RAW_SILVER);
             event.accept(ModItems.SILVER_INGOT);
         }
     }
 
-//    刷怪蛋
-    public void addCreative12(BuildCreativeModeTabContentsEvent event){
-        if (event.getTabKey()==CreativeModeTabs.SPAWN_EGGS){
+    //    刷怪蛋
+    public void addCreative12(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
             event.accept(ModItems.BLOODSUCKING_ZOMBIE_SPAWN_EGG);
             event.accept(ModItems.SCULK_ZOMBIE_SPAWN_EGG);
             event.accept(ModItems.SCULK_SKELETON_SPAWN_EGG);

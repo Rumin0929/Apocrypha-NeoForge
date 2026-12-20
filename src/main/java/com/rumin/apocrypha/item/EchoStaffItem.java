@@ -73,7 +73,7 @@ public class EchoStaffItem extends Item {
 
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, target.getBoundingBox().inflate(4));
         for (Mob mob : mobs) {
-            sonicBoom.push(serverPlayer, mob, 0.5, 3.5);
+            sonicBoom.push(serverPlayer, mob, 0.5, 2.5);
         }
 
         sonicBoom.sendParticles((ServerLevel) level, serverPlayer, target);

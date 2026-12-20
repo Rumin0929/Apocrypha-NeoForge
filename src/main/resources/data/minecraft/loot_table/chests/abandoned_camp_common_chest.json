@@ -1,0 +1,265 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": {"type": "minecraft:uniform", "max": 6, "min": 4},
+      "bonus_rolls": 1,
+      "entries": [
+        {"type": "minecraft:item","name": "minecraft:arrow",
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 7, "min": 4}}
+        },
+        {"type": "minecraft:item","name": "minecraft:bone",
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 4, "min": 2}}
+        },
+        {"type": "minecraft:item","name": "minecraft:cobweb",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:compass",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:map",
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 2, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "minecraft:gunpowder",
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 4, "min": 2}}
+        },
+        {"type": "minecraft:item","name": "minecraft:fishing_rod",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:flint_and_steel",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:glass_bottle",
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 4, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "minecraft:lead",
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 3, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "minecraft:leather",
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 4, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "minecraft:bundle","quality": -1,
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:rabbit_hide",
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 4, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "minecraft:saddle",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:white_candle","quality": -1,
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 3, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "minecraft:emerald","quality": 0.5,
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 3, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "apocrypha:tarot/fool_card","quality": 0.5,
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 2, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "apocrypha:tarot/lovers_card","quality": 0.5,
+          "condition": {"type": "minecraft:location_check",
+              "predicate": {"biomes": "minecraft:cherry_grove"}},
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 2, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "apocrypha:tarot/empress_card","quality": 0.5,
+          "condition": {"type": "minecraft:location_check",
+            "predicate": {"biomes": "minecraft:flower_forest"}},
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 2, "min": 1}}
+        },
+        {"type": "minecraft:item","name": "apocrypha:tarot/tower_card","quality": 0.5,
+          "condition": {"type": "minecraft:location_check",
+            "predicate": {"biomes": "minecraft:bamboo_jungle"}},
+          "modifier": {"type": "minecraft:set_count",
+            "count": {"type": "minecraft:uniform", "max": 2, "min": 1}}
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {"type": "minecraft:item","name": "minecraft:bow",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:bucket",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:copper_axe",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:copper_boots",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:copper_chestplate",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:copper_leggings",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:copper_spear",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:copper_sword",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:spyglass",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        },
+        {"type": "minecraft:item","name": "minecraft:shears",
+          "modifier": {"type": "minecraft:set_count", "count": 1}
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {"type": "minecraft:item","name": "minecraft:abandoned_camp_map",
+          "condition": {"type": "minecraft:inverted",
+            "term": {"type": "minecraft:location_check",
+              "predicate": {"biomes": "minecraft:bamboo_jungle"}
+            }
+          },
+          "modifier": [
+            {"type": "minecraft:set_name",
+              "name": {"translate": "filled_map.bamboo_camp_map"}, "target": "item_name"},
+            {"type": "minecraft:exploration_map", "decoration": "minecraft:abandoned_camp",
+              "destination": "#minecraft:on_abandoned_camp_bamboo_jungle"},
+            {"type": "minecraft:filtered",
+              "item_filter": {"predicates": {"minecraft:map_id": {}}},
+              "on_fail": {"type": "minecraft:discard"}
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item","name": "minecraft:abandoned_camp_map",
+          "condition": {"type": "minecraft:inverted",
+            "term": {"type": "minecraft:location_check",
+              "predicate": {"biomes": "minecraft:cherry_grove"}}
+            },
+          "modifier": [
+            {"type": "minecraft:set_name",
+              "name": {"translate": "filled_map.cherry_grove_camp_map"}, "target": "item_name"},
+            {"type": "minecraft:exploration_map", "decoration": "minecraft:abandoned_camp",
+              "destination": "#minecraft:on_abandoned_camp_cherry_grove"},
+            {"type": "minecraft:filtered",
+              "item_filter": {"predicates": {"minecraft:map_id": {}}},
+              "on_fail": {"type": "minecraft:discard"}
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item","name": "minecraft:abandoned_camp_map",
+          "condition": {"type": "minecraft:inverted",
+            "term": {"type": "minecraft:location_check",
+              "predicate": {"biomes": "minecraft:birch_forest"}}
+          },
+          "modifier": [
+            {"type": "minecraft:set_name",
+              "name": {"translate": "filled_map.birch_forest_camp_map"}, "target": "item_name"},
+            {"type": "minecraft:exploration_map", "decoration": "minecraft:abandoned_camp",
+              "destination": "#minecraft:on_abandoned_camp_birch_forest"},
+            {"type": "minecraft:filtered",
+              "item_filter": {"predicates": {"minecraft:map_id": {}}},
+              "on_fail": {"type": "minecraft:discard"}
+            }
+          ]
+        },
+        {"type": "minecraft:item","name": "minecraft:abandoned_camp_map",
+          "condition": {"type": "minecraft:inverted",
+            "term": {"type": "minecraft:location_check",
+              "predicate": {"biomes": "minecraft:dappled_forest"}}
+          },
+          "modifier": [
+            {"type": "minecraft:set_name",
+              "name": {"translate": "filled_map.dappled_forest_camp_map"}, "target": "item_name"},
+            {"type": "minecraft:exploration_map", "decoration": "minecraft:abandoned_camp",
+              "destination": "#minecraft:on_abandoned_camp_dappled_forest"},
+            {"type": "minecraft:filtered",
+              "item_filter": {"predicates": {"minecraft:map_id": {}}},
+              "on_fail": {"type": "minecraft:discard"}
+            }
+          ]
+        },
+        {"type": "minecraft:item","name": "minecraft:abandoned_camp_map",
+          "condition": {"type": "minecraft:inverted",
+            "term": {"type": "minecraft:location_check",
+              "predicate": {"biomes": "minecraft:flower_forest"}}
+          },
+          "modifier": [
+            {"type": "minecraft:set_name",
+              "name": {"translate": "filled_map.flower_forest_camp_map"}, "target": "item_name"},
+            {"type": "minecraft:exploration_map", "decoration": "minecraft:abandoned_camp",
+              "destination": "#minecraft:on_abandoned_camp_flower_forest"},
+            {"type": "minecraft:filtered",
+              "item_filter": {"predicates": {"minecraft:map_id": {}}},
+              "on_fail": {"type": "minecraft:discard"}
+            }
+          ]
+        },
+        {"type": "minecraft:item","name": "minecraft:abandoned_camp_map",
+          "condition": {"type": "minecraft:inverted",
+            "term": {"type": "minecraft:location_check",
+              "predicate": {"biomes": "minecraft:pale_garden"}}
+          },
+          "modifier": [
+            {"type": "minecraft:set_name",
+              "name": {"translate": "filled_map.pale_garden_camp_map"}, "target": "item_name"},
+            {"type": "minecraft:exploration_map", "decoration": "minecraft:abandoned_camp",
+              "destination": "#minecraft:on_abandoned_camp_pale_garden"},
+            {"type": "minecraft:filtered",
+              "item_filter": {"predicates": {"minecraft:map_id": {}}},
+              "on_fail": {"type": "minecraft:discard"}
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item","name": "minecraft:abandoned_camp_map",
+          "condition": {"type": "minecraft:inverted",
+            "term": {"type": "minecraft:location_check",
+              "predicate": {"biomes": "minecraft:swamp"}}
+          },
+          "modifier": [
+            {"type": "minecraft:set_name",
+              "name": {"translate": "filled_map.swamp_camp_map"}, "target": "item_name"},
+            {"type": "minecraft:exploration_map", "decoration": "minecraft:abandoned_camp",
+              "destination": "#minecraft:on_abandoned_camp_swamp"},
+            {"type": "minecraft:filtered",
+              "item_filter": {"predicates": {"minecraft:map_id": {}}},
+              "on_fail": {"type": "minecraft:discard"}
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item","name": "minecraft:abandoned_camp_map",
+          "condition": {"type": "minecraft:inverted",
+            "term": {"type": "minecraft:location_check",
+              "predicate": {"biomes": "minecraft:windswept_forest"}}
+          },
+          "modifier": [
+            {"type": "minecraft:set_name",
+              "name": {"translate": "filled_map.windswept_forest_camp_map"}, "target": "item_name"},
+            {"type": "minecraft:exploration_map", "decoration": "minecraft:abandoned_camp",
+              "destination": "#minecraft:on_abandoned_camp_windswept_forest"},
+            {"type": "minecraft:filtered",
+              "item_filter": {"predicates": {"minecraft:map_id": {}}},
+              "on_fail": {"type": "minecraft:discard"}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "random_sequence": "minecraft:chests/abandoned_camp_common_chest"
+}

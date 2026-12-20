@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.entity.sculk;
+package com.rumin.apocrypha.entity.monster.sculk;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.util.CurrentExperiencePoints;

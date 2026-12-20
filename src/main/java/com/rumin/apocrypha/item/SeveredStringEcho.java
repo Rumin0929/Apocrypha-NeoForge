@@ -25,9 +25,9 @@ public class SeveredStringEcho extends Item {
     }
 
     private static final int EXPERIENCE_COST = 6;
-    private static final int PER_ATTACK_TICKS_NEED = 10;
     private static final int MAX_ATTACK_COUNT = 7;
-    private static final float DAMAGE = 6;
+    private static final float DAMAGE_BASE_VALUE = 4;
+    private static final int[] PER_ATTACK_TICKS_NEED = {0, 20, 30, 40, 45, 50, 55};
 
 
     @Override
@@ -41,12 +41,24 @@ public class SeveredStringEcho extends Item {
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity user) {
-        return (MAX_ATTACK_COUNT + 1) * PER_ATTACK_TICKS_NEED;
+        return 60;
     }
 
     @Override
     public ItemUseAnimation getUseAnimation(ItemStack stack) {
         return ItemUseAnimation.BOW;
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity livingEntity, ItemStack itemStack, int ticksRemaining) {
+        int heldTicks = getUseDuration(itemStack, livingEntity) - ticksRemaining;
+        for (int i = 0; i < PER_ATTACK_TICKS_NEED.length; i++) {
+            if (heldTicks == PER_ATTACK_TICKS_NEED[i]) {
+                level.playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), SoundEvents.NOTE_BLOCK_HARP, SoundSource.PLAYERS,
+                        (0.4F * i),
+                        (float) Math.pow(2, (double) (-12 + (3 * i)) / 12));
+            }
+        }
     }
 
     @Override
@@ -56,7 +68,13 @@ public class SeveredStringEcho extends Item {
         if (CurrentExperiencePoints.get(serverPlayer) < EXPERIENCE_COST) return false;
 
         int heldTicks = getUseDuration(stack, entity) - remainingTicks;
-        int attackCount = heldTicks / PER_ATTACK_TICKS_NEED;
+        int attackCount = 1;
+        float damage = DAMAGE_BASE_VALUE;
+        for (int i = 0; i < PER_ATTACK_TICKS_NEED.length; i++) {
+            if (heldTicks < PER_ATTACK_TICKS_NEED[i]) continue;
+            attackCount = i + 1;
+            damage += i;
+        }
         attackCount = Math.clamp(attackCount, 1, MAX_ATTACK_COUNT);
         if (CurrentExperiencePoints.get(serverPlayer) < attackCount * EXPERIENCE_COST) {
             attackCount = CurrentExperiencePoints.get(serverPlayer) / EXPERIENCE_COST;
@@ -75,14 +93,14 @@ public class SeveredStringEcho extends Item {
         if (targetList.isEmpty()) return false;
 
         for (Mob mob : targetList) {
-            sonicBoom.hurt(serverLevel, serverPlayer, mob, DAMAGE);
+            sonicBoom.hurt(serverLevel, serverPlayer, mob, damage);
             serverLevel.sendParticles(ParticleTypes.SCULK_SOUL, mob.getBoundingBox().getCenter().x, mob.getBoundingBox().getCenter().y, mob.getBoundingBox().getCenter().z,
                     4, 0.5, 0.5, 0.5, 0.02);
         }
 
         attackCount = targetList.size();
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.NOTE_BLOCK_HARP, SoundSource.PLAYERS,
-                (0.4F * attackCount), (float) Math.pow(2, (double) (-12 + (3 * attackCount)) / 12));
+                3.0F, (float) Math.pow(2, (double) (-12 + (3 * attackCount)) / 12));
 
         serverPlayer.giveExperiencePoints(-EXPERIENCE_COST * attackCount);
         stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());
@@ -113,14 +131,14 @@ public class SeveredStringEcho extends Item {
         if (targetList.isEmpty()) return stack;
 
         for (Mob mob : targetList) {
-            sonicBoom.hurt(serverLevel, serverPlayer, mob, DAMAGE);
+            sonicBoom.hurt(serverLevel, serverPlayer, mob, DAMAGE_BASE_VALUE + 6);
             serverLevel.sendParticles(ParticleTypes.SCULK_SOUL, mob.getBoundingBox().getCenter().x, mob.getBoundingBox().getCenter().y, mob.getBoundingBox().getCenter().z,
                     4, 0.5, 0.5, 0.5, 0.02);
         }
 
         attackCount = targetList.size();
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.NOTE_BLOCK_HARP, SoundSource.PLAYERS,
-                (0.4F * attackCount), (float) Math.pow(2, (double) (-12 + (3 * attackCount)) / 12));
+                3.0F, (float) Math.pow(2, (double) (-12 + (3 * attackCount)) / 12));
 
         serverPlayer.giveExperiencePoints(-EXPERIENCE_COST * attackCount);
         stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());

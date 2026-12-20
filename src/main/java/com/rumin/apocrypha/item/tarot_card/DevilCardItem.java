@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.item.tarot_card;
 
-import com.rumin.apocrypha.entity.MinionVex;
+import com.rumin.apocrypha.entity.monster.MinionVex;
 import com.rumin.apocrypha.entity.ModEntities;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;

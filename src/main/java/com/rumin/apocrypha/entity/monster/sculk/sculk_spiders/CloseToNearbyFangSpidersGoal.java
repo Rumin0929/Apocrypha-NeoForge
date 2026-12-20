@@ -1,6 +1,6 @@
-package com.rumin.apocrypha.entity.sculk.sculk_spiders;
+package com.rumin.apocrypha.entity.monster.sculk.sculk_spiders;
 
-import com.rumin.apocrypha.entity.sculk.sculk_spiders.fang_spider.FangSpider;
+import com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.fang_spider.FangSpider;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.PathfinderMob;

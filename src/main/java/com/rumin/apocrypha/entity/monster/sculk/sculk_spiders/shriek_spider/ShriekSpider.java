@@ -1,6 +1,6 @@
-package com.rumin.apocrypha.entity.sculk.sculk_spiders.shriek_spider;
+package com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.shriek_spider;
 
-import com.rumin.apocrypha.entity.sculk.sculk_spiders.CloseToNearbyFangSpidersGoal;
+import com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.CloseToNearbyFangSpidersGoal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;

@@ -1,11 +1,14 @@
 package com.rumin.apocrypha.entity;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.entity.sculk.sculk_spiders.echo_spider.EchoSpider;
-import com.rumin.apocrypha.entity.sculk.SculkSkeleton;
-import com.rumin.apocrypha.entity.sculk.SculkZombie;
-import com.rumin.apocrypha.entity.sculk.sculk_spiders.fang_spider.FangSpider;
-import com.rumin.apocrypha.entity.sculk.sculk_spiders.shriek_spider.ShriekSpider;
+import com.rumin.apocrypha.entity.monster.MinionVex;
+import com.rumin.apocrypha.entity.monster.BloodsuckingZombie;
+import com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.echo_spider.EchoSpider;
+import com.rumin.apocrypha.entity.monster.sculk.SculkSkeleton;
+import com.rumin.apocrypha.entity.monster.sculk.SculkZombie;
+import com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.fang_spider.FangSpider;
+import com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.shriek_spider.ShriekSpider;
+import com.rumin.apocrypha.entity.misc.ThrownCrackedEcho;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EntityType;
@@ -31,6 +34,7 @@ public class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.ENTITY_TYPE, Apocrypha.MOD_ID);
 
+    //    生物
     public static final DeferredHolder<EntityType<?>, EntityType<BloodsuckingZombie>> BLOODSUCKING_ZOMBIE =
             ENTITIES.register("bloodsucking_zombie", id -> EntityType.Builder
                     .of(BloodsuckingZombie::new, MobCategory.MONSTER)
@@ -66,6 +70,16 @@ public class ModEntities {
             ENTITIES.register("fang_spider", id -> EntityType.Builder
                     .of(FangSpider::new, MobCategory.MONSTER)
                     .sized(1.4F, 0.9F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+
+    //    投掷物
+    public static final DeferredHolder<EntityType<?>, EntityType<ThrownCrackedEcho>> THROWN_CRACKED_ECHO =
+            ENTITIES.register("thrown_cracked_echo", id -> EntityType.Builder
+                    .<ThrownCrackedEcho>of(ThrownCrackedEcho::new, MobCategory.MISC)
+                    .noLootTable()
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
 
 

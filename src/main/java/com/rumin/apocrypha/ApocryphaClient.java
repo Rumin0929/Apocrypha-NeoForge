@@ -3,6 +3,7 @@ package com.rumin.apocrypha;
 import com.rumin.apocrypha.client.entity.*;
 import com.rumin.apocrypha.entity.ModEntities;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.VexRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -25,12 +26,14 @@ public class ApocryphaClient {
 
     static {
         ENTITY_RENDERERS.registerRenderer(ModEntities.BLOODSUCKING_ZOMBIE, BloodsuckingZombieRenderer::new);
-        ENTITY_RENDERERS.registerRenderer(ModEntities.MINION_VEX,VexRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntities.MINION_VEX, VexRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_ZOMBIE, SculkZombieRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_SKELETON, SculkSkeletonRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.ECHO_SPIDER, EchoSpiderRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SHRIEK_SPIDER, ShriekSpiderRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.FANG_SPIDER, FangSpiderRenderer::new);
+
+        ENTITY_RENDERERS.registerRenderer(ModEntities.THROWN_CRACKED_ECHO, ThrownItemRenderer::new);
     }
 
     public ApocryphaClient(IEventBus modEventBus, ModContainer container) {
