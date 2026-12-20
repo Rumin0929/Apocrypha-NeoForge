@@ -97,6 +97,9 @@
   "itemGroup2.apocrypha": "Relic",
 
   "death.attack.destined_death": "Destined death",
+  "death.attack.sonic_wave": "%1$s was obliterated by a sonically-charged shriek",
+  "death.attack.sonic_wave.item": "%1$s was obliterated by a sonically-charged shriek while trying to escape %2$s wielding %3$s",
+  "death.attack.sonic_wave.player": "%1$s was obliterated by a sonically-charged shriek while trying to escape %2$s",
 
   "subtitles.apocrypha.shield_broke": "Shield Broke",
   "subtitles.apocrypha.fire_and_brimstone": "Rain down Fire and Brimstone",

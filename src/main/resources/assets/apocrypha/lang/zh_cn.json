@@ -98,6 +98,10 @@
   "itemGroup2.apocrypha":"圣遗物",
 
   "death.attack.destined_death": "命中注定的死亡",
+  "death.attack.sonic_wave": "%1$s 被一道音波尖啸抹除了",
+  "death.attack.sonic_wave.item": "%1$s 在试图逃离持有 %3$s 的 %2$s 时被一道音波尖啸抹除了",
+  "death.attack.sonic_wave.player": "%1$s 在试图逃离 %2$s 时被一道音波尖啸抹除了",
+
 
   "subtitles.apocrypha.shield_broke": "屏障破碎",
   "subtitles.apocrypha.fire_and_brimstone": "降下硫磺与火",

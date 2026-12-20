@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.util.CurrentExperiencePoints;
-import com.rumin.apocrypha.util.functions.SonicBoom;
+import com.rumin.apocrypha.util.functions.SonicAttack;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,11 +52,11 @@ public class ShriekHornItem extends Item {
         if (!(level instanceof ServerLevel serverLevel)) return stack;
         if (CurrentExperiencePoints.get(serverPlayer) < EXPERIENCE_COST) return stack;
 
-        SonicBoom sonicBoom = new SonicBoom();
+        SonicAttack sonicAttack = new SonicAttack();
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, serverPlayer.getBoundingBox().inflate(5));
         for (Mob mob : mobs) {
-            sonicBoom.hurt(serverLevel, serverPlayer, mob, 3);
-            sonicBoom.push(serverPlayer, mob, 0.3, 4);
+            sonicAttack.sonicWaveHurt(serverLevel, serverPlayer, mob, 3);
+            sonicAttack.push(serverPlayer, mob, 0.3, 4);
         }
 
         sendParticles(serverLevel, serverPlayer);

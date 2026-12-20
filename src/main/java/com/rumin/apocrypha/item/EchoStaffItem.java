@@ -2,7 +2,7 @@ package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.util.CurrentExperiencePoints;
 import com.rumin.apocrypha.util.functions.LookedAtMob;
-import com.rumin.apocrypha.util.functions.SonicBoom;
+import com.rumin.apocrypha.util.functions.SonicAttack;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -67,16 +67,16 @@ public class EchoStaffItem extends Item {
             return stack;
         }
 
-        SonicBoom sonicBoom = new SonicBoom();
-        sonicBoom.hurt((ServerLevel) level, serverPlayer, target, 7);
+        SonicAttack sonicAttack = new SonicAttack();
+        sonicAttack.sonicWaveHurt((ServerLevel) level, serverPlayer, target, 7);
 
 
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, target.getBoundingBox().inflate(4));
         for (Mob mob : mobs) {
-            sonicBoom.push(serverPlayer, mob, 0.5, 2.5);
+            sonicAttack.push(serverPlayer, mob, 0.5, 2.5);
         }
 
-        sonicBoom.sendParticles((ServerLevel) level, serverPlayer, target);
+        sonicAttack.sendParticles((ServerLevel) level, serverPlayer, target);
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.0F, 1.0F);
 
         serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);

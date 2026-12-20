@@ -2,7 +2,7 @@ package com.rumin.apocrypha.entity.misc;
 
 import com.rumin.apocrypha.entity.ModEntities;
 import com.rumin.apocrypha.item.ModItems;
-import com.rumin.apocrypha.util.functions.SonicBoom;
+import com.rumin.apocrypha.util.functions.SonicAttack;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
@@ -47,11 +47,11 @@ public class ThrownCrackedEcho extends ThrowableBallProjectile {
                 LivingEntity.class, hitEntity.getBoundingBox().inflate(5),
                 e -> (e != hitEntity)
         );
-        SonicBoom sonicBoom = new SonicBoom();
+        SonicAttack sonicAttack = new SonicAttack();
         for (LivingEntity livingEntity : livingEntityList) {
-            sonicBoom.hurt(serverLevel, (LivingEntity) this.getOwner(), livingEntity, 12);
-            sonicBoom.push(hitEntity, livingEntity, 0.5, 1.0);
-            sonicBoom.sendParticles(serverLevel, hitEntity, livingEntity);
+            sonicAttack.sonicWaveHurt(serverLevel, (LivingEntity) this.getOwner(), livingEntity, 12);
+            sonicAttack.push(hitEntity, livingEntity, 0.5, 1.0);
+            sonicAttack.sendParticles(serverLevel, hitEntity, livingEntity);
         }
     }
 

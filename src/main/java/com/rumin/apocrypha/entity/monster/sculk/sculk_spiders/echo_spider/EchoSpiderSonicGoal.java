@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.echo_spider;
 
 import com.rumin.apocrypha.effect.ApocryphaMobEffects;
-import com.rumin.apocrypha.util.functions.SonicBoom;
+import com.rumin.apocrypha.util.functions.SonicAttack;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -29,7 +29,7 @@ public class EchoSpiderSonicGoal extends Goal {
 
     private static final double KEEP_AWAY_SPEED = 1.25;
     private static final double BACKOFF_SPEED = 0.75;
-    private static final float DAMAGE = 8.0F;
+    private static final float DAMAGE = 6.0F;
 
     private enum State {WAIT, CHARGE}
 
@@ -159,16 +159,16 @@ public class EchoSpiderSonicGoal extends Goal {
 
         if (!(this.mob.level() instanceof ServerLevel serverLevel)) return;
 
-        SonicBoom sonicBoom = new SonicBoom();
-        sonicBoom.sendParticles(serverLevel, this.mob, player);
+        SonicAttack sonicAttack = new SonicAttack();
+        sonicAttack.sendParticles(serverLevel, this.mob, player);
         this.mob.playSound(SoundEvents.WARDEN_SONIC_BOOM, 3.0F, 1.0F);
 
         if (this.mob.distanceTo(player) > MAX_ATTACK_RANGE) return;
         if (!(player instanceof ServerPlayer serverPlayer)) return;
         serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.FANG_TARGET, 400, 0, false, false, false));
 
-        sonicBoom.hurt(serverLevel, this.mob, serverPlayer, DAMAGE);
-        sonicBoom.push(this.mob, serverPlayer, 0.5, 2.5);
+        sonicAttack.sonicBoomHurt(serverLevel, this.mob, serverPlayer, DAMAGE);
+        sonicAttack.push(this.mob, serverPlayer, 0.5, 2.5);
     }
 
     private void beginCharge() {

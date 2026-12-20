@@ -2,7 +2,7 @@ package com.rumin.apocrypha.effect;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.sounds.ModSoundEvents;
-import com.rumin.apocrypha.util.functions.SonicBoom;
+import com.rumin.apocrypha.util.functions.SonicAttack;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -39,12 +39,12 @@ public class LionHeartEffect extends MobEffect {
                 Mob.class, livingEntity.getBoundingBox().inflate(5)
         );
 
-        SonicBoom sonicBoom = new SonicBoom();
+        SonicAttack sonicAttack = new SonicAttack();
 
         for (Mob mob : mobs) {
             if (mob.hasEffect(ApocryphaMobEffects.LION_HEART)) continue;
-            sonicBoom.hurt(serverLevel, livingEntity, mob, ROAR_DAMAGE);
-            sonicBoom.push(livingEntity, mob, 0.5, 1);
+            sonicAttack.sonicWaveHurt(serverLevel, livingEntity, mob, ROAR_DAMAGE);
+            sonicAttack.push(livingEntity, mob, 0.5, 1);
             mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
             mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
         }

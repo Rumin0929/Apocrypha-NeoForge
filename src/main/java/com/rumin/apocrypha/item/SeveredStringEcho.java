@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.util.CurrentExperiencePoints;
-import com.rumin.apocrypha.util.functions.SonicBoom;
+import com.rumin.apocrypha.util.functions.SonicAttack;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -80,7 +80,7 @@ public class SeveredStringEcho extends Item {
             attackCount = CurrentExperiencePoints.get(serverPlayer) / EXPERIENCE_COST;
         }
 
-        SonicBoom sonicBoom = new SonicBoom();
+        SonicAttack sonicAttack = new SonicAttack();
         Set<UUID> selected = new HashSet<>();
         List<Mob> targetList = new ArrayList<>();
 
@@ -93,7 +93,7 @@ public class SeveredStringEcho extends Item {
         if (targetList.isEmpty()) return false;
 
         for (Mob mob : targetList) {
-            sonicBoom.hurt(serverLevel, serverPlayer, mob, damage);
+            sonicAttack.sonicWaveHurt(serverLevel, serverPlayer, mob, damage);
             serverLevel.sendParticles(ParticleTypes.SCULK_SOUL, mob.getBoundingBox().getCenter().x, mob.getBoundingBox().getCenter().y, mob.getBoundingBox().getCenter().z,
                     4, 0.5, 0.5, 0.5, 0.02);
         }
@@ -118,7 +118,7 @@ public class SeveredStringEcho extends Item {
             attackCount = CurrentExperiencePoints.get(serverPlayer) / EXPERIENCE_COST;
         }
 
-        SonicBoom sonicBoom = new SonicBoom();
+        SonicAttack sonicAttack = new SonicAttack();
         Set<UUID> selected = new HashSet<>();
         List<Mob> targetList = new ArrayList<>();
 
@@ -131,7 +131,7 @@ public class SeveredStringEcho extends Item {
         if (targetList.isEmpty()) return stack;
 
         for (Mob mob : targetList) {
-            sonicBoom.hurt(serverLevel, serverPlayer, mob, DAMAGE_BASE_VALUE + 6);
+            sonicAttack.sonicWaveHurt(serverLevel, serverPlayer, mob, DAMAGE_BASE_VALUE + 6);
             serverLevel.sendParticles(ParticleTypes.SCULK_SOUL, mob.getBoundingBox().getCenter().x, mob.getBoundingBox().getCenter().y, mob.getBoundingBox().getCenter().z,
                     4, 0.5, 0.5, 0.5, 0.02);
         }

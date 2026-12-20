@@ -1,18 +1,34 @@
 package com.rumin.apocrypha.util.functions;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.phys.Vec3;
 
-public class SonicBoom {
-    public SonicBoom() {
+public class SonicAttack {
+    public SonicAttack() {
     }
 
-    public void hurt(ServerLevel serverLevel, LivingEntity attacker, LivingEntity victim, float damage) {
+    public void sonicBoomHurt(ServerLevel serverLevel, LivingEntity attacker, LivingEntity victim, float damage) {
         victim.hurtServer(serverLevel, serverLevel.damageSources().sonicBoom(attacker), damage);
+    }
+
+    public void sonicWaveHurt(ServerLevel serverLevel, LivingEntity attacker, LivingEntity victim, float damage) {
+        Holder<DamageType> type = serverLevel.registryAccess()
+                .lookupOrThrow(Registries.DAMAGE_TYPE)
+                .getOrThrow(ResourceKey.create(
+                        Registries.DAMAGE_TYPE,
+                        Identifier.fromNamespaceAndPath("apocrypha", "sonic_wave")
+                ));
+        victim.hurtServer(serverLevel, new DamageSource(type, attacker), damage);
     }
 
     public void push(LivingEntity attacker, LivingEntity victim, double knockbackVertical, double knockbackHorizonal) {
