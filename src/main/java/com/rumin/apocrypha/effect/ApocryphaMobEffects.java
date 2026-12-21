@@ -72,6 +72,8 @@ public class ApocryphaMobEffects {
                             0.8, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
+    public static final DeferredHolder<MobEffect, MobEffect> MAGIC_POWER =
+            EFFECTS.register("magic_power", () -> new MagicPowerEffect(MobEffectCategory.BENEFICIAL, 7215587));
 
 
     //  圣遗物

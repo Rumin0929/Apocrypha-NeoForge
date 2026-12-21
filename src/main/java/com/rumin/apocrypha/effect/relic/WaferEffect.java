@@ -25,7 +25,7 @@ public class WaferEffect extends MobEffect {
 
         //与幽灵buff的联动
         if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)) {
-            if (event.getSource().is(ModDamageTypeTags.HOSTILE_DAMAGE)
+            if (event.getSource().is(ModDamageTypeTags.IS_HOSTILE)
                     && serverPlayer.hasEffect(ApocryphaMobEffects.DIVINE_AEGIS)) return;
             if (event.getSource().is(ModDamageTypeTags.GHOST_IMMUNE_TO)) return;
             if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;

@@ -54,6 +54,7 @@
   "item.apocrypha.cracked_echo": "撕裂回声",
 
   "item.apocrypha.oozing_rotten_flesh": "渗血腐肉",
+  "item.apocrypha.magic_power_potion": "魔能药剂",
 
   "item.apocrypha.emerald_shard":"绿宝石碎片",
   "item.apocrypha.raw_silver": "粗银",
@@ -83,6 +84,7 @@
   "effect.apocrypha.shechem_curse": "示剑诅咒",
   "effect.apocrypha.fang_target": "獠牙目标",
   "effect.apocrypha.lion_heart": "狮子的心",
+  "effect.apocrypha.magic_power": "魔能",
 
   "entity.apocrypha.bloodsucking_zombie": "吸血僵尸",
   "entity.apocrypha.minion_vex": "仆从恼鬼",

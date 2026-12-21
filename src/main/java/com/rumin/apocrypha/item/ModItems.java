@@ -70,6 +70,8 @@ public class ModItems {
     public static final DeferredItem<Item> OOZING_ROTTEN_FLESH = ITEMS.registerSimpleItem("oozing_rotten_flesh",
             () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.OOZING_ROTTEN_FLESH)
                     .component(DataComponents.FOOD, ModFoods.OOZING_ROTTEN_FLESH));
+    public static final DeferredItem<Item> MAGIC_POWER_POTION =ITEMS.registerSimpleItem("magic_power_potion",
+            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.MAGIC_POWER_POTION));
 
     //    原材料
     public static final DeferredItem<Item> RAW_SILVER = ITEMS.registerSimpleItem("raw_silver");
@@ -106,7 +108,7 @@ public class ModItems {
     public static final DeferredItem<Item> EMPEROR_CARD = ITEMS.registerSimpleItem("tarot/emperor_card");
     public static final DeferredItem<Item> HIEROPHANT_CARD = ITEMS.registerItem("tarot/hierophant_card",
             HierophantCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.HIEROPHANT_CARD).useCooldown(6.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.HIEROPHANT_CARD).useCooldown(8.0F));
     public static final DeferredItem<Item> LOVERS_CARD = ITEMS.registerItem("tarot/lovers_card",
             LoversCardItem::new,
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.LOVERS_CARD).useCooldown(1.0F));

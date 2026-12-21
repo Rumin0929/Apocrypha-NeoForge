@@ -54,6 +54,7 @@
   "item.apocrypha.cracked_echo": "Cracked Echo",
 
   "item.apocrypha.oozing_rotten_flesh": "Blood-Oozing Rotten Flesh",
+  "item.apocrypha.magic_power_potion": "Magic Power Potion",
 
   "item.apocrypha.emerald_shard": "Emerald Shard",
   "item.apocrypha.raw_silver": "Raw Silver",
@@ -82,6 +83,7 @@
   "effect.apocrypha.shechem_curse": "Curse of Shechem",
   "effect.apocrypha.fang_target": "Fangs Target",
   "effect.apocrypha.lion_heart": "Lion's Heart",
+  "effect.apocrypha.magic_power": "Magic Power",
 
   "entity.apocrypha.bloodsucking_zombie": "Bloodsucking Zombie",
   "entity.apocrypha.minion_vex": "Minion Vex",

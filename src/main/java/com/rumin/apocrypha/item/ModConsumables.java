@@ -108,6 +108,12 @@ public class ModConsumables {
                                     new MobEffectInstance(ApocryphaMobEffects.BLOODLUST, 100, 0)
                             ), 0.8F
                     )).build();
+    public static final Consumable MAGIC_POWER_POTION = ModConsumables.defaultDrink()
+            .onConsume(
+                    new ApplyStatusEffectsConsumeEffect(
+                            new MobEffectInstance(ApocryphaMobEffects.MAGIC_POWER, 60 * 20, 0)
+                    )
+            ).build();
 
 
     //    圣遗物
@@ -124,6 +130,10 @@ public class ModConsumables {
 
     public static Consumable.Builder defaultFood() {
         return Consumable.builder().consumeSeconds(1.6F).animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT).hasConsumeParticles(true);
+    }
+
+    public static Consumable.Builder defaultDrink() {
+        return Consumable.builder().consumeSeconds(1.6F).animation(ItemUseAnimation.DRINK).sound(SoundEvents.GENERIC_DRINK).hasConsumeParticles(false);
     }
 
 }

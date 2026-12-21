@@ -18,7 +18,7 @@ public class DivineAegisEffect extends MobEffect {
     public static void damageHandler(LivingIncomingDamageEvent event){
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
         if (!serverPlayer.hasEffect(ApocryphaMobEffects.DIVINE_AEGIS))return;
-        if (event.getSource().is(ModDamageTypeTags.HOSTILE_DAMAGE)){
+        if (event.getSource().is(ModDamageTypeTags.IS_HOSTILE)){
             event.setCanceled(true);
             serverPlayer.addEffect(
                     new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY,20,0));
