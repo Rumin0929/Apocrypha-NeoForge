@@ -3,6 +3,7 @@ package com.rumin.apocrypha.entity;
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.entity.monster.MinionVex;
 import com.rumin.apocrypha.entity.monster.BloodsuckingZombie;
+import com.rumin.apocrypha.entity.monster.sculk.SculkSkeletonSkull;
 import com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.echo_spider.EchoSpider;
 import com.rumin.apocrypha.entity.monster.sculk.SculkSkeleton;
 import com.rumin.apocrypha.entity.monster.sculk.SculkZombie;
@@ -56,6 +57,11 @@ public class ModEntities {
                     .of(SculkSkeleton::new, MobCategory.MONSTER)
                     .sized(0.6F, 1.99F)
                     .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
+    public static final DeferredHolder<EntityType<?>, EntityType<SculkSkeletonSkull>> SCULK_SKELETON_SKULL =
+            ENTITIES.register("sculk_skeleton_skull", id -> EntityType.Builder
+                    .of(SculkSkeletonSkull::new, MobCategory.MONSTER)
+                    .sized(0.3125F, 0.3125F)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE, id)));
     public static final DeferredHolder<EntityType<?>, EntityType<EchoSpider>> ECHO_SPIDER =
             ENTITIES.register("echo_spider", id -> EntityType.Builder
                     .of(EchoSpider::new, MobCategory.MONSTER)
@@ -102,6 +108,7 @@ public class ModEntities {
                 .add(Attributes.ATTACK_DAMAGE, 5)
                 .add(Attributes.ARMOR, 2)
                 .build());
+        event.put(SCULK_SKELETON_SKULL.get(), SculkSkeletonSkull.createAttributes().build());
         event.put(ECHO_SPIDER.get(), Spider.createAttributes()
                 .add(Attributes.MAX_HEALTH, 18)
                 .add(Attributes.ARMOR, 4)

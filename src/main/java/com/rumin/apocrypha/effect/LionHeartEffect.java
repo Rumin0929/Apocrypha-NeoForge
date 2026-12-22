@@ -30,29 +30,31 @@ public class LionHeartEffect extends MobEffect {
     @SubscribeEvent
     public static void onDamage(LivingDamageEvent.Post event) {
         if (event.getHealthDamage() <= 0) return;
-        LivingEntity livingEntity = event.getEntity();
-        if (!livingEntity.hasEffect(ApocryphaMobEffects.LION_HEART)) return;
-        if (livingEntity.getRandom().nextFloat() > ROAR_CHANCE) return;
-        if (!(livingEntity.level() instanceof ServerLevel serverLevel)) return;
+        LivingEntity eventEntity = event.getEntity();
+        if (!eventEntity.hasEffect(ApocryphaMobEffects.LION_HEART)) return;
+        if (eventEntity.getRandom().nextFloat() > ROAR_CHANCE) return;
+        if (!(eventEntity.level() instanceof ServerLevel serverLevel)) return;
 
-        List<Mob> mobs = serverLevel.getEntitiesOfClass(
-                Mob.class, livingEntity.getBoundingBox().inflate(5)
+        List<LivingEntity> livingEntityList = serverLevel.getEntitiesOfClass(
+                LivingEntity.class,
+                eventEntity.getBoundingBox().inflate(5),
+                e -> e != eventEntity
         );
 
         SonicAttack sonicAttack = new SonicAttack();
 
-        for (Mob mob : mobs) {
-            if (mob.hasEffect(ApocryphaMobEffects.LION_HEART)) continue;
-            sonicAttack.sonicWaveHurt(serverLevel, livingEntity, mob, ROAR_DAMAGE);
-            sonicAttack.push(livingEntity, mob, 0.5, 1);
-            mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
-            mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
+        for (LivingEntity livingEntity : livingEntityList) {
+            if (livingEntity.hasEffect(ApocryphaMobEffects.LION_HEART)) continue;
+            sonicAttack.sonicWaveHurt(serverLevel, eventEntity, livingEntity, ROAR_DAMAGE);
+            sonicAttack.push(eventEntity, livingEntity, 0.5, 1);
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
+            livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
         }
 
-        serverLevel.playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(),
+        serverLevel.playSound(null, eventEntity.getX(), eventEntity.getY(), eventEntity.getZ(),
                 ModSoundEvents.LION_ROAR, SoundSource.PLAYERS, 1.0F, 1.0F);
         serverLevel.sendParticles(ParticleTypes.POOF,
-                livingEntity.getX(), livingEntity.getY() + 0.5, livingEntity.getZ(),
+                eventEntity.getX(), eventEntity.getY() + 0.5, eventEntity.getZ(),
                 30, 1.5, 0.3, 1.5, 0.03);
     }
 }

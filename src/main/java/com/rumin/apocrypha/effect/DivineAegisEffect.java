@@ -7,6 +7,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
@@ -16,15 +17,15 @@ public class DivineAegisEffect extends MobEffect {
     }
 
     public static void damageHandler(LivingIncomingDamageEvent event){
-        if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
-        if (!serverPlayer.hasEffect(ApocryphaMobEffects.DIVINE_AEGIS))return;
+        LivingEntity livingEntity = event.getEntity();
+        if (!livingEntity.hasEffect(ApocryphaMobEffects.DIVINE_AEGIS))return;
         if (event.getSource().is(ModDamageTypeTags.IS_HOSTILE)){
             event.setCanceled(true);
-            serverPlayer.addEffect(
+            livingEntity.addEffect(
                     new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY,20,0));
-            serverPlayer.removeEffect(ApocryphaMobEffects.DIVINE_AEGIS);
-            Level level=serverPlayer.level();
-            level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), ModSoundEvents.SHIELD_BROKE, SoundSource.PLAYERS, 1.0F, 1.0F);
+            livingEntity.removeEffect(ApocryphaMobEffects.DIVINE_AEGIS);
+            Level level= livingEntity.level();
+            level.playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), ModSoundEvents.SHIELD_BROKE, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
     }
 }

@@ -12,6 +12,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
@@ -32,6 +33,7 @@ public class ApocryphaClient {
         ENTITY_RENDERERS.registerRenderer(ModEntities.ECHO_SPIDER, EchoSpiderRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.SHRIEK_SPIDER, ShriekSpiderRenderer::new);
         ENTITY_RENDERERS.registerRenderer(ModEntities.FANG_SPIDER, FangSpiderRenderer::new);
+        ENTITY_RENDERERS.registerRenderer(ModEntities.SCULK_SKELETON_SKULL, SculkSkeletonSkullRenderer::new);
 
         ENTITY_RENDERERS.registerRenderer(ModEntities.THROWN_CRACKED_ECHO, ThrownItemRenderer::new);
     }
@@ -42,6 +44,12 @@ public class ApocryphaClient {
         // Do not forget to add translations for your config options to the en_us.json file.
         ENTITY_RENDERERS.register(modEventBus);
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+    }
+
+    @SubscribeEvent
+    static void registerLayers(EntityRenderersEvent.RegisterLayerDefinitions event) {
+        event.registerLayerDefinition(SculkSkeletonSkullRenderer.LAYER,
+                SculkSkeletonSkullRenderer::createSkullLayer);
     }
 
     @SubscribeEvent

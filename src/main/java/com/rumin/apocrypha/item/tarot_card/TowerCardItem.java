@@ -29,7 +29,7 @@ public class TowerCardItem extends Item {
             if (level instanceof ServerLevel serverLevel) {
                 for (int i = 0; i <= player.getRandom().nextInt(1, 5); i++) {
                     LightningBolt lightningBolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
-                    if (lightningBolt == null) return result;
+                    if (lightningBolt == null) continue;
                     lightningBolt.snapTo(player.getX() + player.getRandom().nextInt(-5, 6), player.getY(), player.getZ() + player.getRandom().nextInt(-5, 6), 0.0F, 0.0F);
                     serverLevel.addFreshEntity(lightningBolt);
                 }
