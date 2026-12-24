@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.client.entity;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.entity.monster.sculk.sculk_spiders.fang_spider.FangSpider;
+import com.rumin.apocrypha.world.entity.monster.sculk.sculk_spiders.fang_spider.FangSpider;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.SpiderRenderer;
 import net.minecraft.client.renderer.entity.layers.SpiderEyesLayer;

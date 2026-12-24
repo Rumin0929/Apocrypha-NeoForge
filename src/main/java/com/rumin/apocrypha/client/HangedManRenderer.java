@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.client;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.effect.ApocryphaMobEffects;
+import com.rumin.apocrypha.world.effect.ApocryphaMobEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;

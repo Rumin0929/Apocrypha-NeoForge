@@ -1,11 +1,11 @@
 package com.rumin.apocrypha;
 
 import com.rumin.apocrypha.attachment.ModAttachments;
-import com.rumin.apocrypha.block.ModBlocks;
-import com.rumin.apocrypha.effect.ApocryphaMobEffects;
-import com.rumin.apocrypha.entity.ModEntities;
-import com.rumin.apocrypha.item.ModCreativeModeTabs;
-import com.rumin.apocrypha.item.ModItems;
+import com.rumin.apocrypha.world.block.ModBlocks;
+import com.rumin.apocrypha.world.effect.ApocryphaMobEffects;
+import com.rumin.apocrypha.world.entity.ModEntities;
+import com.rumin.apocrypha.world.item.ModCreativeModeTabs;
+import com.rumin.apocrypha.world.item.ModItems;
 import com.rumin.apocrypha.sounds.ModSoundEvents;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;

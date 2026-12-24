@@ -1,7 +1,7 @@
 package com.rumin.apocrypha;
 
 import com.rumin.apocrypha.client.entity.*;
-import com.rumin.apocrypha.entity.ModEntities;
+import com.rumin.apocrypha.world.entity.ModEntities;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.VexRenderer;

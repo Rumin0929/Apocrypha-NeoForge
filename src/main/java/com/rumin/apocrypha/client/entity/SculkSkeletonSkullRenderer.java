@@ -2,7 +2,7 @@ package com.rumin.apocrypha.client.entity;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.entity.monster.sculk.SculkSkeletonSkull;
+import com.rumin.apocrypha.world.entity.monster.sculk.SculkSkeletonSkull;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
