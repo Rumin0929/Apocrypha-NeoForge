@@ -60,6 +60,7 @@ public class ModCreativeModeTabs {
                     .displayItems((itemDisplayParameters, output) -> {
                         output.accept(ModItems.WAFER);
                         output.accept(ModItems.ETERNAL_HEART);
+                        output.accept(ModItems.THORNS_CROWN);
                         output.accept(ModItems.BERSERK_BLOOD_RING);
 
                     }).build());

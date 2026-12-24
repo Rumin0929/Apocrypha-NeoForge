@@ -78,7 +78,7 @@ public class ApocryphaMobEffects {
 
     //  圣遗物
     public static final DeferredHolder<MobEffect, MobEffect> WAFER =
-            EFFECTS.register("wafer", () -> new WaferEffect(MobEffectCategory.NEUTRAL, 15526857));
+            EFFECTS.register("wafer", () -> new WaferEffect(MobEffectCategory.BENEFICIAL, 15526857));
     public static final DeferredHolder<MobEffect, MobEffect> ETERNAL_HEART =
             EFFECTS.register("eternal_heart", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 15398143) {
                 {
@@ -87,8 +87,16 @@ public class ApocryphaMobEffects {
                             8.0, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
+    public static final DeferredHolder<MobEffect, MobEffect> THORNS_CROWN =
+            EFFECTS.register("thorns_crown", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 15398143) {
+                {
+                    addAttributeModifier(Attributes.ATTACK_DAMAGE,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.thorns_crown"),
+                            3.0, AttributeModifier.Operation.ADD_VALUE);
+                }
+            });
     public static final DeferredHolder<MobEffect, MobEffect> BERSERK_BLOOD_RING =
-            EFFECTS.register("berserk_blood_ring", () -> new BerserkBloodRingEffect(MobEffectCategory.NEUTRAL, 7606302));
+            EFFECTS.register("berserk_blood_ring", () -> new BerserkBloodRingEffect(MobEffectCategory.BENEFICIAL, 7606302));
 
 
     public static void register(IEventBus bus) {

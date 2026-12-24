@@ -1,6 +1,7 @@
 package com.rumin.apocrypha.world.item;
 
 import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.expansion.ModEnumParams;
 import com.rumin.apocrypha.world.entity.ModEntities;
 import com.rumin.apocrypha.world.item.magic_item.*;
 import com.rumin.apocrypha.world.item.projectile.CrackedEchoItem;
@@ -165,11 +166,21 @@ public class ModItems {
 
     //    圣遗物
     public static final DeferredItem<Item> WAFER = ITEMS.registerSimpleItem("wafer",
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
+                    .useCooldown(3.0F)
+                    .rarity(ModEnumParams.LEGENDARY.getValue()));
     public static final DeferredItem<Item> ETERNAL_HEART = ITEMS.registerSimpleItem("eternal_heart",
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
+                    .useCooldown(3.0F)
+                    .rarity(Rarity.RARE));
+    public static final DeferredItem<Item> THORNS_CROWN = ITEMS.registerSimpleItem("thorns_crown",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
+                    .useCooldown(3.0F)
+                    .rarity(Rarity.RARE));
     public static final DeferredItem<Item> BERSERK_BLOOD_RING = ITEMS.registerSimpleItem("berserk_blood_ring",
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
+                    .useCooldown(3.0F)
+                    .rarity(Rarity.RARE));
 
 
     public static void register(IEventBus eventBus) {
