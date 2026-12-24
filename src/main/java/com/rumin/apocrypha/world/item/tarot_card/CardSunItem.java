@@ -3,6 +3,7 @@ package com.rumin.apocrypha.world.item.tarot_card;
 import com.rumin.apocrypha.toolbox.functions.TimeController;
 import net.minecraft.core.Holder;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.clock.WorldClock;
@@ -20,21 +21,19 @@ public class CardSunItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         InteractionResult result = super.use(level, player, hand);
 
-        if (!level.isClientSide()) {
+        if (level instanceof ServerLevel serverLevel) {
             MinecraftServer server = level.getServer();
-            if (server != null) {
-                Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
-                long currentTime = server.clockManager().getInstance(clock).totalTicks();
-                long currentDayTime = currentTime % 24000;
-                if (currentDayTime >= 11834 && currentDayTime < 22200) {
-                    server.clockManager().setTotalTicks(clock, currentTime - currentDayTime + 30000);
-                } else if (currentDayTime < 11834) {
-                    TimeController.accelerate(server, currentTime - currentDayTime + 11834, 0.2F, 8);
-                } else {
-                    TimeController.accelerate(server, currentTime - currentDayTime + 35834, 0.2F, 8);
-                }
-                server.setWeatherParameters(0, 0, false, false);
+            Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
+            long currentTime = server.clockManager().getInstance(clock).totalTicks();
+            long currentDayTime = currentTime % 24000;
+            if (currentDayTime >= 11834 && currentDayTime < 22200) {
+                server.clockManager().setTotalTicks(clock, currentTime - currentDayTime + 30000);
+            } else if (currentDayTime < 11834) {
+                TimeController.accelerate(serverLevel, currentTime - currentDayTime + 11834, 0.2F, 8);
+            } else {
+                TimeController.accelerate(serverLevel, currentTime - currentDayTime + 35834, 0.2F, 8);
             }
+            server.setWeatherParameters(0, 0, false, false);
         }
 
         return result;

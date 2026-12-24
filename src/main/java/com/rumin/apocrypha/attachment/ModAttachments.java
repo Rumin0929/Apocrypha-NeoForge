@@ -1,5 +1,7 @@
 package com.rumin.apocrypha.attachment;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.rumin.apocrypha.Apocrypha;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.bus.api.IEventBus;
@@ -19,6 +21,18 @@ public final class ModAttachments {
             ATTACHMENT_TYPES.register("shechem_cursed",
                     () -> AttachmentType.builder(() -> false)
                             .sync(ByteBufCodecs.BOOL)
+                            .build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> ACCELERATE_PRIORITY =
+            ATTACHMENT_TYPES.register("accelerate_priority",
+                    () -> AttachmentType.builder(() -> 0)
+                            .sync(ByteBufCodecs.INT)
+                            .serialize(Codec.INT.fieldOf("accelerate_priority"))
+                            .build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> ACCELERATE_TARGET =
+            ATTACHMENT_TYPES.register("accelerate_target",
+                    () -> AttachmentType.builder(() -> 0L)
+                            .sync(ByteBufCodecs.LONG)
+                            .serialize(Codec.LONG.fieldOf("accelerate_target"))
                             .build());
 
     public static void register(IEventBus bus) {

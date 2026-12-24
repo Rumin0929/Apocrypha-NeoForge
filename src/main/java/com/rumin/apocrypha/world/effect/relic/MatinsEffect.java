@@ -1,6 +1,5 @@
 package com.rumin.apocrypha.world.effect.relic;
 
-import com.mojang.logging.LogUtils;
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.world.effect.ApocryphaMobEffects;
 import net.minecraft.core.Holder;
@@ -15,12 +14,10 @@ import net.minecraft.world.effect.MobEffects;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
-import org.slf4j.Logger;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
 public class MatinsEffect extends MobEffect {
     private static final long TOLERANCE = 20L;
-    public static final Logger LOGGER = LogUtils.getLogger();
 
     public MatinsEffect(MobEffectCategory category, int color) {
         super(category, color);

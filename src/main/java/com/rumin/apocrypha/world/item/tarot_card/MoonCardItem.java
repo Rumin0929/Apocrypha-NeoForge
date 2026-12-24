@@ -3,6 +3,7 @@ package com.rumin.apocrypha.world.item.tarot_card;
 import com.rumin.apocrypha.toolbox.functions.TimeController;
 import net.minecraft.core.Holder;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.clock.WorldClock;
@@ -21,16 +22,14 @@ public class MoonCardItem extends Item {
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         InteractionResult result = super.use(level, player, hand);
 
-        if (!level.isClientSide()) {
-            MinecraftServer server = level.getServer();
-            if (server != null) {
-                Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
-                long currentTime = server.clockManager().getInstance(clock).totalTicks();
-                long currentDay = currentTime / 24000;
-                long targetTime = currentDay * 24000 + 11834;
-                if (targetTime <= currentTime) targetTime += 24000;
-                TimeController.accelerate(server, targetTime, 120, 16);
-            }
+        if (level instanceof ServerLevel serverLevel) {
+            MinecraftServer server = serverLevel.getServer();
+            Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
+            long currentTime = server.clockManager().getInstance(clock).totalTicks();
+            long currentDay = currentTime / 24000;
+            long targetTime = currentDay * 24000 + 11834;
+            if (targetTime <= currentTime) targetTime += 24000;
+            TimeController.accelerate(serverLevel, targetTime, 120, 16);
         }
 
         return result;
