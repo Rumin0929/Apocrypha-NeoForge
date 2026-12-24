@@ -23,13 +23,13 @@ public class JudgementCardItem extends Item {
         InteractionResult result = super.use(level, player, hand);
 
         if (!level.isClientSide()) {
-            ServerLevel serverLevel =(ServerLevel) level;
-            RainFireAndBrimstone rainFireAndBrimstone =RainFireAndBrimstone.JUDGEMENT_CARD;
-            List<BlockPos> blockPosList =rainFireAndBrimstone.selectTarget(serverLevel,player);
-            for (BlockPos blockPos:blockPosList){
-                rainFireAndBrimstone.destroyTarget(blockPos,serverLevel,player);
+            ServerLevel serverLevel = (ServerLevel) level;
+            RainFireAndBrimstone rainFireAndBrimstone = RainFireAndBrimstone.JUDGEMENT_CARD;
+            List<BlockPos> blockPosList = rainFireAndBrimstone.selectTarget(serverLevel, player);
+            for (BlockPos blockPos : blockPosList) {
+                rainFireAndBrimstone.destroyTarget(blockPos, serverLevel, player);
             }
-            level.playSound(null,player.getX(),player.getY(),player.getZ(), ModSoundEvents.FIRE_AND_BRIMSTONE, SoundSource.PLAYERS,1.0F,1.0F);
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSoundEvents.FIRE_AND_BRIMSTONE, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
 
         return result;

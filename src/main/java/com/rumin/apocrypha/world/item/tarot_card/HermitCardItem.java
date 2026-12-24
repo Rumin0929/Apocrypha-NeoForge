@@ -10,16 +10,18 @@ import net.minecraft.world.level.Level;
 
 public class HermitCardItem extends Item {
 
-    public HermitCardItem(Properties properties){super(properties);}
+    public HermitCardItem(Properties properties) {
+        super(properties);
+    }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand){
-        InteractionResult result=super.use(level,player,hand);
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        InteractionResult result = super.use(level, player, hand);
 
-        if (!level.isClientSide()){
-            MinecraftServer server=level.getServer();
-            if (server!=null) {
-                TimeController.pause(server,5.0F);
+        if (!level.isClientSide()) {
+            MinecraftServer server = level.getServer();
+            if (server != null) {
+                TimeController.pause(server, 5.0F);
             }
         }
 

@@ -177,6 +177,10 @@ public class ModItems {
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
                     .useCooldown(3.0F)
                     .rarity(Rarity.RARE));
+    public static final DeferredItem<Item> MATINS = ITEMS.registerSimpleItem("matins",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
+                    .useCooldown(3.0F)
+                    .rarity(Rarity.UNCOMMON));
     public static final DeferredItem<Item> BERSERK_BLOOD_RING = ITEMS.registerSimpleItem("berserk_blood_ring",
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
                     .useCooldown(3.0F)

@@ -27,13 +27,13 @@ public class DevilCardItem extends Item {
                     MinionVex vex = ModEntities.MINION_VEX.get().create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
                     if (vex == null) continue;
                     double offset = index == 0 ? -0.8 : 0.8;
-                    vex.snapTo(player.getX()+offset,player.getY()+2.8,player.getZ(),0.0F,0.0F);
-                    vex.finalizeSpawn(serverLevel,serverLevel.getCurrentDifficultyAt(vex.blockPosition()), EntitySpawnReason.MOB_SUMMONED,null);
+                    vex.snapTo(player.getX() + offset, player.getY() + 2.8, player.getZ(), 0.0F, 0.0F);
+                    vex.finalizeSpawn(serverLevel, serverLevel.getCurrentDifficultyAt(vex.blockPosition()), EntitySpawnReason.MOB_SUMMONED, null);
                     vex.setSummoner(player);
-                    vex.setLimitedLife(20*(60+serverLevel.getRandom().nextInt(60)));
+                    vex.setLimitedLife(20 * (60 + serverLevel.getRandom().nextInt(60)));
                     serverLevel.addFreshEntity(vex);
                 }
-                level.playSound(null,player.getX(),player.getY(),player.getZ(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.PLAYERS,1.0F,1.0F);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.EVOKER_PREPARE_SUMMON, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
         }
 

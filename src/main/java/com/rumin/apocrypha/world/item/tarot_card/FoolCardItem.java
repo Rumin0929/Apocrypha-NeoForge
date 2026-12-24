@@ -15,17 +15,17 @@ import net.minecraft.world.level.portal.TeleportTransition;
 import java.util.Objects;
 
 public class FoolCardItem extends Item {
-    public FoolCardItem (Properties properties){
+    public FoolCardItem(Properties properties) {
         super(properties);
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand){
-        InteractionResult result=super.use(level,player,hand);
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        InteractionResult result = super.use(level, player, hand);
 
-        if (!level.isClientSide()){
-            if (player instanceof ServerPlayer serverPlayer){
-                serverPlayer.setRespawnPosition(null,false);//删除个人重生点
+        if (!level.isClientSide()) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                serverPlayer.setRespawnPosition(null, false);//删除个人重生点
                 Objects.requireNonNull(serverPlayer.getAttribute(Attributes.MAX_HEALTH)).setBaseValue(20.0F);//将血量上限设为20
                 serverPlayer.setHealth(20);//将血量设为20
                 serverPlayer.getFoodData().setFoodLevel(20);//将饥饿值设为20
@@ -36,11 +36,11 @@ public class FoolCardItem extends Item {
                 IrremovableEffect.removeAll(serverPlayer);//清除所有状态效果
                 DoomCurse.clearTag(player);//清除可能的死亡诅咒标记
                 TeleportInvulnerability.clearTag(player);//清除可能的传送无敌标记
-                serverPlayer.teleport(TeleportTransition.createDefault(serverPlayer,TeleportTransition.DO_NOTHING));//传送回世界出生点
+                serverPlayer.teleport(TeleportTransition.createDefault(serverPlayer, TeleportTransition.DO_NOTHING));//传送回世界出生点
             }
 
         }
 
-        return  result;
+        return result;
     }
 }

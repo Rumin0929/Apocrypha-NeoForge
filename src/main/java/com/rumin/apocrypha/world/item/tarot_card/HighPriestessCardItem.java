@@ -26,9 +26,9 @@ public class HighPriestessCardItem extends Item {
             if ((player instanceof ServerPlayer serverPlayer)) {
                 RandomizableContainer targetContainer = LookedAtContainer.findContainer(serverPlayer);
                 SimpleContainer temporaryContainer = ContainerLoot.previewLoot(serverPlayer, targetContainer);
-                if (temporaryContainer ==null){
+                if (temporaryContainer == null) {
                     serverPlayer.sendSystemMessage(Component.literal("这个箱子已经开过了").withStyle(ChatFormatting.GRAY));
-                }else {
+                } else {
                     ContainerLoot.sendLoot(serverPlayer, temporaryContainer);
                 }
 

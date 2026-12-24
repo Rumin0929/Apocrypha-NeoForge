@@ -61,6 +61,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.WAFER);
                         output.accept(ModItems.ETERNAL_HEART);
                         output.accept(ModItems.THORNS_CROWN);
+                        output.accept(ModItems.MATINS);
                         output.accept(ModItems.BERSERK_BLOOD_RING);
 
                     }).build());

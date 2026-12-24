@@ -15,16 +15,16 @@ public class HierophantCardItem extends Item {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand){
-        InteractionResult result=super.use(level, player, hand);
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        InteractionResult result = super.use(level, player, hand);
 
-        if (!level.isClientSide()){
-            if (player instanceof ServerPlayer serverPlayer){
-                if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)){
-                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY,70,0));
-                }else {
-                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY,140,0));
-                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.HEMOPHOBIA,140,0));
+        if (!level.isClientSide()) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)) {
+                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY, 70, 0));
+                } else {
+                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY, 140, 0));
+                    serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.HEMOPHOBIA, 140, 0));
                 }
             }
         }

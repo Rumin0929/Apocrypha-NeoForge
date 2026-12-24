@@ -29,7 +29,7 @@ public class MoonCardItem extends Item {
                 long currentDay = currentTime / 24000;
                 long targetTime = currentDay * 24000 + 11834;
                 if (targetTime <= currentTime) targetTime += 24000;
-                TimeController.accelerate(server, targetTime, 120,16);
+                TimeController.accelerate(server, targetTime, 120, 16);
             }
         }
 

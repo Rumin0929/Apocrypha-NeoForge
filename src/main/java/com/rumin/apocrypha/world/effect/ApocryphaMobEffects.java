@@ -2,6 +2,7 @@ package com.rumin.apocrypha.world.effect;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.world.effect.relic.BerserkBloodRingEffect;
+import com.rumin.apocrypha.world.effect.relic.MatinsEffect;
 import com.rumin.apocrypha.world.effect.relic.WaferEffect;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -95,6 +96,8 @@ public class ApocryphaMobEffects {
                             3.0, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
+    public static final DeferredHolder<MobEffect, MobEffect> MATINS =
+            EFFECTS.register("matins", () -> new MatinsEffect(MobEffectCategory.BENEFICIAL, 15398143));
     public static final DeferredHolder<MobEffect, MobEffect> BERSERK_BLOOD_RING =
             EFFECTS.register("berserk_blood_ring", () -> new BerserkBloodRingEffect(MobEffectCategory.BENEFICIAL, 7606302));
 

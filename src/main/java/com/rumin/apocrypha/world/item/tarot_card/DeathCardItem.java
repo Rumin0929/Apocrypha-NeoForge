@@ -15,13 +15,13 @@ public class DeathCardItem extends Item {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand){
-        InteractionResult result=super.use(level, player, hand);
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        InteractionResult result = super.use(level, player, hand);
 
-        if (!level.isClientSide()){
-            if (player instanceof ServerPlayer serverPlayer){
+        if (!level.isClientSide()) {
+            if (player instanceof ServerPlayer serverPlayer) {
                 serverPlayer.setHealth(0.001F);
-                level.playSound(null,player.getX(),player.getY(),player.getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.PLAYERS,1.0F,1.0F);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
         }
 

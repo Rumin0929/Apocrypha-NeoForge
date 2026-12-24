@@ -19,32 +19,32 @@ import net.minecraft.world.level.Level;
 import java.util.Random;
 
 public class CardWheelOfFortuneItem extends Item {
-    public CardWheelOfFortuneItem(Properties properties){
+    public CardWheelOfFortuneItem(Properties properties) {
         super(properties);
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand){
-        InteractionResult result=super.use(level, player, hand);
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        InteractionResult result = super.use(level, player, hand);
 
-        if (!level.isClientSide()){
-            MinecraftServer server=level.getServer();
-            if (server!=null){
-                Holder<WorldClock>clock=server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
-                long currentTime=server.clockManager().getInstance(clock).totalTicks();
-                Random r=new Random();
-                long aliveTime=r.nextLong(7200,12001);
-                long doomTime =currentTime+aliveTime;
+        if (!level.isClientSide()) {
+            MinecraftServer server = level.getServer();
+            if (server != null) {
+                Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
+                long currentTime = server.clockManager().getInstance(clock).totalTicks();
+                Random r = new Random();
+                long aliveTime = r.nextLong(7200, 12001);
+                long doomTime = currentTime + aliveTime;
                 TeleportInvulnerability.setTag(player);
-                boolean outcome= DoomCurse.trySetTag(player, doomTime);
-                if (outcome){
+                boolean outcome = DoomCurse.trySetTag(player, doomTime);
+                if (outcome) {
                     player.sendSystemMessage(Component.literal
-                            ("你将在"+(aliveTime/20/60+1)+"分钟内死亡，在这期间为所欲为吧")
+                                    ("你将在" + (aliveTime / 20 / 60 + 1) + "分钟内死亡，在这期间为所欲为吧")
                             .withStyle(ChatFormatting.RED));
-                    level.playSound(null,player.getX(),player.getY(),player.getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.PLAYERS,1.0F,1.0F);
-                }else {
+                    level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.ELDER_GUARDIAN_CURSE, SoundSource.PLAYERS, 1.0F, 1.0F);
+                } else {
                     player.sendSystemMessage(Component.literal
-                            ("你已身患诅咒")
+                                    ("你已身患诅咒")
                             .withStyle(ChatFormatting.DARK_RED));
                 }
             }

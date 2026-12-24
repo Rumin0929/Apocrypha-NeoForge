@@ -16,13 +16,13 @@ public class MagicianCardItem extends Item {
     }
 
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand hand){
-        InteractionResult result=super.use(level, player, hand);
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
+        InteractionResult result = super.use(level, player, hand);
 
-        if (!level.isClientSide()){
-            if (player instanceof ServerPlayer serverPlayer){
-                MobTransmuter.transmuteAround(serverPlayer,12);
-                level.playSound(null,player.getX(),player.getY(),player.getZ(), SoundEvents.EVOKER_PREPARE_WOLOLO, SoundSource.PLAYERS,1.0F,1.0F);
+        if (!level.isClientSide()) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                MobTransmuter.transmuteAround(serverPlayer, 12);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.EVOKER_PREPARE_WOLOLO, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
         }
 
