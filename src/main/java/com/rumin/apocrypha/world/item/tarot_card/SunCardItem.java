@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
 public class SunCardItem extends Item {
+    private static final int PRIORITY =16;
 
     public SunCardItem(Properties properties) {
         super(properties);
@@ -29,7 +30,7 @@ public class SunCardItem extends Item {
             long currentDay = currentTime / 24000;
             long targetTime = currentDay * 24000 + 22200;
             if (targetTime <= currentTime) targetTime += 24000;
-            TimeController.accelerate(serverLevel, targetTime, 120, 16);
+            TimeController.accelerate(serverLevel, targetTime, 120, PRIORITY);
 
 
             server.setWeatherParameters(0, 0, false, false);

@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
 public class MoonCardItem extends Item {
+    private static final int PRIORITY =16;
 
     public MoonCardItem(Properties properties) {
         super(properties);
@@ -29,7 +30,7 @@ public class MoonCardItem extends Item {
             long currentDay = currentTime / 24000;
             long targetTime = currentDay * 24000 + 11834;
             if (targetTime <= currentTime) targetTime += 24000;
-            TimeController.accelerate(serverLevel, targetTime, 120, 16);
+            TimeController.accelerate(serverLevel, targetTime, 120, PRIORITY);
         }
 
         return result;
