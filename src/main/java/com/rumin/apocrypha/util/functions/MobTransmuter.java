@@ -1,6 +1,5 @@
 package com.rumin.apocrypha.util.functions;
 
-import com.rumin.apocrypha.entity.ModEntities;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;

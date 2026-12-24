@@ -25,7 +25,7 @@ public class ApocryphaMobEffects {
     public static final DeferredHolder<MobEffect, MobEffect> HEMOPHOBIA =
             EFFECTS.register("hemophobia", () -> new HemophobiaEffect(MobEffectCategory.HARMFUL, 7043727));
     public static final DeferredHolder<MobEffect, MobEffect> GHOST =
-            EFFECTS.register("ghost", () -> new MobEffect(MobEffectCategory.NEUTRAL, 2367022) {
+            EFFECTS.register("ghost", () -> new GhostEffect(MobEffectCategory.NEUTRAL, 2367022) {
                 {
                     addAttributeModifier(Attributes.ATTACK_DAMAGE,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.ghost"),

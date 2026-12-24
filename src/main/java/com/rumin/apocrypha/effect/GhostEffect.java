@@ -16,7 +16,7 @@ public class GhostEffect extends MobEffect {
         super(category, color);
     }
 
-
+    @SubscribeEvent
     public static void damageHandler(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
         if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)) {
@@ -29,9 +29,9 @@ public class GhostEffect extends MobEffect {
     }
 
     @SubscribeEvent
-    public static void noHeal(LivingHealEvent event){
-        if (!(event.getEntity() instanceof ServerPlayer serverPlayer))return;
-        if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)){
+    public static void noHeal(LivingHealEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
+        if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)) {
             event.setCanceled(true);
         }
     }

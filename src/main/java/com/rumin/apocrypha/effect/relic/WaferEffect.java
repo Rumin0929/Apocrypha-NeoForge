@@ -21,7 +21,7 @@ public class WaferEffect extends MobEffect {
     public static void damageHandler(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
         if (!(serverPlayer.hasEffect(ApocryphaMobEffects.WAFER))) return;
-        event.setAmount(event.getOriginalAmount() * 0.5F);
+        event.setAmount(event.getAmount() * 0.5F);
 
         //与幽灵buff的联动
         if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)) {

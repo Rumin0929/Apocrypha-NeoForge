@@ -7,10 +7,6 @@
     "subtitle": "subtitles.apocrypha.fire_and_brimstone",
     "sounds": ["apocrypha:fire_and_brimstone"]
   },
-  "specialist": {
-    "subtitle": "subtitles.apocrypha.specialist",
-    "sounds": ["apocrypha:specialist_1","apocrypha:specialist_2"]
-  },
   "lion_roar": {
     "subtitle": "subtitles.apocrypha.lion_roar",
     "sounds": ["apocrypha:lion_roar_1","apocrypha:lion_roar_2"]

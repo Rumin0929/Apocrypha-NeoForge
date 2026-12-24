@@ -59,6 +59,8 @@ public class ModConsumables {
                     )
             ).build();
 
+    public static final Consumable JUSTICE_CARD = ModConsumables.defaultTarot().build();
+
     public static final Consumable HANGED_MAN_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
@@ -125,7 +127,7 @@ public class ModConsumables {
     }
 
     public static Consumable.Builder defaultRelic() {
-        return Consumable.builder().consumeSeconds(0F).animation(ItemUseAnimation.NONE).sound(SoundEvents.TRIDENT_THUNDER).hasConsumeParticles(false);
+        return Consumable.builder().consumeSeconds(0.1F).animation(ItemUseAnimation.NONE).sound(SoundEvents.TRIDENT_THUNDER).hasConsumeParticles(false);
     }
 
     public static Consumable.Builder defaultFood() {

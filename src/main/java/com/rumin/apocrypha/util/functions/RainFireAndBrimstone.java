@@ -18,8 +18,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public enum RainFireAndBrimstone {
-    JUDGEMENT_CARD(12,4,7,60),
-    SODOM_FIRE_AND_BRIMSTONE(12,4,7,11);
+    JUDGEMENT_CARD(12, 4, 7, 60),
+    SODOM_FIRE_AND_BRIMSTONE(12, 4, 7, 11);
+
+    private final double selectRadius;
+    private final int selectCountOrigin;
+    private final int selectCountBound;
+    private final float damage;
 
     RainFireAndBrimstone(double selectRadius, int selectCountOrigin, int selectCountBound, float damage) {
         this.selectRadius = selectRadius;
@@ -27,11 +32,6 @@ public enum RainFireAndBrimstone {
         this.selectCountBound = selectCountBound;
         this.damage = damage;
     }
-
-    private final double selectRadius;
-    private final int selectCountOrigin;
-    private final int selectCountBound;
-    private final float damage;
 
     public List<BlockPos> selectTarget(ServerLevel serverLevel, Player player) {
         List<BlockPos> blockPosList = new ArrayList<>();

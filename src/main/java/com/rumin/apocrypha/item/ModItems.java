@@ -2,9 +2,6 @@ package com.rumin.apocrypha.item;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.entity.ModEntities;
-import com.rumin.apocrypha.item.relic.BerserkBloodRingItem;
-import com.rumin.apocrypha.item.relic.EternalHeartItem;
-import com.rumin.apocrypha.item.relic.WaferItem;
 import com.rumin.apocrypha.item.tarot_card.*;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;
@@ -70,8 +67,8 @@ public class ModItems {
     public static final DeferredItem<Item> OOZING_ROTTEN_FLESH = ITEMS.registerSimpleItem("oozing_rotten_flesh",
             () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.OOZING_ROTTEN_FLESH)
                     .component(DataComponents.FOOD, ModFoods.OOZING_ROTTEN_FLESH));
-    public static final DeferredItem<Item> MAGIC_POWER_POTION =ITEMS.registerSimpleItem("magic_power_potion",
-            ()->new Item.Properties().component(DataComponents.CONSUMABLE,ModConsumables.MAGIC_POWER_POTION));
+    public static final DeferredItem<Item> MAGIC_POWER_POTION = ITEMS.registerSimpleItem("magic_power_potion",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.MAGIC_POWER_POTION));
 
     //    原材料
     public static final DeferredItem<Item> RAW_SILVER = ITEMS.registerSimpleItem("raw_silver");
@@ -122,7 +119,9 @@ public class ModItems {
     public static final DeferredItem<Item> WHEEL_OF_FORTUNE_CARD = ITEMS.registerItem("tarot/wheel_of_fortune_card",
             WheelOfFortuneCardItem::new,
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.WHEEL_OF_FORTUNE_CARD).useCooldown(60.0F));
-    public static final DeferredItem<Item> JUSTICE_CARD = ITEMS.registerSimpleItem("tarot/justice_card");
+    public static final DeferredItem<Item> JUSTICE_CARD = ITEMS.registerItem("tarot/justice_card",
+            JusticeCardItem::new,
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.JUSTICE_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> HANGED_MAN_CARD = ITEMS.registerSimpleItem("tarot/hanged_man_card",
             () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.HANGED_MAN_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> DEATH_CARD = ITEMS.registerItem("tarot/death_card",
@@ -161,14 +160,11 @@ public class ModItems {
 
 
     //    圣遗物
-    public static final DeferredItem<Item> WAFER = ITEMS.registerItem("wafer",
-            WaferItem::new,
+    public static final DeferredItem<Item> WAFER = ITEMS.registerSimpleItem("wafer",
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
-    public static final DeferredItem<Item> ETERNAL_HEART = ITEMS.registerItem("eternal_heart",
-            EternalHeartItem::new,
+    public static final DeferredItem<Item> ETERNAL_HEART = ITEMS.registerSimpleItem("eternal_heart",
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
-    public static final DeferredItem<Item> BERSERK_BLOOD_RING = ITEMS.registerItem("berserk_blood_ring",
-            BerserkBloodRingItem::new,
+    public static final DeferredItem<Item> BERSERK_BLOOD_RING = ITEMS.registerSimpleItem("berserk_blood_ring",
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC).useCooldown(3.0F));
 
 
