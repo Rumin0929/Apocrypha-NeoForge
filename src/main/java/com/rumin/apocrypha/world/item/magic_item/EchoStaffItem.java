@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.world.item.magic_item;
 
-import com.rumin.apocrypha.toolbox.util.CurrentExperiencePoints;
+import com.rumin.apocrypha.toolbox.util.ExpManager;
 import com.rumin.apocrypha.toolbox.functions.LookedAtMob;
 import com.rumin.apocrypha.toolbox.functions.SonicAttack;
 import net.minecraft.server.level.ServerLevel;
@@ -32,9 +32,7 @@ public class EchoStaffItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (CurrentExperiencePoints.get(player) < EXPERIENCE_COST) {
-            return InteractionResult.FAIL;
-        }
+        if (!ExpManager.canPayExperience(player, EXPERIENCE_COST)) return InteractionResult.FAIL;
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
     }
@@ -53,7 +51,7 @@ public class EchoStaffItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (!(user instanceof ServerPlayer serverPlayer)) return stack;
         if (level.isClientSide()) return stack;
-        if (CurrentExperiencePoints.get(serverPlayer) < EXPERIENCE_COST) return stack;
+        if (!ExpManager.canPayExperience(serverPlayer, EXPERIENCE_COST)) return stack;
 
         LookedAtMob lookedAtMob = LookedAtMob.ECHO_STAFF;
         Mob target = lookedAtMob.findMob(serverPlayer);
@@ -63,7 +61,7 @@ public class EchoStaffItem extends Item {
             serverPlayer.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 100, 0));
             level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 1.0F, 1.0F);
 
-            serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);
+            ExpManager.handleMagicWeaponExpCost(serverPlayer, EXPERIENCE_COST);
             return stack;
         }
 
@@ -79,7 +77,7 @@ public class EchoStaffItem extends Item {
         sonicAttack.sendParticles((ServerLevel) level, serverPlayer, target);
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.0F, 1.0F);
 
-        serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);
+        ExpManager.handleMagicWeaponExpCost(serverPlayer, EXPERIENCE_COST);
         stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());
         return stack;
     }

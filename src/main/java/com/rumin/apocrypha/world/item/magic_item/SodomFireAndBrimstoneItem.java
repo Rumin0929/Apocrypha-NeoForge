@@ -1,10 +1,11 @@
 package com.rumin.apocrypha.world.item.magic_item;
 
 import com.rumin.apocrypha.sounds.ModSoundEvents;
-import com.rumin.apocrypha.toolbox.util.CurrentExperiencePoints;
+import com.rumin.apocrypha.toolbox.util.ExpManager;
 import com.rumin.apocrypha.toolbox.functions.RainFireAndBrimstone;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -27,7 +28,7 @@ public class SodomFireAndBrimstoneItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (CurrentExperiencePoints.get(player) < EXPERIENCE_COST) {
+        if (!ExpManager.canPayExperience(player, EXPERIENCE_COST)) {
             return InteractionResult.FAIL;
         }
         player.startUsingItem(hand);
@@ -46,20 +47,19 @@ public class SodomFireAndBrimstoneItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
-        if (!(user instanceof Player player)) return stack;
+        if (!(user instanceof ServerPlayer serverPlayer)) return stack;
         if (level.isClientSide()) return stack;
-        if (CurrentExperiencePoints.get(player) < EXPERIENCE_COST) return stack;
+        if (!ExpManager.canPayExperience(serverPlayer, EXPERIENCE_COST)) return stack;
 
-
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSoundEvents.FIRE_AND_BRIMSTONE, SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), ModSoundEvents.FIRE_AND_BRIMSTONE, SoundSource.PLAYERS, 1.0F, 1.0F);
         ServerLevel serverLevel = (ServerLevel) level;
         RainFireAndBrimstone rainFireAndBrimstone = RainFireAndBrimstone.SODOM_FIRE_AND_BRIMSTONE;
-        List<BlockPos> blockPosList = rainFireAndBrimstone.selectTarget(serverLevel, player);
+        List<BlockPos> blockPosList = rainFireAndBrimstone.selectTarget(serverLevel, serverPlayer);
         for (BlockPos blockPos : blockPosList) {
-            rainFireAndBrimstone.destroyTarget(blockPos, serverLevel, player);
+            rainFireAndBrimstone.destroyTarget(blockPos, serverLevel, serverPlayer);
         }
 
-        player.giveExperiencePoints(-EXPERIENCE_COST);
+        ExpManager.handleMagicWeaponExpCost(serverPlayer, EXPERIENCE_COST);
         return stack;
     }
 }

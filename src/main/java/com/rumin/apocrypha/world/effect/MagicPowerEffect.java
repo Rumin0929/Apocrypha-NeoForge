@@ -2,7 +2,7 @@ package com.rumin.apocrypha.world.effect;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.tags.ModDamageTypeTags;
-import com.rumin.apocrypha.toolbox.util.CurrentExperiencePoints;
+import com.rumin.apocrypha.toolbox.util.ExpManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -33,8 +33,8 @@ public class MagicPowerEffect extends MobEffect {
         if (!serverPlayer.hasEffect(ApocryphaMobEffects.MAGIC_POWER)) return;
         if (event.getAmount() >= 0) return;
         int experiencePointsNeed = Math.round(event.getAmount() * 1.2F);
-        if (CurrentExperiencePoints.get(serverPlayer) < experiencePointsNeed) {
-            experiencePointsNeed = CurrentExperiencePoints.get(serverPlayer);
+        if (ExpManager.getCurrentExperiencePoints(serverPlayer) < experiencePointsNeed) {
+            experiencePointsNeed = ExpManager.getCurrentExperiencePoints(serverPlayer);
         }
         event.setAmount(experiencePointsNeed);
     }

@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.world.entity.monster.sculk;
 
 import com.rumin.apocrypha.Apocrypha;
-import com.rumin.apocrypha.toolbox.util.CurrentExperiencePoints;
+import com.rumin.apocrypha.toolbox.util.ExpManager;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -29,8 +29,8 @@ public class SculkZombie extends Zombie {
         if (event.getHealthDamage() <= 0) return;
 
         int suckAmount = Math.round(event.getHealthDamage() * 3);
-        if (suckAmount > CurrentExperiencePoints.get(serverPlayer)) {
-            suckAmount = CurrentExperiencePoints.get(serverPlayer);
+        if (suckAmount > ExpManager.getCurrentExperiencePoints(serverPlayer)) {
+            suckAmount = ExpManager.getCurrentExperiencePoints(serverPlayer);
         }
         serverPlayer.giveExperiencePoints(-suckAmount);
         serverPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));

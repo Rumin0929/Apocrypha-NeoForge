@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.world.item.magic_item;
 
-import com.rumin.apocrypha.toolbox.util.CurrentExperiencePoints;
+import com.rumin.apocrypha.toolbox.util.ExpManager;
 import com.rumin.apocrypha.toolbox.functions.SonicAttack;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -29,7 +29,7 @@ public class ShriekHornItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (CurrentExperiencePoints.get(player) < EXPERIENCE_COST) {
+        if (!ExpManager.canPayExperience(player, EXPERIENCE_COST)) {
             return InteractionResult.FAIL;
         }
         player.startUsingItem(hand);
@@ -50,7 +50,7 @@ public class ShriekHornItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (!(user instanceof ServerPlayer serverPlayer)) return stack;
         if (!(level instanceof ServerLevel serverLevel)) return stack;
-        if (CurrentExperiencePoints.get(serverPlayer) < EXPERIENCE_COST) return stack;
+        if (!ExpManager.canPayExperience(serverPlayer,EXPERIENCE_COST)) return stack;
 
         SonicAttack sonicAttack = new SonicAttack();
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, serverPlayer.getBoundingBox().inflate(5));
@@ -62,7 +62,7 @@ public class ShriekHornItem extends Item {
         sendParticles(serverLevel, serverPlayer);
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 1.0F, 1.0F);
 
-        serverPlayer.giveExperiencePoints(-EXPERIENCE_COST);
+        ExpManager.handleMagicWeaponExpCost(serverPlayer,EXPERIENCE_COST);
         stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());
         return stack;
     }

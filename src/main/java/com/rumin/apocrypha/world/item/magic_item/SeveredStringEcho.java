@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.world.item.magic_item;
 
-import com.rumin.apocrypha.toolbox.util.CurrentExperiencePoints;
 import com.rumin.apocrypha.toolbox.functions.SonicAttack;
+import com.rumin.apocrypha.toolbox.util.ExpManager;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,15 +24,15 @@ public class SeveredStringEcho extends Item {
         super(properties);
     }
 
-    private static final int EXPERIENCE_COST = 6;
+    private static final int EXPERIENCE_NEED_PER_ATTACK = 6;
     private static final int MAX_ATTACK_COUNT = 7;
     private static final float DAMAGE_BASE_VALUE = 4;
-    private static final int[] PER_ATTACK_TICKS_NEED = {0, 20, 30, 40, 45, 50, 55};
+    private static final int[] TICKS_NEED_PER_ATTACK = {0, 20, 30, 40, 45, 50, 55};
 
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (CurrentExperiencePoints.get(player) < EXPERIENCE_COST) {
+        if (!ExpManager.canPayExperience(player, EXPERIENCE_NEED_PER_ATTACK)) {
             return InteractionResult.FAIL;
         }
         player.startUsingItem(hand);
@@ -52,8 +52,8 @@ public class SeveredStringEcho extends Item {
     @Override
     public void onUseTick(Level level, LivingEntity livingEntity, ItemStack itemStack, int ticksRemaining) {
         int heldTicks = getUseDuration(itemStack, livingEntity) - ticksRemaining;
-        for (int i = 0; i < PER_ATTACK_TICKS_NEED.length; i++) {
-            if (heldTicks == PER_ATTACK_TICKS_NEED[i]) {
+        for (int i = 0; i < TICKS_NEED_PER_ATTACK.length; i++) {
+            if (heldTicks == TICKS_NEED_PER_ATTACK[i]) {
                 level.playSound(null, livingEntity.getX(), livingEntity.getY(), livingEntity.getZ(), SoundEvents.NOTE_BLOCK_HARP, SoundSource.PLAYERS,
                         (0.4F * i),
                         (float) Math.pow(2, (double) (-12 + (3 * i)) / 12));
@@ -65,19 +65,21 @@ public class SeveredStringEcho extends Item {
     public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remainingTicks) {
         if (!(entity instanceof ServerPlayer serverPlayer)) return false;
         if (!(level instanceof ServerLevel serverLevel)) return false;
-        if (CurrentExperiencePoints.get(serverPlayer) < EXPERIENCE_COST) return false;
+        if (!ExpManager.canPayExperience(serverPlayer, EXPERIENCE_NEED_PER_ATTACK)) return false;
 
         int heldTicks = getUseDuration(stack, entity) - remainingTicks;
         int attackCount = 1;
         float damage = DAMAGE_BASE_VALUE;
-        for (int i = 0; i < PER_ATTACK_TICKS_NEED.length; i++) {
-            if (heldTicks < PER_ATTACK_TICKS_NEED[i]) continue;
-            attackCount = i + 1;
+        for (int i = 0; i < TICKS_NEED_PER_ATTACK.length; i++) {
+            if (heldTicks < TICKS_NEED_PER_ATTACK[i]) continue;
+            attackCount = 1 + i;
             damage += i;
         }
         attackCount = Math.clamp(attackCount, 1, MAX_ATTACK_COUNT);
-        if (CurrentExperiencePoints.get(serverPlayer) < attackCount * EXPERIENCE_COST) {
-            attackCount = CurrentExperiencePoints.get(serverPlayer) / EXPERIENCE_COST;
+        int experienceNeed = attackCount * EXPERIENCE_NEED_PER_ATTACK;
+        if (!ExpManager.canPayExperience(serverPlayer, experienceNeed)) {
+            attackCount = ExpManager.getCurrentExperiencePoints(serverPlayer) / EXPERIENCE_NEED_PER_ATTACK;
+            experienceNeed = attackCount * EXPERIENCE_NEED_PER_ATTACK;
         }
 
         SonicAttack sonicAttack = new SonicAttack();
@@ -99,10 +101,11 @@ public class SeveredStringEcho extends Item {
         }
 
         attackCount = targetList.size();
+        experienceNeed = attackCount * EXPERIENCE_NEED_PER_ATTACK;
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.NOTE_BLOCK_HARP, SoundSource.PLAYERS,
                 3.0F, (float) Math.pow(2, (double) (-12 + (3 * attackCount)) / 12));
 
-        serverPlayer.giveExperiencePoints(-EXPERIENCE_COST * attackCount);
+        ExpManager.handleMagicWeaponExpCost(serverPlayer, experienceNeed);
         stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());
         return true;
     }
@@ -111,11 +114,14 @@ public class SeveredStringEcho extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (!(user instanceof ServerPlayer serverPlayer)) return stack;
         if (!(level instanceof ServerLevel serverLevel)) return stack;
-        if (CurrentExperiencePoints.get(serverPlayer) < EXPERIENCE_COST) return stack;
+        if (!ExpManager.canPayExperience(serverPlayer, EXPERIENCE_NEED_PER_ATTACK)) return stack;
 
         int attackCount = MAX_ATTACK_COUNT;
-        if (CurrentExperiencePoints.get(serverPlayer) < attackCount * EXPERIENCE_COST) {
-            attackCount = CurrentExperiencePoints.get(serverPlayer) / EXPERIENCE_COST;
+        int experienceNeed = attackCount * EXPERIENCE_NEED_PER_ATTACK;
+        float damage = DAMAGE_BASE_VALUE + MAX_ATTACK_COUNT - 1;
+        if (!ExpManager.canPayExperience(serverPlayer, experienceNeed)) {
+            attackCount = ExpManager.getCurrentExperiencePoints(serverPlayer) / EXPERIENCE_NEED_PER_ATTACK;
+            experienceNeed = attackCount * EXPERIENCE_NEED_PER_ATTACK;
         }
 
         SonicAttack sonicAttack = new SonicAttack();
@@ -131,16 +137,17 @@ public class SeveredStringEcho extends Item {
         if (targetList.isEmpty()) return stack;
 
         for (Mob mob : targetList) {
-            sonicAttack.sonicWaveHurt(serverLevel, serverPlayer, mob, DAMAGE_BASE_VALUE + 6);
+            sonicAttack.sonicWaveHurt(serverLevel, serverPlayer, mob, damage);
             serverLevel.sendParticles(ParticleTypes.SCULK_SOUL, mob.getBoundingBox().getCenter().x, mob.getBoundingBox().getCenter().y, mob.getBoundingBox().getCenter().z,
                     4, 0.5, 0.5, 0.5, 0.02);
         }
 
         attackCount = targetList.size();
+        experienceNeed = attackCount * EXPERIENCE_NEED_PER_ATTACK;
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.NOTE_BLOCK_HARP, SoundSource.PLAYERS,
                 3.0F, (float) Math.pow(2, (double) (-12 + (3 * attackCount)) / 12));
 
-        serverPlayer.giveExperiencePoints(-EXPERIENCE_COST * attackCount);
+        ExpManager.handleMagicWeaponExpCost(serverPlayer, experienceNeed);
         stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());
         return stack;
     }

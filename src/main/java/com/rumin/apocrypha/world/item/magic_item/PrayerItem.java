@@ -2,7 +2,8 @@ package com.rumin.apocrypha.world.item.magic_item;
 
 import com.rumin.apocrypha.world.effect.ApocryphaMobEffects;
 import com.rumin.apocrypha.tags.ModEntityTypeTags;
-import com.rumin.apocrypha.toolbox.util.CurrentExperiencePoints;
+import com.rumin.apocrypha.toolbox.util.ExpManager;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.EntityTypeTags;
@@ -25,9 +26,6 @@ public class PrayerItem extends Item {
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (CurrentExperiencePoints.get(player) == 0) {
-            return InteractionResult.FAIL;
-        }
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
     }
@@ -44,17 +42,18 @@ public class PrayerItem extends Item {
 
     @Override
     public boolean releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remainingTicks) {
-        if (!(entity instanceof Player player)) return false;
+        if (!(entity instanceof ServerPlayer serverPlayer)) return false;
         if (level.isClientSide()) return false;
-        if (CurrentExperiencePoints.get(player) == 0) return false;
 
-        int heldTicks = getUseDuration(stack, player) - remainingTicks;
-        if (CurrentExperiencePoints.get(player) < heldTicks / 3) {
-            heldTicks = CurrentExperiencePoints.get(player) * 3;
+        int heldTicks = getUseDuration(stack, serverPlayer) - remainingTicks;
+        int experienceNeed = heldTicks / 3;
+        if (!ExpManager.canPayExperience(serverPlayer, experienceNeed)) {
+            experienceNeed = ExpManager.getCurrentExperiencePoints(serverPlayer);
+            heldTicks = experienceNeed * 3;
         }
 
         for (Mob mob : level.getEntitiesOfClass(
-                Mob.class, player.getBoundingBox().inflate(8)
+                Mob.class, serverPlayer.getBoundingBox().inflate(8)
         )) {
             mob.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, heldTicks, 3));
             mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, heldTicks * 2, 1));
@@ -63,10 +62,9 @@ public class PrayerItem extends Item {
                 mob.addEffect(new MobEffectInstance(MobEffects.WITHER, heldTicks, 2));
             }
         }
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.0F);
 
-
-        player.giveExperiencePoints(-(heldTicks / 3));
+        ExpManager.handleMagicWeaponExpCost(serverPlayer, experienceNeed);
         return true;
     }
 }
