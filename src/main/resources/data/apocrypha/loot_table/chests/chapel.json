@@ -48,8 +48,10 @@
       "entries": [
         {"type": "minecraft:item","name": "apocrypha:wafer","weight": 1},
         {"type": "minecraft:item","name": "apocrypha:eternal_heart","weight": 10},
+        {"type": "minecraft:item","name": "apocrypha:matins","weight": 5},
+        {"type": "minecraft:item","name": "apocrypha:thorns_crown","weight": 5},
         {"type": "minecraft:item","name": "apocrypha:prayer","weight": 5},
-        {"type": "minecraft:empty","weight": 24,"quality": -1}
+        {"type": "minecraft:empty","weight": 29,"quality": -1}
       ]
     }
   ],

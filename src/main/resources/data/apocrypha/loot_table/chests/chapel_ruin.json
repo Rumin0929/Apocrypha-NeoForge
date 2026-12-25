@@ -40,9 +40,10 @@
       "entries": [
         {"type": "minecraft:item","name": "minecraft:enchanted_golden_apple","weight": 2},
         {"type": "minecraft:item","name": "minecraft:diamond_block","weight": 2},
-        {"type": "minecraft:item","name": "minecraft:gold_block","weight": 5},
+        {"type": "minecraft:item","name": "minecraft:gold_block","weight": 7},
         {"type": "minecraft:item","name": "apocrypha:sword_of_shechem","weight": 1},
-        {"type": "minecraft:item","name": "apocrypha:sodom_fire_and_brimstone","weight": 1}
+        {"type": "minecraft:item","name": "apocrypha:sodom_fire_and_brimstone","weight": 1},
+        {"type": "minecraft:item","name": "apocrypha:thorns_crown","weight": 1}
       ]
     }
   ],

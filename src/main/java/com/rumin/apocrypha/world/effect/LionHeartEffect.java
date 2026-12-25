@@ -1,23 +1,19 @@
 package com.rumin.apocrypha.world.effect;
 
-import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.sounds.ModSoundEvents;
 import com.rumin.apocrypha.toolbox.functions.SonicAttack;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 import java.util.List;
 
-@EventBusSubscriber(modid = Apocrypha.MOD_ID)
 public class LionHeartEffect extends MobEffect {
     private static final float ROAR_CHANCE = 0.3F;
     private static final float ROAR_DAMAGE = 6;
@@ -26,34 +22,31 @@ public class LionHeartEffect extends MobEffect {
         super(category, color);
     }
 
-    @SubscribeEvent
-    public static void onDamage(LivingDamageEvent.Post event) {
-        if (event.getHealthDamage() <= 0) return;
-        LivingEntity eventEntity = event.getEntity();
-        if (!eventEntity.hasEffect(ApocryphaMobEffects.LION_HEART)) return;
-        if (eventEntity.getRandom().nextFloat() > ROAR_CHANCE) return;
-        if (!(eventEntity.level() instanceof ServerLevel serverLevel)) return;
+    @Override
+    public void onMobHurt(ServerLevel serverLevel, LivingEntity owner, int amplifier, DamageSource source, float damage) {
+        if (damage <= 0) return;
+        if (owner.getRandom().nextFloat()>ROAR_CHANCE)return;
 
         List<LivingEntity> livingEntityList = serverLevel.getEntitiesOfClass(
                 LivingEntity.class,
-                eventEntity.getBoundingBox().inflate(5),
-                e -> e != eventEntity
+                owner.getBoundingBox().inflate(5),
+                e -> e != owner
         );
 
         SonicAttack sonicAttack = new SonicAttack();
 
         for (LivingEntity livingEntity : livingEntityList) {
             if (livingEntity.hasEffect(ApocryphaMobEffects.LION_HEART)) continue;
-            sonicAttack.sonicWaveHurt(serverLevel, eventEntity, livingEntity, ROAR_DAMAGE);
-            sonicAttack.push(eventEntity, livingEntity, 0.5, 1);
+            sonicAttack.sonicWaveHurt(serverLevel, owner, livingEntity, ROAR_DAMAGE);
+            sonicAttack.push(owner, livingEntity, 0.5, 1);
             livingEntity.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
             livingEntity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
         }
 
-        serverLevel.playSound(null, eventEntity.getX(), eventEntity.getY(), eventEntity.getZ(),
+        serverLevel.playSound(null, owner.getX(), owner.getY(), owner.getZ(),
                 ModSoundEvents.LION_ROAR, SoundSource.PLAYERS, 1.0F, 1.0F);
         serverLevel.sendParticles(ParticleTypes.POOF,
-                eventEntity.getX(), eventEntity.getY() + 0.5, eventEntity.getZ(),
+                owner.getX(), owner.getY() + 0.5, owner.getZ(),
                 30, 1.5, 0.3, 1.5, 0.03);
     }
 }
