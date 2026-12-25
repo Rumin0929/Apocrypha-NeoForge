@@ -14,9 +14,7 @@ import java.util.function.UnaryOperator;
 public class RarityStyleMixin {
 
     @Inject(method = "getStyleModifier", at = @At("HEAD"), cancellable = true)
-    private void apocrypha$recolorVanillaRarity(
-            CallbackInfoReturnable<UnaryOperator<Style>> cir
-    ) {
+    private void apocrypha$recolorVanillaRarity(CallbackInfoReturnable<UnaryOperator<Style>> cir) {
         Rarity self = (Rarity) (Object) this;
         if (self == Rarity.UNCOMMON) {
             cir.setReturnValue(style -> style.withColor(ChatFormatting.GREEN));

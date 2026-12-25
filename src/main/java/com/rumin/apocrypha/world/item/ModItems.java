@@ -191,7 +191,5 @@ public class ModItems {
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
         Apocrypha.LOGGER.info("Registering Mod Items for " + Apocrypha.MOD_ID);
-
-
     }
 }

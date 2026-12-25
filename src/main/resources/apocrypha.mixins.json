@@ -3,7 +3,7 @@
   "minVersion": "0.8",
   "package": "com.rumin.apocrypha.expansion.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": ["PlayerExperienceMixin"],
+  "mixins": ["PlayerExperienceMixin","GhostStopNaturalHealMixin"],
   "client": ["RarityStyleMixin"],
   "injectors": {"defaultRequire": 1}
 }

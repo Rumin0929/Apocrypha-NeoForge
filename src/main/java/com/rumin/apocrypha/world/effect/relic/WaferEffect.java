@@ -25,10 +25,12 @@ public class WaferEffect extends MobEffect {
 
         //与幽灵buff的联动
         if (serverPlayer.hasEffect(ApocryphaMobEffects.GHOST)) {
-            if (event.getSource().is(ModDamageTypeTags.IS_HOSTILE)
-                    && serverPlayer.hasEffect(ApocryphaMobEffects.DIVINE_AEGIS)) return;
-            if (event.getSource().is(ModDamageTypeTags.GHOST_IMMUNE_TO)) return;
             if (event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return;
+            if (event.getSource().is(ModDamageTypeTags.GHOST_IMMUNE_TO)) return;
+
+            if (serverPlayer.hasEffect(ApocryphaMobEffects.INVULNERABILITY)) return;//无敌buff存在时让位给无敌
+            if (event.getSource().is(ModDamageTypeTags.IS_HOSTILE)
+                    && serverPlayer.hasEffect(ApocryphaMobEffects.DIVINE_AEGIS)) return;//神圣庇护存在时让位给神圣庇护
             event.setCanceled(true);
             serverPlayer.addEffect(new MobEffectInstance(ApocryphaMobEffects.INVULNERABILITY, 20, 0));
             Level level = serverPlayer.level();
