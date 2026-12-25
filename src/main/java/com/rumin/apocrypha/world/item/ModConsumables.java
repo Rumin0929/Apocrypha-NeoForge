@@ -36,8 +36,7 @@ public class ModConsumables {
                     new ApplyStatusEffectsConsumeEffect(
                             List.of(
                                     new MobEffectInstance(MobEffects.SPEED, 2400, 31),
-                                    new MobEffectInstance(MobEffects.JUMP_BOOST, 2400, 2),
-                                    new MobEffectInstance(ApocryphaMobEffects.HEMOPHOBIA, 2400, 0)
+                                    new MobEffectInstance(MobEffects.JUMP_BOOST, 2400, 2)
                             )
                     )
             ).build();
