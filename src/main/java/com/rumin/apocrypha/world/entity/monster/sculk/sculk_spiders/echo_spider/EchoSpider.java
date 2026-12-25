@@ -12,6 +12,7 @@ import net.minecraft.world.level.Level;
 public class EchoSpider extends Spider {
     public EchoSpider(EntityType<? extends Spider> type, Level level) {
         super(type, level);
+        this.xpReward = 12;
     }
 
     private EchoSpiderSonicGoal sonicGoal;

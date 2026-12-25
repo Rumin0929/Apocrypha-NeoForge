@@ -79,6 +79,7 @@ public class ModItems {
     public static final DeferredItem<Item> RAW_SILVER = ITEMS.registerSimpleItem("raw_silver");
     public static final DeferredItem<Item> SILVER_INGOT = ITEMS.registerSimpleItem("silver_ingot");
     public static final DeferredItem<Item> EMERALD_SHARD = ITEMS.registerSimpleItem("emerald_shard");
+    public static final DeferredItem<Item> SONIC_STRING =ITEMS.registerSimpleItem("sonic_string");
 
     //    刷怪蛋
     public static final DeferredItem<Item> BLOODSUCKING_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("bloodsucking_zombie_spawn_egg",

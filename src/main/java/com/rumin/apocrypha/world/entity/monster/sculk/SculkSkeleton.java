@@ -25,6 +25,7 @@ public class SculkSkeleton extends Skeleton {
 
     public SculkSkeleton(EntityType<? extends Skeleton> type, Level level) {
         super(type, level);
+        this.xpReward = 10;
     }
 
     @Override

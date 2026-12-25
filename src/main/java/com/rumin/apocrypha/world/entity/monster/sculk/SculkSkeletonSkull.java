@@ -19,6 +19,7 @@ import net.minecraft.world.level.Level;
 public class SculkSkeletonSkull extends Vex {
     public SculkSkeletonSkull(EntityType<? extends Vex> type, Level level) {
         super(type, level);
+        this.xpReward = 0;
     }
 
     public static AttributeSupplier.Builder createAttributes() {

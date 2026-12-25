@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 public class FangSpider extends Spider {
     public FangSpider(EntityType<? extends Spider> type, Level level) {
         super(type, level);
+        this.xpReward = 12;
     }
 
     @Override

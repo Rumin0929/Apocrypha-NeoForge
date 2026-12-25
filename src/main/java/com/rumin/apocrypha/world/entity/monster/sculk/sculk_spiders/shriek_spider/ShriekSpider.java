@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 public class ShriekSpider extends Spider {
     public ShriekSpider(EntityType<? extends Spider> type, Level level) {
         super(type, level);
+        this.xpReward = 12;
     }
 
     private ShriekSpiderCurseGoal curseGoal;

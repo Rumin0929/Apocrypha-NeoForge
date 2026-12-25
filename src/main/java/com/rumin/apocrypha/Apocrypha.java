@@ -139,6 +139,7 @@ public class Apocrypha {
             event.accept(ModItems.EMERALD_SHARD);
             event.accept(ModItems.RAW_SILVER);
             event.accept(ModItems.SILVER_INGOT);
+            event.accept(ModItems.SONIC_STRING);
         }
     }
 

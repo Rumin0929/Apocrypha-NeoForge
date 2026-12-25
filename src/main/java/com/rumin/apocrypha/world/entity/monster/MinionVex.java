@@ -20,6 +20,7 @@ import javax.annotation.Nullable;
 public class MinionVex extends Vex {
     public MinionVex(EntityType<? extends Vex> type, Level level) {
         super(type, level);
+        this.xpReward = 0;
     }
 
     private static final int TARGET_CHECK_INTERVAL = 10;

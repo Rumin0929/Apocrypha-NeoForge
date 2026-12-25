@@ -19,6 +19,7 @@ import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 public class SculkZombie extends Zombie {
     public SculkZombie(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
+        this.xpReward = 10;
     }
 
     @SubscribeEvent
@@ -32,10 +33,10 @@ public class SculkZombie extends Zombie {
             suckAmount = CurrentExperiencePoints.get(serverPlayer);
         }
         serverPlayer.giveExperiencePoints(-suckAmount);
-        serverPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS,100,0));
+        serverPlayer.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0));
 
         sculkZombie.playSound(SoundEvents.SCULK_BLOCK_CHARGE, 1.5F, 1.0F);
-        ServerLevel serverLevel = (ServerLevel) serverPlayer.level();
+        ServerLevel serverLevel = serverPlayer.level();
         serverLevel.sendParticles(ParticleTypes.SCULK_SOUL,
                 serverPlayer.getX(), serverPlayer.getY() + 1.5, serverPlayer.getZ(),
                 9, 0.5, 0.1, 0.5, 0.02);
