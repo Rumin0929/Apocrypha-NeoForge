@@ -19,8 +19,8 @@ import net.minecraft.world.level.Level;
 
 import java.util.*;
 
-public class SeveredStringEcho extends Item {
-    public SeveredStringEcho(Properties properties) {
+public class SeveredStringEchoItem extends Item {
+    public SeveredStringEchoItem(Properties properties) {
         super(properties);
     }
 

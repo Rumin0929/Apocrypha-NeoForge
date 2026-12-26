@@ -59,7 +59,7 @@ public class PrayerItem extends Item {
             mob.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, heldTicks * 2, 1));
             if (mob.is(EntityTypeTags.UNDEAD) || mob.is(ModEntityTypeTags.VAMPIRE)) {
                 mob.removeEffect(ApocryphaMobEffects.BLOODLUST);
-                mob.addEffect(new MobEffectInstance(MobEffects.WITHER, heldTicks, 2));
+                mob.addEffect(new MobEffectInstance(ApocryphaMobEffects.DIVINE_RETRIBUTION, heldTicks, 2));
             }
         }
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.0F);

@@ -76,6 +76,8 @@ public class ApocryphaMobEffects {
             });
     public static final DeferredHolder<MobEffect, MobEffect> MAGIC_POWER =
             EFFECTS.register("magic_power", () -> new MagicPowerEffect(MobEffectCategory.BENEFICIAL, 7215587));
+    public static final DeferredHolder<MobEffect, MobEffect> DIVINE_RETRIBUTION =
+            EFFECTS.register("divine_retribution", () -> new DivineRetributionEffect(MobEffectCategory.HARMFUL, 6933444));
 
 
     //  圣遗物

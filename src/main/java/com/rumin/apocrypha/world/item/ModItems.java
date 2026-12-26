@@ -60,7 +60,7 @@ public class ModItems {
             ShriekHornItem::new,
             props -> props.durability(350).useCooldown(2.0F));
     public static final DeferredItem<Item> SEVERED_STRING_ECHO = ITEMS.registerItem("severed_string_echo",
-            SeveredStringEcho::new,
+            SeveredStringEchoItem::new,
             props -> props.durability(350)
                     .component(DataComponents.USE_EFFECTS, new UseEffects(false, true, 0.5F))
                     .useCooldown(0.4F));
