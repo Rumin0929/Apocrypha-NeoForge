@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.toolbox.functions;
+package com.rumin.apocrypha.world.item.relic;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.tags.ModEffectTags;
@@ -17,6 +17,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.item.Item;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
@@ -24,7 +25,7 @@ import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import java.util.List;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
-public class RelicUsingHandler {
+public final class RelicUsing {
     public enum RelicTag {
         HOLY(ModItemTags.HOLY, ModEffectTags.HOLY),
         VAMPIRE(ModItemTags.VAMPIRE, ModEffectTags.VAMPIRE);
@@ -39,7 +40,7 @@ public class RelicUsingHandler {
     }
 
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onUsingRelic(LivingEntityUseItemEvent.Finish event) {
         if (!event.getItem().is(ModItemTags.RELIC)) return;
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;

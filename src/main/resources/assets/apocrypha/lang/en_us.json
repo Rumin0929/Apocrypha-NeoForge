@@ -29,12 +29,14 @@
   "item.apocrypha.eternal_heart": "Heart of Eternity",
   "item.apocrypha.thorns_crown": "Crown of Thorns",
   "item.apocrypha.matins": "Matins",
+  "item.apocrypha.red_stew": "Red Stew",
   "item.apocrypha.berserk_blood_ring": "Blood Ring: Berserk",
 
   "effect.apocrypha.wafer": "The Wafer",
   "effect.apocrypha.eternal_heart": "Heart of Eternity",
   "effect.apocrypha.thorns_crown": "Crown of Thorns",
   "effect.apocrypha.matins": "Matins",
+  "effect.apocrypha.red_stew": "Red Stew",
   "effect.apocrypha.berserk_blood_ring": "Blood Ring: Berserk",
 
   "item.apocrypha.silver_pickaxe": "Silver Pickaxe",
@@ -81,8 +83,10 @@
   "tooltip.apocrypha.shriek_horn": "temporarily empty",
   "tooltip.apocrypha.severed_string_echo": "temporarily empty",
   "tooltip.apocrypha.cracked_echo": "temporarily empty",
+
   "tooltip.apocrypha.oozing_rotten_flesh": "temporarily empty",
   "tooltip.apocrypha.magic_power_potion": "temporarily empty",
+
   "tooltip.apocrypha.fool_card": "temporarily empty",
   "tooltip.apocrypha.magician_card": "temporarily empty",
   "tooltip.apocrypha.high_priestess_card": "temporarily empty",
@@ -106,10 +110,12 @@
   "tooltip.apocrypha.card_wheel_of_fortune": "temporarily empty",
   "tooltip.apocrypha.card_moon": "temporarily empty",
   "tooltip.apocrypha.card_sun": "temporarily empty",
+
   "tooltip.apocrypha.wafer": "temporarily empty",
   "tooltip.apocrypha.eternal_heart": "temporarily empty",
   "tooltip.apocrypha.thorns_crown": "temporarily empty",
   "tooltip.apocrypha.matins": "temporarily empty",
+  "tooltip.apocrypha.red_stew": "temporarily empty",
   "tooltip.apocrypha.berserk_blood_ring": "temporarily empty",
 
 
@@ -152,7 +158,6 @@
 
   "subtitles.apocrypha.shield_broke": "Shield Broke",
   "subtitles.apocrypha.fire_and_brimstone": "Rain down Fire and Brimstone",
-  "subtitles.apocrypha.specialist": "Good Item!!!",
   "subtitles.apocrypha.lion_roar": "Lion's Roar",
 
 

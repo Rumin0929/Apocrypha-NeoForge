@@ -79,7 +79,7 @@ public class ModItems {
     public static final DeferredItem<Item> RAW_SILVER = ITEMS.registerSimpleItem("raw_silver");
     public static final DeferredItem<Item> SILVER_INGOT = ITEMS.registerSimpleItem("silver_ingot");
     public static final DeferredItem<Item> EMERALD_SHARD = ITEMS.registerSimpleItem("emerald_shard");
-    public static final DeferredItem<Item> SONIC_STRING =ITEMS.registerSimpleItem("sonic_string");
+    public static final DeferredItem<Item> SONIC_STRING = ITEMS.registerSimpleItem("sonic_string");
 
     //    刷怪蛋
     public static final DeferredItem<Item> BLOODSUCKING_ZOMBIE_SPAWN_EGG = ITEMS.registerItem("bloodsucking_zombie_spawn_egg",
@@ -182,6 +182,10 @@ public class ModItems {
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
                     .useCooldown(3.0F)
                     .rarity(Rarity.UNCOMMON));
+    public static final DeferredItem<Item> RED_STEW = ITEMS.registerSimpleItem("red_stew",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
+                    .useCooldown(3.0F)
+                    .rarity(Rarity.EPIC));
     public static final DeferredItem<Item> BERSERK_BLOOD_RING = ITEMS.registerSimpleItem("berserk_blood_ring",
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
                     .useCooldown(3.0F)

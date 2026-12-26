@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
@@ -98,6 +99,17 @@ public class ApocryphaMobEffects {
             });
     public static final DeferredHolder<MobEffect, MobEffect> MATINS =
             EFFECTS.register("matins", () -> new MatinsEffect(MobEffectCategory.BENEFICIAL, 15398143));
+    public static final DeferredHolder<MobEffect, MobEffect> RED_STEW =
+            EFFECTS.register("red_stew", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 15398143) {
+                {
+                    addAttributeModifier(Attributes.ATTACK_DAMAGE,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.red_stew"),
+                            5.0, AttributeModifier.Operation.ADD_VALUE);
+                    addAttributeModifier(Attributes.BLOCK_BREAK_SPEED,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.red_stew"),
+                            0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+                }
+            });
     public static final DeferredHolder<MobEffect, MobEffect> BERSERK_BLOOD_RING =
             EFFECTS.register("berserk_blood_ring", () -> new BerserkBloodRingEffect(MobEffectCategory.BENEFICIAL, 7606302));
 

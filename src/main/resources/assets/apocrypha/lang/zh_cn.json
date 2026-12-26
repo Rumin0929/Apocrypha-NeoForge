@@ -29,12 +29,14 @@
   "item.apocrypha.eternal_heart": "永恒之心",
   "item.apocrypha.thorns_crown": "荆冠",
   "item.apocrypha.matins": "晨祷",
+  "item.apocrypha.red_stew": "红豆汤",
   "item.apocrypha.berserk_blood_ring": "血戒·狂暴",
 
   "effect.apocrypha.wafer":"圣饼",
   "effect.apocrypha.eternal_heart": "永恒之心",
   "effect.apocrypha.thorns_crown": "荆冠",
   "effect.apocrypha.matins": "晨祷",
+  "effect.apocrypha.red_stew": "红豆汤",
   "effect.apocrypha.berserk_blood_ring": "血戒·狂暴",
 
   "item.apocrypha.silver_pickaxe": "银镐",
@@ -109,7 +111,8 @@
   "tooltip.apocrypha.wafer": "受到的所有伤害减半",
   "tooltip.apocrypha.eternal_heart": "生命提升",
   "tooltip.apocrypha.thorns_crown": "化痛苦为力量",
-  "tooltip.apocrypha.matins": "神迹",
+  "tooltip.apocrypha.matins": "自律者得庇护",
+  "tooltip.apocrypha.red_stew": "伤害与挖掘速度提升，以长子的名分换取",
   "tooltip.apocrypha.berserk_blood_ring": "吸血，并上瘾",
 
 
@@ -153,6 +156,5 @@
 
   "subtitles.apocrypha.shield_broke": "屏障破碎",
   "subtitles.apocrypha.fire_and_brimstone": "降下硫磺与火",
-  "subtitles.apocrypha.specialist": "好道具！！！",
   "subtitles.apocrypha.lion_roar": "狮吼"
 }

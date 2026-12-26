@@ -19,6 +19,7 @@ public class ItemToolTips {
     private static Map<Item, String> getTipKeys() {
         if (tipKeys == null) {
             tipKeys = Map.ofEntries(
+                    //战斗用品
                     Map.entry(ModItems.OOZING_SWORD.get(), "tooltip.apocrypha.oozing_sword"),
                     Map.entry(ModItems.SWORD_OF_SHECHEM.get(), "tooltip.apocrypha.sword_of_shechem"),
                     Map.entry(ModItems.WHITE_KEY.get(), "tooltip.apocrypha.white_key"),
@@ -28,8 +29,12 @@ public class ItemToolTips {
                     Map.entry(ModItems.SHRIEK_HORN.get(), "tooltip.apocrypha.shriek_horn"),
                     Map.entry(ModItems.SEVERED_STRING_ECHO.get(), "tooltip.apocrypha.severed_string_echo"),
                     Map.entry(ModItems.CRACKED_ECHO.get(), "tooltip.apocrypha.cracked_echo"),
+
+                    //食物与饮品
                     Map.entry(ModItems.OOZING_ROTTEN_FLESH.get(), "tooltip.apocrypha.oozing_rotten_flesh"),
                     Map.entry(ModItems.MAGIC_POWER_POTION.get(), "tooltip.apocrypha.magic_power_potion"),
+
+                    //塔罗
                     Map.entry(ModItems.FOOL_CARD.get(), "tooltip.apocrypha.fool_card"),
                     Map.entry(ModItems.MAGICIAN_CARD.get(), "tooltip.apocrypha.magician_card"),
                     Map.entry(ModItems.HIGH_PRIESTESS_CARD.get(), "tooltip.apocrypha.high_priestess_card"),
@@ -53,10 +58,13 @@ public class ItemToolTips {
                     Map.entry(ModItems.CARD_WHEEL_OF_FORTUNE.get(), "tooltip.apocrypha.card_wheel_of_fortune"),
                     Map.entry(ModItems.CARD_MOON.get(), "tooltip.apocrypha.card_moon"),
                     Map.entry(ModItems.CARD_SUN.get(), "tooltip.apocrypha.card_sun"),
+
+                    //圣遗物
                     Map.entry(ModItems.WAFER.get(), "tooltip.apocrypha.wafer"),
                     Map.entry(ModItems.ETERNAL_HEART.get(), "tooltip.apocrypha.eternal_heart"),
                     Map.entry(ModItems.THORNS_CROWN.get(), "tooltip.apocrypha.thorns_crown"),
                     Map.entry(ModItems.MATINS.get(), "tooltip.apocrypha.matins"),
+                    Map.entry(ModItems.RED_STEW.get(), "tooltip.apocrypha.red_stew"),
                     Map.entry(ModItems.BERSERK_BLOOD_RING.get(), "tooltip.apocrypha.berserk_blood_ring")
             );
         }
