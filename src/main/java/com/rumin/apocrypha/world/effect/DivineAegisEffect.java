@@ -23,7 +23,7 @@ public class DivineAegisEffect extends MobEffect {
     public static void damageHandler(LivingIncomingDamageEvent event) {
         LivingEntity livingEntity = event.getEntity();
         if (!livingEntity.hasEffect(ApocryphaMobEffects.DIVINE_AEGIS)) return;
-        if (livingEntity.hasEffect(ApocryphaMobEffects.INVULNERABILITY)) return;
+        if (livingEntity.hasEffect(ApocryphaMobEffects.INVULNERABILITY)) return;//无敌buff存在时时让位给无敌
         if (event.getSource().is(ModDamageTypeTags.IS_HOSTILE)) {
             event.setCanceled(true);
             livingEntity.addEffect(

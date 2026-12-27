@@ -18,18 +18,12 @@ public class ModConsumables {
                     new ClearAllStatusEffectsConsumeEffect()
             ).build();
 
-    public static final Consumable MAGICIAN_CARD = ModConsumables.defaultTarot().build();
-    public static final Consumable EMPRESS_CARD = ModConsumables.defaultTarot().build();
-
     public static final Consumable HIGH_PRIESTESS_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
                             new MobEffectInstance(ApocryphaMobEffects.INSIGHT, 180 * 20, 0)
                     )
             ).build();
-
-    public static final Consumable HIEROPHANT_CARD = ModConsumables.defaultTarot().build();
-    public static final Consumable LOVERS_CARD = ModConsumables.defaultTarot().build();
 
     public static final Consumable CHARIOT_CARD = ModConsumables.defaultTarot()
             .onConsume(
@@ -49,16 +43,12 @@ public class ModConsumables {
                             )
                     )).build();
 
-    public static final Consumable HERMIT_CARD = ModConsumables.defaultTarot().build();
-
     public static final Consumable WHEEL_OF_FORTUNE_CARD = ModConsumables.defaultTarot()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
                             new MobEffectInstance(MobEffects.LUCK, 1800 * 20, 3)
                     )
             ).build();
-
-    public static final Consumable JUSTICE_CARD = ModConsumables.defaultTarot().build();
 
     public static final Consumable HANGED_MAN_CARD = ModConsumables.defaultTarot()
             .onConsume(
@@ -74,23 +64,7 @@ public class ModConsumables {
                     )
             ).build();
 
-    public static final Consumable TEMPERANCE_CARD = ModConsumables.defaultTarot()
-            .onConsume(
-                    new ApplyStatusEffectsConsumeEffect(
-                            new MobEffectInstance(ApocryphaMobEffects.TEMPERANCE, -1, 0)
-                    )
-            ).build();
-
-    public static final Consumable DEVIL_CARD = ModConsumables.defaultTarot().build();
-    public static final Consumable TOWER_CARD = ModConsumables.defaultTarot().build();
-    public static final Consumable STAR_CARD = ModConsumables.defaultTarot().build();
-    public static final Consumable MOON_CARD = ModConsumables.defaultTarot().build();
-    public static final Consumable SUN_CARD = ModConsumables.defaultTarot().build();
-    public static final Consumable JUDGEMENT_CARD = ModConsumables.defaultTarot().build();
-
-    public static final Consumable CARD_WHEEL_OF_FORTUNE_CARD = ModConsumables.defaultTarot().build();
-    public static final Consumable CARD_MOON = ModConsumables.defaultTarot().build();
-    public static final Consumable CARD_SUN = ModConsumables.defaultTarot().build();
+    public static final Consumable TAROT_CARD =ModConsumables.defaultTarot().build();
 
     //    其他消耗道具
     public static final Consumable WHITE_KEY = ModConsumables.defaultTarot()

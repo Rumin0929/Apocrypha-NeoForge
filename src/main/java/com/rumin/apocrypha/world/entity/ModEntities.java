@@ -110,7 +110,7 @@ public class ModEntities {
                 .build());
         event.put(SCULK_SKELETON_SKULL.get(), SculkSkeletonSkull.createAttributes().build());
         event.put(ECHO_SPIDER.get(), Spider.createAttributes()
-                .add(Attributes.MAX_HEALTH, 18)
+                .add(Attributes.MAX_HEALTH, 20)
                 .add(Attributes.ARMOR, 4)
                 .add(Attributes.MOVEMENT_SPEED, 0.4F)
                 .build());
@@ -122,8 +122,8 @@ public class ModEntities {
                 .build());
         event.put(FANG_SPIDER.get(), Spider.createAttributes()
                 .add(Attributes.ATTACK_DAMAGE, 6)
-                .add(Attributes.MAX_HEALTH, 32)
-                .add(Attributes.ARMOR, 12)
+                .add(Attributes.MAX_HEALTH, 42)
+                .add(Attributes.ARMOR, 16)
                 .add(Attributes.MOVEMENT_SPEED, 0.4F)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
                 .build());

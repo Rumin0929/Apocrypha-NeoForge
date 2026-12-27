@@ -101,68 +101,69 @@ public class ModItems {
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.FOOL_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> MAGICIAN_CARD = ITEMS.registerItem("tarot/magician_card",
             MagicianCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.MAGICIAN_CARD).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> HIGH_PRIESTESS_CARD = ITEMS.registerItem("tarot/high_priestess_card",
             HighPriestessCardItem::new,
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.HIGH_PRIESTESS_CARD).useCooldown(3.0F));
     public static final DeferredItem<Item> EMPRESS_CARD = ITEMS.registerItem("tarot/empress_card",
             EmpressCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.EMPRESS_CARD).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> EMPEROR_CARD = ITEMS.registerSimpleItem("tarot/emperor_card");
     public static final DeferredItem<Item> HIEROPHANT_CARD = ITEMS.registerItem("tarot/hierophant_card",
             HierophantCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.HIEROPHANT_CARD).useCooldown(8.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(8.0F));
     public static final DeferredItem<Item> LOVERS_CARD = ITEMS.registerItem("tarot/lovers_card",
             LoversCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.LOVERS_CARD).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> CHARIOT_CARD = ITEMS.registerSimpleItem("tarot/chariot_card",
             () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.CHARIOT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> STRENGTH_CARD = ITEMS.registerSimpleItem("tarot/strength_card",
             () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.STRENGTH_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> HERMIT_CARD = ITEMS.registerItem("tarot/hermit_card",
             HermitCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.HERMIT_CARD).useCooldown(5.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(5.0F));
     public static final DeferredItem<Item> WHEEL_OF_FORTUNE_CARD = ITEMS.registerItem("tarot/wheel_of_fortune_card",
             WheelOfFortuneCardItem::new,
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.WHEEL_OF_FORTUNE_CARD).useCooldown(60.0F));
     public static final DeferredItem<Item> JUSTICE_CARD = ITEMS.registerItem("tarot/justice_card",
             JusticeCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.JUSTICE_CARD).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> HANGED_MAN_CARD = ITEMS.registerSimpleItem("tarot/hanged_man_card",
             () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.HANGED_MAN_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> DEATH_CARD = ITEMS.registerItem("tarot/death_card",
             DeathCardItem::new,
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.DEATH_CARD).useCooldown(5.0F));
-    public static final DeferredItem<Item> TEMPERANCE_CARD = ITEMS.registerSimpleItem("tarot/temperance_card",
-            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.TEMPERANCE_CARD).useCooldown(1.0F));
+    public static final DeferredItem<Item> TEMPERANCE_CARD = ITEMS.registerItem("tarot/temperance_card",
+            TemperanceCardItem::new,
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> DEVIL_CARD = ITEMS.registerItem("tarot/devil_card",
             DevilCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.DEVIL_CARD).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> TOWER_CARD = ITEMS.registerItem("tarot/tower_card",
             TowerCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TOWER_CARD).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> STAR_CARD = ITEMS.registerItem("tarot/star_card",
             StarCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.STAR_CARD).useCooldown(3.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(3.0F));
     public static final DeferredItem<Item> MOON_CARD = ITEMS.registerItem("tarot/moon_card",
             MoonCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.MOON_CARD).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> SUN_CARD = ITEMS.registerItem("tarot/sun_card",
             SunCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.SUN_CARD).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> JUDGEMENT_CARD = ITEMS.registerItem("tarot/judgement_card",
             JudgementCardItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.JUDGEMENT_CARD).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> WORLD_CARD = ITEMS.registerSimpleItem("tarot/world_card");
     public static final DeferredItem<Item> CARD_WHEEL_OF_FORTUNE = ITEMS.registerItem("tarot/card_wheel_of_fortune",
             CardWheelOfFortuneItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.CARD_WHEEL_OF_FORTUNE_CARD).useCooldown(60.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(60.0F));
     public static final DeferredItem<Item> CARD_MOON = ITEMS.registerItem("tarot/card_moon",
             CardMoonItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.CARD_MOON).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
     public static final DeferredItem<Item> CARD_SUN = ITEMS.registerItem("tarot/card_sun",
             CardSunItem::new,
-            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.CARD_SUN).useCooldown(1.0F));
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
 
 
     //    圣遗物

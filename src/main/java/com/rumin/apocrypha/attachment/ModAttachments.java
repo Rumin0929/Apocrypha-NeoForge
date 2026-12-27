@@ -1,7 +1,6 @@
 package com.rumin.apocrypha.attachment;
 
 import com.mojang.serialization.Codec;
-import com.mojang.serialization.MapCodec;
 import com.rumin.apocrypha.Apocrypha;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.neoforged.bus.api.IEventBus;
@@ -33,6 +32,11 @@ public final class ModAttachments {
                     () -> AttachmentType.builder(() -> 0L)
                             .sync(ByteBufCodecs.LONG)
                             .serialize(Codec.LONG.fieldOf("accelerate_target"))
+                            .build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> TEMPERANCE_TICKS =
+            ATTACHMENT_TYPES.register("temperance_ticks",
+                    () -> AttachmentType.builder(() -> 0L)
+                            .serialize(Codec.LONG.fieldOf("temperance_ticks"))
                             .build());
 
     public static void register(IEventBus bus) {
