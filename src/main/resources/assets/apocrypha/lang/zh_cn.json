@@ -144,6 +144,8 @@
   "entity.apocrypha.shriek_spider": "尖啸蜘蛛",
   "entity.apocrypha.fang_spider": "獠牙蜘蛛",
 
+  "attribute.apocrypha.magic_power": "魔能",
+
   "enchantment.apocrypha.fool_upright": "愚者",
 
   "itemGroup1.apocrypha":"塔罗",
@@ -157,5 +159,6 @@
 
   "subtitles.apocrypha.shield_broke": "屏障破碎",
   "subtitles.apocrypha.fire_and_brimstone": "降下硫磺与火",
-  "subtitles.apocrypha.lion_roar": "狮吼"
+  "subtitles.apocrypha.lion_roar": "狮吼",
+  "subtitles.apocrypha.temperance_effect_stomach_growling": "肚子在叫"
 }

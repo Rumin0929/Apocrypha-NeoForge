@@ -5,6 +5,8 @@ import com.rumin.apocrypha.toolbox.functions.TimeController;
 import net.minecraft.core.Holder;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.clock.WorldClock;
@@ -38,6 +40,7 @@ public class CardMoonItem extends Item {
             } else {
                 TimeController.accelerate(serverLevel, currentTime - currentDayTime + 22200, 0.2F, PRIORITY);
             }
+            serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMBIENT_CAVE, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
 
         return result;

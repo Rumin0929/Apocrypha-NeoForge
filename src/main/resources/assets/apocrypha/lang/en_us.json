@@ -147,6 +147,8 @@
   "entity.apocrypha.shriek_spider": "Shriek Spider",
   "entity.apocrypha.fang_spider": "Fangs Spider",
 
+  "attribute.apocrypha.magic_power": "Magic Power",
+
   "enchantment.apocrypha.fool_upright": "The Fool",
 
   "itemGroup1.apocrypha": "Tarot",
@@ -160,6 +162,7 @@
   "subtitles.apocrypha.shield_broke": "Shield Broke",
   "subtitles.apocrypha.fire_and_brimstone": "Rain down Fire and Brimstone",
   "subtitles.apocrypha.lion_roar": "Lion's Roar",
+  "subtitles.apocrypha.temperance_effect_stomach_growling": "Stomach is Growling",
 
 
 

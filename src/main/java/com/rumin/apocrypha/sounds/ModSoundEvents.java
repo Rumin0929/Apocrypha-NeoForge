@@ -28,6 +28,11 @@ public class ModSoundEvents {
                     () -> SoundEvent.createVariableRangeEvent(
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "lion_roar")
                     ));
+    public static final DeferredHolder<SoundEvent, SoundEvent> TEMPERANCE_EFFECT_STOMACH_GROWLING =
+            SOUND_EVENTS.register("temperance_effect_stomach_growling",
+                    () -> SoundEvent.createVariableRangeEvent(
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "temperance_effect_stomach_growling")
+                    ));
 
 
     public static void register(IEventBus bus) {

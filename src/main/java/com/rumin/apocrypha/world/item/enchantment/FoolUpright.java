@@ -19,7 +19,7 @@ import java.util.List;
 public class FoolUpright {
     private static boolean homeActive = false;
     private static final double TURN_TO = 0.3;
-    private static final long FIND_FRONT_TICKS=4;
+    private static final long FIND_FRONT_TICKS = 4;
 
     @SubscribeEvent
     public static void onArrowJoinLevel(EntityJoinLevelEvent event) {
@@ -60,7 +60,7 @@ public class FoolUpright {
 
         Vec3 arrowDirection = abstractArrow.getDeltaMovement().normalize();
         Vec3 arrowPosition = abstractArrow.getBoundingBox().getCenter();
-        double  passDotProduct = 0.2;
+        double passDotProduct = 0.2;
 
         for (Mob mob : nearbyMobs) {
             Vec3 directionToMob = mob.getBoundingBox().getCenter()

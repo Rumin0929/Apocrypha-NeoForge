@@ -1,6 +1,7 @@
 package com.rumin.apocrypha;
 
 import com.rumin.apocrypha.attachment.ModAttachments;
+import com.rumin.apocrypha.world.attribute.ModAttributes;
 import com.rumin.apocrypha.world.block.ModBlocks;
 import com.rumin.apocrypha.world.effect.ApocryphaMobEffects;
 import com.rumin.apocrypha.world.entity.ModEntities;
@@ -38,6 +39,7 @@ public class Apocrypha {
         ModEntities.register(modEventBus);
         ModSoundEvents.register(modEventBus);
         ModAttachments.register(modEventBus);
+        ModAttributes.register(modEventBus);
 
 
         // Register ourselves for server and other game events we are interested in.
@@ -48,6 +50,7 @@ public class Apocrypha {
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
+
     // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {

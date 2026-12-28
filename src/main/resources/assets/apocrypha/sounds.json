@@ -10,5 +10,9 @@
   "lion_roar": {
     "subtitle": "subtitles.apocrypha.lion_roar",
     "sounds": ["apocrypha:lion_roar_1","apocrypha:lion_roar_2"]
+  },
+  "temperance_effect_stomach_growling": {
+    "subtitle": "subtitles.apocrypha.temperance_effect_stomach_growling",
+    "sounds": ["apocrypha:temperance_effect_stomach_growling_1","apocrypha:temperance_effect_stomach_growling_2"]
   }
 }
