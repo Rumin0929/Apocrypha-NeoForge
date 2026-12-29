@@ -18,19 +18,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public enum RainFireAndBrimstone {
-    JUDGEMENT_CARD(12, 4, 7, 60),
-    SODOM_FIRE_AND_BRIMSTONE(12, 4, 7, 11);
+    JUDGEMENT_CARD(12, 4, 7),
+    SODOM_FIRE_AND_BRIMSTONE(12, 4, 7);
 
     private final double selectRadius;
     private final int selectCountOrigin;
     private final int selectCountBound;
-    private final float damage;
 
-    RainFireAndBrimstone(double selectRadius, int selectCountOrigin, int selectCountBound, float damage) {
+    RainFireAndBrimstone(double selectRadius, int selectCountOrigin, int selectCountBound) {
         this.selectRadius = selectRadius;
         this.selectCountOrigin = selectCountOrigin;
         this.selectCountBound = selectCountBound;
-        this.damage = damage;
     }
 
     public List<BlockPos> selectTarget(ServerLevel serverLevel, Player player) {
@@ -62,7 +60,7 @@ public enum RainFireAndBrimstone {
         return blockPosList;
     }
 
-    public void destroyTarget(BlockPos centerPosition, ServerLevel serverLevel, Player player) {
+    public void destroyTarget(BlockPos centerPosition, ServerLevel serverLevel, Player player,float damage) {
         AABB column = new AABB(
                 centerPosition.getX() - 1, serverLevel.getMinY(), centerPosition.getZ() - 1,
                 centerPosition.getX() + 2, serverLevel.getMaxY() + 1, centerPosition.getZ() + 2

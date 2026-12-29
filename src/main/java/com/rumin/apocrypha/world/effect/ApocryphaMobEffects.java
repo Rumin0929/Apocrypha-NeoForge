@@ -1,6 +1,7 @@
 package com.rumin.apocrypha.world.effect;
 
 import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.world.attribute.ModAttributes;
 import com.rumin.apocrypha.world.effect.relic.BerserkBloodRingEffect;
 import com.rumin.apocrypha.world.effect.relic.MatinsEffect;
 import com.rumin.apocrypha.world.effect.relic.WaferEffect;
@@ -75,7 +76,13 @@ public class ApocryphaMobEffects {
                 }
             });
     public static final DeferredHolder<MobEffect, MobEffect> MAGIC_POWER =
-            EFFECTS.register("magic_power", () -> new MagicPowerEffect(MobEffectCategory.BENEFICIAL, 7215587));
+            EFFECTS.register("magic_power", () -> new MobEffect(MobEffectCategory.BENEFICIAL, 7215587) {
+                {
+                    addAttributeModifier(ModAttributes.MAGIC_POWER,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.magic_power"),
+                            20, AttributeModifier.Operation.ADD_VALUE);
+                }
+            });
     public static final DeferredHolder<MobEffect, MobEffect> DIVINE_RETRIBUTION =
             EFFECTS.register("divine_retribution", () -> new DivineRetributionEffect(MobEffectCategory.HARMFUL, 6933444));
 
@@ -97,6 +104,9 @@ public class ApocryphaMobEffects {
                     addAttributeModifier(Attributes.ATTACK_DAMAGE,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.thorns_crown"),
                             3.0, AttributeModifier.Operation.ADD_VALUE);
+                    addAttributeModifier(ModAttributes.MAGIC_POWER,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.thorns_crown"),
+                            40, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
     public static final DeferredHolder<MobEffect, MobEffect> MATINS =
@@ -107,6 +117,9 @@ public class ApocryphaMobEffects {
                     addAttributeModifier(Attributes.ATTACK_DAMAGE,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.red_stew"),
                             5.0, AttributeModifier.Operation.ADD_VALUE);
+                    addAttributeModifier(ModAttributes.MAGIC_POWER,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.red_stew"),
+                            20, AttributeModifier.Operation.ADD_VALUE);
                     addAttributeModifier(Attributes.BLOCK_BREAK_SPEED,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.red_stew"),
                             0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);

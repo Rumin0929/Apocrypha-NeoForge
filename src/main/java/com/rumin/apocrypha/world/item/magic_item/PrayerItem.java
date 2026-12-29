@@ -1,8 +1,8 @@
 package com.rumin.apocrypha.world.item.magic_item;
 
+import com.rumin.apocrypha.toolbox.util.ExpManager;
 import com.rumin.apocrypha.world.effect.ApocryphaMobEffects;
 import com.rumin.apocrypha.tags.ModEntityTypeTags;
-import com.rumin.apocrypha.toolbox.util.ExpManager;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -64,7 +64,7 @@ public class PrayerItem extends Item {
         }
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0F, 1.0F);
 
-        ExpManager.handleMagicWeaponExpCost(serverPlayer, experienceNeed);
+        ExpManager.handleExperienceCost(serverPlayer, experienceNeed);
         return true;
     }
 }

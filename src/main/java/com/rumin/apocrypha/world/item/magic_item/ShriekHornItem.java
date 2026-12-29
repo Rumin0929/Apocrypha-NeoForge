@@ -1,7 +1,8 @@
 package com.rumin.apocrypha.world.item.magic_item;
 
-import com.rumin.apocrypha.toolbox.util.ExpManager;
 import com.rumin.apocrypha.toolbox.functions.SonicAttack;
+import com.rumin.apocrypha.toolbox.util.ExpManager;
+import com.rumin.apocrypha.toolbox.util.MagicItemUsing;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,12 +25,18 @@ public class ShriekHornItem extends Item {
         super(properties);
     }
 
+    private static final int MAGIC_CONDUCTION = 60;
+    private static final int MAGIC_STORAGE = 100;
+
+    private static final double BASE_EXPERIENCE_COST = 6.97; //常态约为9
+    private static final double BASE_DAMAGE = 3;
+
     private static final int CHARGE_TICKS = 5;
-    private static final int EXPERIENCE_COST = 9;
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!ExpManager.canPayExperience(player, EXPERIENCE_COST)) {
+        MagicItemUsing magicItemUsing = new MagicItemUsing(MAGIC_CONDUCTION, MAGIC_STORAGE, player, BASE_EXPERIENCE_COST, BASE_DAMAGE);
+        if (!magicItemUsing.canPayExperience()) {
             return InteractionResult.FAIL;
         }
         player.startUsingItem(hand);
@@ -50,19 +57,20 @@ public class ShriekHornItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (!(user instanceof ServerPlayer serverPlayer)) return stack;
         if (!(level instanceof ServerLevel serverLevel)) return stack;
-        if (!ExpManager.canPayExperience(serverPlayer,EXPERIENCE_COST)) return stack;
+        MagicItemUsing magicItemUsing = new MagicItemUsing(MAGIC_CONDUCTION, MAGIC_STORAGE, serverPlayer, BASE_EXPERIENCE_COST, BASE_DAMAGE);
+        if (!magicItemUsing.canPayExperience()) return stack;
 
         SonicAttack sonicAttack = new SonicAttack();
         List<Mob> mobs = level.getEntitiesOfClass(Mob.class, serverPlayer.getBoundingBox().inflate(5));
         for (Mob mob : mobs) {
-            sonicAttack.sonicWaveHurt(serverLevel, serverPlayer, mob, 3);
+            sonicAttack.sonicWaveHurt(serverLevel, serverPlayer, mob, magicItemUsing.getFinalDamage());
             sonicAttack.push(serverPlayer, mob, 0.3, 4);
         }
 
         sendParticles(serverLevel, serverPlayer);
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), SoundEvents.SCULK_SHRIEKER_SHRIEK, SoundSource.PLAYERS, 1.0F, 1.0F);
 
-        ExpManager.handleMagicWeaponExpCost(serverPlayer,EXPERIENCE_COST);
+        magicItemUsing.costExperience();
         stack.hurtAndBreak(1, serverPlayer, serverPlayer.getUsedItemHand());
         return stack;
     }

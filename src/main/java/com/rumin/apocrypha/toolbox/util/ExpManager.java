@@ -3,7 +3,7 @@ package com.rumin.apocrypha.toolbox.util;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
-public class ExpManager {
+public final class ExpManager {
 
     public static int getCurrentExperiencePoints(Player player) {
         int perLevel = player.getXpNeededForNextLevel();
@@ -16,8 +16,11 @@ public class ExpManager {
         return currentExperience >= experienceNeedToPay;
     }
 
-    public static void handleMagicWeaponExpCost(ServerPlayer serverPlayer, int experienceCost) {
+    public static void handleExperienceCost(ServerPlayer serverPlayer, int experienceCost) {
         if (serverPlayer.isCreative()) return;
+        if (getCurrentExperiencePoints(serverPlayer) < experienceCost) {
+            experienceCost = getCurrentExperiencePoints(serverPlayer);
+        }
         serverPlayer.giveExperiencePoints(-experienceCost);
     }
 }

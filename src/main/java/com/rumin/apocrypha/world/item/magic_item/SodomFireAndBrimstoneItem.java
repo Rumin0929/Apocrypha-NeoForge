@@ -1,8 +1,8 @@
 package com.rumin.apocrypha.world.item.magic_item;
 
 import com.rumin.apocrypha.sounds.ModSoundEvents;
-import com.rumin.apocrypha.toolbox.util.ExpManager;
 import com.rumin.apocrypha.toolbox.functions.RainFireAndBrimstone;
+import com.rumin.apocrypha.toolbox.util.MagicItemUsing;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -23,12 +23,18 @@ public class SodomFireAndBrimstoneItem extends Item {
         super(properties);
     }
 
+    private static final int MAGIC_CONDUCTION = 40;
+    private static final int MAGIC_STORAGE = 300;
+
+    private static final double BASE_EXPERIENCE_COST = 10.12; //常态约16
+    private static final double BASE_DAMAGE = 11;
+
     private static final int CHARGE_TICK = 30;
-    private static final int EXPERIENCE_COST = 16;
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
-        if (!ExpManager.canPayExperience(player, EXPERIENCE_COST)) {
+        MagicItemUsing magicItemUsing = new MagicItemUsing(MAGIC_CONDUCTION, MAGIC_STORAGE, player, BASE_EXPERIENCE_COST, BASE_DAMAGE);
+        if (!magicItemUsing.canPayExperience()) {
             return InteractionResult.FAIL;
         }
         player.startUsingItem(hand);
@@ -49,17 +55,21 @@ public class SodomFireAndBrimstoneItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         if (!(user instanceof ServerPlayer serverPlayer)) return stack;
         if (level.isClientSide()) return stack;
-        if (!ExpManager.canPayExperience(serverPlayer, EXPERIENCE_COST)) return stack;
+        MagicItemUsing magicItemUsing = new MagicItemUsing(MAGIC_CONDUCTION, MAGIC_STORAGE, serverPlayer, BASE_EXPERIENCE_COST, BASE_DAMAGE);
+        if (!magicItemUsing.canPayExperience()) return stack;
 
         level.playSound(null, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), ModSoundEvents.FIRE_AND_BRIMSTONE, SoundSource.PLAYERS, 1.0F, 1.0F);
         ServerLevel serverLevel = (ServerLevel) level;
-        RainFireAndBrimstone rainFireAndBrimstone = RainFireAndBrimstone.SODOM_FIRE_AND_BRIMSTONE;
-        List<BlockPos> blockPosList = rainFireAndBrimstone.selectTarget(serverLevel, serverPlayer);
+
+        RainFireAndBrimstone sodomFireAndBrimstone = RainFireAndBrimstone.SODOM_FIRE_AND_BRIMSTONE;
+        float finalDamage = magicItemUsing.getFinalDamage();
+
+        List<BlockPos> blockPosList = sodomFireAndBrimstone.selectTarget(serverLevel, serverPlayer);
         for (BlockPos blockPos : blockPosList) {
-            rainFireAndBrimstone.destroyTarget(blockPos, serverLevel, serverPlayer);
+            sodomFireAndBrimstone.destroyTarget(blockPos, serverLevel, serverPlayer, finalDamage);
         }
 
-        ExpManager.handleMagicWeaponExpCost(serverPlayer, EXPERIENCE_COST);
+        magicItemUsing.costExperience();
         return stack;
     }
 }

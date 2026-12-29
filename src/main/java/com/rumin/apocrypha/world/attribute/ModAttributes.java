@@ -20,7 +20,7 @@ public class ModAttributes {
     public static final DeferredHolder<Attribute, Attribute> MAGIC_POWER =
             ATTRIBUTES.register("magic_power", () ->
                     new RangedAttribute("attribute.apocrypha.magic_power",
-                            0.0, -1024.0, 1024.0)
+                            0.0, -16384.0, 16384.0)
                             .setSyncable(true));
 
     public static void register(IEventBus eventBus) {

@@ -14,6 +14,8 @@ import net.minecraft.world.level.Level;
 import java.util.List;
 
 public class JudgementCardItem extends Item {
+    private static final float DAMAGE = 60;
+
     public JudgementCardItem(Properties properties) {
         super(properties);
     }
@@ -24,10 +26,10 @@ public class JudgementCardItem extends Item {
 
         if (!level.isClientSide()) {
             ServerLevel serverLevel = (ServerLevel) level;
-            RainFireAndBrimstone rainFireAndBrimstone = RainFireAndBrimstone.JUDGEMENT_CARD;
-            List<BlockPos> blockPosList = rainFireAndBrimstone.selectTarget(serverLevel, player);
+            RainFireAndBrimstone judgementCard = RainFireAndBrimstone.JUDGEMENT_CARD;
+            List<BlockPos> blockPosList = judgementCard.selectTarget(serverLevel, player);
             for (BlockPos blockPos : blockPosList) {
-                rainFireAndBrimstone.destroyTarget(blockPos, serverLevel, player);
+                judgementCard.destroyTarget(blockPos, serverLevel, player, DAMAGE);
             }
             level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSoundEvents.FIRE_AND_BRIMSTONE, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
