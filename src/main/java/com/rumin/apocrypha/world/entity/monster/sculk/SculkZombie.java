@@ -6,6 +6,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
@@ -16,10 +17,23 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
-public class SculkZombie extends Zombie {
+public class SculkZombie extends Zombie implements MagicResistance {
+    private static final float MAGIC_RESISTANCE = 0.4F;
+
     public SculkZombie(EntityType<? extends Zombie> type, Level level) {
         super(type, level);
         this.xpReward = 10;
+    }
+
+    @Override
+    public float getMagicResistance() {
+        return MAGIC_RESISTANCE;
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float amount) {
+        amount = resistMagic(damageSource, amount);
+        return super.hurtServer(serverLevel, damageSource, amount);
     }
 
     @SubscribeEvent

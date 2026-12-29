@@ -1,5 +1,6 @@
 package com.rumin.apocrypha.world.entity.monster.sculk.sculk_spiders.echo_spider;
 
+import com.rumin.apocrypha.world.entity.monster.sculk.MagicResistance;
 import com.rumin.apocrypha.world.entity.monster.sculk.sculk_spiders.CloseToNearbyFangSpidersGoal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -9,13 +10,21 @@ import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-public class EchoSpider extends Spider {
+public class EchoSpider extends Spider implements MagicResistance {
+    private static final float MAGIC_RESISTANCE = 0.6F;
+
     public EchoSpider(EntityType<? extends Spider> type, Level level) {
         super(type, level);
         this.xpReward = 12;
     }
 
     private EchoSpiderSonicGoal sonicGoal;
+
+    @Override
+    public float getMagicResistance() {
+        return MAGIC_RESISTANCE;
+    }
+
 
     @Override
     protected void registerGoals() {
@@ -34,6 +43,7 @@ public class EchoSpider extends Spider {
 
     @Override
     public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float amount) {
+        amount = resistMagic(damageSource, amount);
         boolean hurt = super.hurtServer(serverLevel, damageSource, amount);
         if (hurt && this.sonicGoal != null) {
             this.sonicGoal.interruptCharge();

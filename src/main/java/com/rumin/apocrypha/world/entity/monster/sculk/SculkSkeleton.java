@@ -6,6 +6,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,12 +21,25 @@ import java.util.List;
 
 
 @EventBusSubscriber(modid = Apocrypha.MOD_ID)
-public class SculkSkeleton extends Skeleton {
+public class SculkSkeleton extends Skeleton implements MagicResistance {
+    private static final float MAGIC_RESISTANCE = 0.4F;
+
     private static final int MAX_SKULLS_COUNTS = 6;
 
     public SculkSkeleton(EntityType<? extends Skeleton> type, Level level) {
         super(type, level);
         this.xpReward = 10;
+    }
+
+    @Override
+    public float getMagicResistance() {
+        return MAGIC_RESISTANCE;
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float amount) {
+        amount = resistMagic(damageSource, amount);
+        return super.hurtServer(serverLevel, damageSource, amount);
     }
 
     @Override

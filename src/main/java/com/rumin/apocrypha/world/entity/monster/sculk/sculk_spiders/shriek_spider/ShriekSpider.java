@@ -1,5 +1,6 @@
 package com.rumin.apocrypha.world.entity.monster.sculk.sculk_spiders.shriek_spider;
 
+import com.rumin.apocrypha.world.entity.monster.sculk.MagicResistance;
 import com.rumin.apocrypha.world.entity.monster.sculk.sculk_spiders.CloseToNearbyFangSpidersGoal;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
@@ -12,10 +13,17 @@ import net.minecraft.world.entity.monster.spider.Spider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-public class ShriekSpider extends Spider {
+public class ShriekSpider extends Spider implements MagicResistance {
+    private static final float MAGIC_RESISTANCE = 0.6F;
+
     public ShriekSpider(EntityType<? extends Spider> type, Level level) {
         super(type, level);
         this.xpReward = 12;
+    }
+
+    @Override
+    public float getMagicResistance() {
+        return MAGIC_RESISTANCE;
     }
 
     private ShriekSpiderCurseGoal curseGoal;
@@ -34,6 +42,7 @@ public class ShriekSpider extends Spider {
 
     @Override
     public boolean hurtServer(ServerLevel serverLevel, DamageSource damageSource, float amount) {
+        amount = resistMagic(damageSource, amount);
         boolean hurt = super.hurtServer(serverLevel, damageSource, amount);
         if (hurt && this.curseGoal != null) {
             this.curseGoal.interruptCharge();
