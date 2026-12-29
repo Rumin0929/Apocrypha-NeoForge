@@ -13,6 +13,7 @@ import java.util.function.UnaryOperator;
 @Mixin(Rarity.class)
 public class RarityStyleMixin {
 
+//    修改Uncommon稀有度的显示颜色为绿色
     @Inject(method = "getStyleModifier", at = @At("HEAD"), cancellable = true)
     private void apocrypha$recolorVanillaRarity(CallbackInfoReturnable<UnaryOperator<Style>> cir) {
         Rarity self = (Rarity) (Object) this;

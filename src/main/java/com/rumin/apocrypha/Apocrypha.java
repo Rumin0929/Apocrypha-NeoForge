@@ -20,6 +20,8 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
+import java.awt.*;
+
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
 @Mod(Apocrypha.MOD_ID)
 public class Apocrypha {
@@ -54,8 +56,6 @@ public class Apocrypha {
     // You can use SubscribeEvent and let the Event Bus discover methods to call
     @SubscribeEvent
     public void onServerStarting(ServerStartingEvent event) {
-        // Do something when the server starts
-        LOGGER.info("没这个不行？？？");
-        LOGGER.info("没这个真的不行！！！");
+        event.getServer().setDifficultyLocked(true);//进入世界锁定难度
     }
 }

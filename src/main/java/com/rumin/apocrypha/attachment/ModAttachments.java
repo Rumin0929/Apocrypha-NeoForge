@@ -38,6 +38,13 @@ public final class ModAttachments {
                     () -> AttachmentType.builder(() -> 0L)
                             .serialize(Codec.LONG.fieldOf("temperance_ticks"))
                             .build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> REVIVES =
+            ATTACHMENT_TYPES.register("revives",
+                    () -> AttachmentType.builder(() -> 0)
+                            .sync(ByteBufCodecs.INT)
+                            .serialize(Codec.INT.fieldOf("revives"))
+                            .copyOnDeath()
+                            .build());
 
     public static void register(IEventBus bus) {
         ATTACHMENT_TYPES.register(bus);
