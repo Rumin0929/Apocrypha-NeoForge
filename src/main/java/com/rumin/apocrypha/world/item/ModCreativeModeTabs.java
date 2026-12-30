@@ -77,6 +77,7 @@ public class ModCreativeModeTabs {
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             event.accept(ModItems.OOZING_ROTTEN_FLESH);
             event.accept(ModItems.MAGIC_POWER_POTION);
+            event.accept(ModItems.SPIRTE);
         }
     }
 

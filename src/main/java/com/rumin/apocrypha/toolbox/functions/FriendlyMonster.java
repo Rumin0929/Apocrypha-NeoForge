@@ -36,7 +36,6 @@ public class FriendlyMonster {
         if (!event.getEntity().getClass().getSimpleName().equals(targetClass)) return;
         event.setNewAboutToBeSetTarget(null);
 
-
         if (event.getEntity().getRandom().nextFloat() > PLAY_SOUND_CHANCE) return;
         event.getEntity().level().playSound(
                 null, event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),

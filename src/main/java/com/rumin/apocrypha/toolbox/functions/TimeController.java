@@ -8,6 +8,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.clock.WorldClock;
 import net.minecraft.world.clock.WorldClocks;
+import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
@@ -24,6 +25,7 @@ public final class TimeController {
 
     //加速器
     public static void accelerate(ServerLevel serverLevel, long targetTime, float speed, int priority) {
+        if (!serverLevel.dimension().equals(Level.OVERWORLD)) return;  //只在主世界生效
         int acceleratePriority = serverLevel.getData(ModAttachments.ACCELERATE_PRIORITY);
         if (priority <= acceleratePriority) return;
 

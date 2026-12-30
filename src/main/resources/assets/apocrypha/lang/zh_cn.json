@@ -61,6 +61,7 @@
 
   "item.apocrypha.oozing_rotten_flesh": "渗血腐肉",
   "item.apocrypha.magic_power_potion": "魔能药剂",
+  "item.apocrypha.spirte": "雷碧",
 
   "item.apocrypha.emerald_shard":"绿宝石碎片",
   "item.apocrypha.raw_silver": "粗银",
@@ -160,5 +161,7 @@
   "subtitles.apocrypha.shield_broke": "屏障破碎",
   "subtitles.apocrypha.fire_and_brimstone": "降下硫磺与火",
   "subtitles.apocrypha.lion_roar": "狮吼",
-  "subtitles.apocrypha.temperance_effect_stomach_growling": "肚子在叫"
+  "subtitles.apocrypha.temperance_effect_stomach_growling": "肚子在叫",
+
+  "message.apocrypha.spirte.extra_revive": "再来一瓶！恭喜你中奖了！！"
 }

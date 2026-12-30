@@ -61,6 +61,7 @@
 
   "item.apocrypha.oozing_rotten_flesh": "Blood-Oozing Rotten Flesh",
   "item.apocrypha.magic_power_potion": "Magic Power Potion",
+  "item.apocrypha.spirte": "Spirte",
 
   "item.apocrypha.emerald_shard": "Emerald Shard",
   "item.apocrypha.raw_silver": "Raw Silver",
@@ -119,6 +120,7 @@
   "tooltip.apocrypha.berserk_blood_ring": "temporarily empty",
 
 
+
   "block.apocrypha.silver_block": "Block of Silver",
   "block.apocrypha.silver_ore": "Silver Ore",
   "block.apocrypha.deepslate_silver_ore": "Deepslate Silver Ore",
@@ -164,6 +166,8 @@
   "subtitles.apocrypha.lion_roar": "Lion's Roar",
   "subtitles.apocrypha.temperance_effect_stomach_growling": "Stomach is Growling",
 
+
+  "message.apocrypha.spirte.extra_revive": "One More Bottle! You win a PRIZE!!",
 
 
 

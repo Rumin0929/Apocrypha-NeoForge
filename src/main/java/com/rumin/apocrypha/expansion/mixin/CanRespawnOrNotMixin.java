@@ -1,6 +1,6 @@
 package com.rumin.apocrypha.expansion.mixin;
 
-import com.rumin.apocrypha.toolbox.listener.DeathListener;
+import com.rumin.apocrypha.toolbox.util.RevivesManager;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundClientCommandPacket;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,7 +35,7 @@ public class CanRespawnOrNotMixin {
         if (this.player.wonGame) return;
         if (this.player.getHealth() > 0.0F) return;
 
-        if (DeathListener.isRevivesExceedLimit(player)){
+        if (RevivesManager.isRevivesExceedLimit(player)){
             this.player.sendSystemMessage(Component.literal("复活次数已用尽"));
             ci.cancel();
         }

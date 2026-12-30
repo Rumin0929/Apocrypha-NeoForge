@@ -64,7 +64,7 @@ public class ModConsumables {
                     )
             ).build();
 
-    public static final Consumable TAROT_CARD =ModConsumables.defaultTarot().build();
+    public static final Consumable TAROT_CARD = ModConsumables.defaultTarot().build();
 
     //    其他消耗道具
     public static final Consumable WHITE_KEY = ModConsumables.defaultTarot()
@@ -89,6 +89,7 @@ public class ModConsumables {
                             new MobEffectInstance(ApocryphaMobEffects.MAGIC_POWER, 60 * 20, 0)
                     )
             ).build();
+    public static final Consumable SPIRTE = ModConsumables.defaultDrink().build();
 
 
     //    圣遗物

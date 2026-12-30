@@ -10,6 +10,7 @@ import com.rumin.apocrypha.world.item.weapon.OozingSwordItem;
 import com.rumin.apocrypha.world.item.weapon.SwordOfShechemItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;
+import net.minecraft.world.item.component.DeathProtection;
 import net.minecraft.world.item.component.UseEffects;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.bus.api.IEventBus;
@@ -74,6 +75,9 @@ public class ModItems {
                     .component(DataComponents.FOOD, ModFoods.OOZING_ROTTEN_FLESH));
     public static final DeferredItem<Item> MAGIC_POWER_POTION = ITEMS.registerSimpleItem("magic_power_potion",
             () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.MAGIC_POWER_POTION));
+    public static final DeferredItem<Item> SPIRTE = ITEMS.registerItem("spirte",
+            SpirteItem::new,
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.SPIRTE).component(DataComponents.FOOD, ModFoods.SPIRTE));
 
     //    原材料
     public static final DeferredItem<Item> RAW_SILVER = ITEMS.registerSimpleItem("raw_silver");
