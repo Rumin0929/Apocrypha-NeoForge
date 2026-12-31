@@ -16,8 +16,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 
-import java.util.Random;
-
 public class CardWheelOfFortuneItem extends Item {
     public CardWheelOfFortuneItem(Properties properties) {
         super(properties);
@@ -32,11 +30,10 @@ public class CardWheelOfFortuneItem extends Item {
             if (server != null) {
                 Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
                 long currentTime = server.clockManager().getInstance(clock).totalTicks();
-                Random r = new Random();
-                long aliveTime = r.nextLong(7200, 12001);
+                long aliveTime = player.getRandom().nextInt(7200, 12001);
                 long doomTime = currentTime + aliveTime;
-                TeleportInvulnerability.setTag(player);
-                boolean outcome = DoomCurse.trySetTag(player, doomTime);
+                TeleportInvulnerability.trySetInvulnerableData(player);
+                boolean outcome = DoomCurse.trySetDoomData(player, doomTime);
                 if (outcome) {
                     player.sendSystemMessage(Component.literal
                                     ("你将在" + (aliveTime / 20 / 60 + 1) + "分钟内死亡，在这期间为所欲为吧")

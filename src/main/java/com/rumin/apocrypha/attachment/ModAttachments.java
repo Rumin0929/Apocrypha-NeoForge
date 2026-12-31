@@ -33,6 +33,18 @@ public final class ModAttachments {
                             .sync(ByteBufCodecs.LONG)
                             .serialize(Codec.LONG.fieldOf("accelerate_target"))
                             .build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> DOOM_TIME =
+            ATTACHMENT_TYPES.register("doom_time",
+                    () -> AttachmentType.builder(() -> 0L)
+                            .sync(ByteBufCodecs.LONG)
+                            .serialize(Codec.LONG.fieldOf("doom_time"))
+                            .build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Boolean>> TELEPORT_INVULNERABILITY =
+            ATTACHMENT_TYPES.register("teleport_invulnerability",
+                    () -> AttachmentType.builder(() -> false)
+                            .sync(ByteBufCodecs.BOOL)
+                            .serialize(Codec.BOOL.fieldOf("teleport_invulnerability"))
+                            .build());
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<Long>> TEMPERANCE_TICKS =
             ATTACHMENT_TYPES.register("temperance_ticks",
                     () -> AttachmentType.builder(() -> 0L)

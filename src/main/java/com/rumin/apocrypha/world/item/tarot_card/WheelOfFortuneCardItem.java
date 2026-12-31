@@ -1,7 +1,7 @@
 package com.rumin.apocrypha.world.item.tarot_card;
 
+import com.rumin.apocrypha.attachment.ModAttachments;
 import com.rumin.apocrypha.toolbox.functions.DoomCurse;
-import com.rumin.apocrypha.toolbox.functions.TeleportInvulnerability;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -15,8 +15,6 @@ import net.minecraft.world.clock.WorldClocks;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
-
-import java.util.Random;
 
 public class WheelOfFortuneCardItem extends Item {
     public WheelOfFortuneCardItem(Properties properties) {
@@ -32,12 +30,11 @@ public class WheelOfFortuneCardItem extends Item {
             if (server != null) {
                 Holder<WorldClock> clock = server.registryAccess().getOrThrow(WorldClocks.OVERWORLD);
                 long currentTime = server.clockManager().getInstance(clock).totalTicks();
-                Random r = new Random();
-                long aliveTime = r.nextLong(14400, 26401);
+                long aliveTime = player.getRandom().nextInt(14400, 26401);
                 long doomTime = currentTime + aliveTime;
-                boolean outcome = DoomCurse.trySetTag(player, doomTime);
+                boolean outcome = DoomCurse.trySetDoomData(player, doomTime);
                 if (outcome) {
-                    TeleportInvulnerability.clearTag(player);
+                    player.setData(ModAttachments.TELEPORT_INVULNERABILITY, false);
                     player.sendSystemMessage(Component.literal
                                     ("你将在" + (aliveTime / 20 / 60 + 1) + "分钟内死亡，请享受剩余的生命，或许你可以提前了断？")
                             .withStyle(ChatFormatting.RED));
