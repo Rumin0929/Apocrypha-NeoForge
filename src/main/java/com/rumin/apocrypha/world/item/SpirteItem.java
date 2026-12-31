@@ -1,5 +1,7 @@
 package com.rumin.apocrypha.world.item;
 
+import com.rumin.apocrypha.attachment.ModAttachments;
+import com.rumin.apocrypha.toolbox.util.ExtraReviveAnimationId;
 import com.rumin.apocrypha.toolbox.util.RevivesManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -44,7 +46,11 @@ public class SpirteItem extends Item {
                 }
                 if (serverPlayer.getRandom().nextFloat() < prizeChance) {
                     RevivesManager.getExtraRevives(serverPlayer, 1);
+
+                    serverPlayer.setData(ModAttachments.EXTRA_REVIVE_ANIMATION_ID, ExtraReviveAnimationId.SPIRTE);
                     level.broadcastEntityEvent(serverPlayer, (byte) 35);
+                    serverPlayer.setData(ModAttachments.EXTRA_REVIVE_ANIMATION_ID, 0);
+
                     serverPlayer.sendOverlayMessage(
                             Component.translatable("message.apocrypha.spirte.extra_revive")
                                     .withStyle(ChatFormatting.GREEN));

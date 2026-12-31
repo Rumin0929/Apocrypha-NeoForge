@@ -57,6 +57,12 @@ public final class ModAttachments {
                             .serialize(Codec.INT.fieldOf("revives"))
                             .copyOnDeath()
                             .build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> EXTRA_REVIVE_ANIMATION_ID =
+            ATTACHMENT_TYPES.register("extra_revive_animation_id",
+                    () -> AttachmentType.builder(() -> 0)
+                            .sync(ByteBufCodecs.INT)
+                            .build());
+//    该Attachment里存的数字id用于决定额外生命动画展示的贴图，不同数字对应关系见ExtraReviveAnimationId.java
 
     public static void register(IEventBus bus) {
         ATTACHMENT_TYPES.register(bus);
