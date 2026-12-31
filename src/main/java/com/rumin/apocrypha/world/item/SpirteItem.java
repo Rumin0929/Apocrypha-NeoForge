@@ -16,7 +16,7 @@ public class SpirteItem extends Item {
     private static final double PRIZE_CHANCE_EASY = 0.05;
     private static final double PRIZE_CHANCE_NORMAL = 0.04;
     private static final double PRIZE_CHANCE_HARD = 0.03;
-    private static final double FOOD_POISONING_CHANCE = 0.1;
+    private static final double FOOD_POISONING_CHANCE = 0.08;
 
     public SpirteItem(Properties properties) {
         super(properties);

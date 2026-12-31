@@ -51,6 +51,7 @@ public class DoomCurse {
 
         if (currentTime >= doomTime + 140) {
             serverPlayer.setData(ModAttachments.DOOM_TIME, 0L);
+            serverPlayer.setData(ModAttachments.TELEPORT_INVULNERABILITY, false);
             serverPlayer.hurtServer(serverPlayer.level(), new DamageSource(type), Float.MAX_VALUE);
         }
     }

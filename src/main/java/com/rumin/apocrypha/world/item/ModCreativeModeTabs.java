@@ -106,7 +106,6 @@ public class ModCreativeModeTabs {
     }
 
 
-
     //    模组创造模式物品栏
 
     //    塔罗物品栏
@@ -158,6 +157,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.THORNS_CROWN);
                         output.accept(ModItems.MATINS);
                         output.accept(ModItems.RED_STEW);
+                        output.accept(ModItems.HOLY_GRAIL);
                         output.accept(ModItems.BERSERK_BLOOD_RING);
 
                     }).build());

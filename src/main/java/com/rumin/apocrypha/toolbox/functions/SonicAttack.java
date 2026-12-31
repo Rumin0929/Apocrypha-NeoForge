@@ -17,26 +17,17 @@ public class SonicAttack {
     public SonicAttack() {
     }
 
-    private static Holder<DamageType> sonicWaveDamageType = null;
-
-    private Holder<DamageType> getSonicWaveDamageType(ServerLevel serverLevel) {
-        if (sonicWaveDamageType == null) {
-            sonicWaveDamageType = serverLevel.registryAccess()
-                    .lookupOrThrow(Registries.DAMAGE_TYPE)
-                    .getOrThrow(ResourceKey.create(
-                            Registries.DAMAGE_TYPE,
-                            Identifier.fromNamespaceAndPath("apocrypha", "sonic_wave")
-                    ));
-        }
-        return sonicWaveDamageType;
-    }
-
     public void sonicBoomHurt(ServerLevel serverLevel, LivingEntity attacker, LivingEntity victim, float damage) {
         victim.hurtServer(serverLevel, serverLevel.damageSources().sonicBoom(attacker), damage);
     }
 
     public void sonicWaveHurt(ServerLevel serverLevel, LivingEntity attacker, LivingEntity victim, float damage) {
-        Holder<DamageType> sonicWave = getSonicWaveDamageType(serverLevel);
+        Holder<DamageType> sonicWave = serverLevel.registryAccess()
+                .lookupOrThrow(Registries.DAMAGE_TYPE)
+                .getOrThrow(ResourceKey.create(
+                        Registries.DAMAGE_TYPE,
+                        Identifier.fromNamespaceAndPath("apocrypha", "sonic_wave")
+                ));
         victim.hurtServer(serverLevel, new DamageSource(sonicWave, attacker), damage);
     }
 

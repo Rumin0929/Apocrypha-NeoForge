@@ -30,6 +30,7 @@
   "item.apocrypha.thorns_crown": "荆冠",
   "item.apocrypha.matins": "晨祷",
   "item.apocrypha.red_stew": "红豆汤",
+  "item.apocrypha.holy_grail": "圣杯",
   "item.apocrypha.berserk_blood_ring": "血戒·狂暴",
 
   "effect.apocrypha.wafer":"圣饼",
@@ -37,6 +38,7 @@
   "effect.apocrypha.thorns_crown": "荆冠",
   "effect.apocrypha.matins": "晨祷",
   "effect.apocrypha.red_stew": "红豆汤",
+  "effect.apocrypha.holy_grail": "圣杯",
   "effect.apocrypha.berserk_blood_ring": "血戒·狂暴",
 
   "item.apocrypha.silver_pickaxe": "银镐",
@@ -78,14 +80,17 @@
   "tooltip.apocrypha.oozing_sword": "吸血剑，嗜血期间强化",
   "tooltip.apocrypha.sword_of_shechem": "复仇与屠戮之剑",
   "tooltip.apocrypha.white_key": "抵御一次敌意伤害",
-  "tooltip.apocrypha.sodom_fire_and_brimstone": "蓄力使用，消耗16点经验，降下硫磺与火摧毁敌人",
+  "tooltip.apocrypha.sodom_fire_and_brimstone": "蓄力使用，降下硫磺与火摧毁敌人",
   "tooltip.apocrypha.prayer": "愿上帝能够阻止恶行，退散亡灵",
-  "tooltip.apocrypha.echo_staff": "蓄力使用，消耗9点经验，造成单体伤害与群体击退",
-  "tooltip.apocrypha.shriek_horn": "消耗9点经验，震退你周围的敌人",
+  "tooltip.apocrypha.echo_staff": "蓄力使用，造成单体伤害与群体击退",
+  "tooltip.apocrypha.shriek_horn": "尖叫声震退你周围的敌人",
   "tooltip.apocrypha.severed_string_echo": "蓄力使用，消耗经验以无形之箭攻击最近的敌人，随蓄力时间提高伤害和目标数量",
   "tooltip.apocrypha.cracked_echo": "音爆炸弹，尚在开发中~~",
+
   "tooltip.apocrypha.oozing_rotten_flesh": "激起嗜血兽欲",
   "tooltip.apocrypha.magic_power_potion": "给予1分钟魔能buff，魔法伤害提高，但经验消耗也提高",
+  "tooltip.apocrypha.spirte": "买饮料，有机会抽中再来一瓶！......问题是找谁兑奖呢",
+
   "tooltip.apocrypha.fool_card": "梦开始的地方",
   "tooltip.apocrypha.magician_card": "打回原形",
   "tooltip.apocrypha.high_priestess_card": "洞察世界，看穿宝箱",
@@ -109,11 +114,13 @@
   "tooltip.apocrypha.card_wheel_of_fortune": "宿命已定",
   "tooltip.apocrypha.card_moon": "极夜",
   "tooltip.apocrypha.card_sun": "极昼",
+
   "tooltip.apocrypha.wafer": "受到的所有伤害减半",
   "tooltip.apocrypha.eternal_heart": "生命提升",
   "tooltip.apocrypha.thorns_crown": "化痛苦为力量",
   "tooltip.apocrypha.matins": "自律者得庇护",
-  "tooltip.apocrypha.red_stew": "伤害与挖掘速度提升，以长子的名分换取",
+  "tooltip.apocrypha.red_stew": "伤害与挖掘速度提升，但这是有代价的",
+  "tooltip.apocrypha.holy_grail": "无限魔力与额外生命",
   "tooltip.apocrypha.berserk_blood_ring": "吸血，并上瘾",
 
 
@@ -163,5 +170,6 @@
   "subtitles.apocrypha.lion_roar": "狮吼",
   "subtitles.apocrypha.temperance_effect_stomach_growling": "肚子在叫",
 
-  "message.apocrypha.spirte.extra_revive": "再来一瓶！恭喜你中奖了！！"
+  "message.apocrypha.spirte.extra_revive": "再来一瓶！恭喜你中奖了！！",
+  "message.apocrypha.holy_grail_revive": "立约的血，使罪得赦"
 }

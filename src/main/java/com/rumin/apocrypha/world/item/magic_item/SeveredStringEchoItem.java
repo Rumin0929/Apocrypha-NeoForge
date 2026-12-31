@@ -101,7 +101,7 @@ public class SeveredStringEchoItem extends Item {
         if (targetList.isEmpty()) return false;
 
         for (Mob mob : targetList) {
-            sonicAttack.sonicWaveHurt(serverLevel, serverPlayer, mob, damage);
+            sonicAttack.sonicWaveHurt(serverLevel, serverPlayer, mob, magicItemUsing.getFinalDamage());
             serverLevel.sendParticles(ParticleTypes.SCULK_SOUL, mob.getBoundingBox().getCenter().x, mob.getBoundingBox().getCenter().y, mob.getBoundingBox().getCenter().z,
                     4, 0.5, 0.5, 0.5, 0.02);
         }

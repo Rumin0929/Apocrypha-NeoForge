@@ -30,6 +30,7 @@
   "item.apocrypha.thorns_crown": "Crown of Thorns",
   "item.apocrypha.matins": "Matins",
   "item.apocrypha.red_stew": "Red Stew",
+  "item.apocrypha.holy_grail": "Holy Grail",
   "item.apocrypha.berserk_blood_ring": "Blood Ring: Berserk",
 
   "effect.apocrypha.wafer": "The Wafer",
@@ -37,6 +38,7 @@
   "effect.apocrypha.thorns_crown": "Crown of Thorns",
   "effect.apocrypha.matins": "Matins",
   "effect.apocrypha.red_stew": "Red Stew",
+  "effect.apocrypha.holy_grail": "Holy Grail",
   "effect.apocrypha.berserk_blood_ring": "Blood Ring: Berserk",
 
   "item.apocrypha.silver_pickaxe": "Silver Pickaxe",
@@ -87,6 +89,7 @@
 
   "tooltip.apocrypha.oozing_rotten_flesh": "temporarily empty",
   "tooltip.apocrypha.magic_power_potion": "temporarily empty",
+  "tooltip.apocrypha.spirte": "temporarily empty",
 
   "tooltip.apocrypha.fool_card": "temporarily empty",
   "tooltip.apocrypha.magician_card": "temporarily empty",
@@ -117,6 +120,7 @@
   "tooltip.apocrypha.thorns_crown": "temporarily empty",
   "tooltip.apocrypha.matins": "temporarily empty",
   "tooltip.apocrypha.red_stew": "temporarily empty",
+  "tooltip.apocrypha.holy_grail": "temporarily empty",
   "tooltip.apocrypha.berserk_blood_ring": "temporarily empty",
 
 
@@ -168,6 +172,7 @@
 
 
   "message.apocrypha.spirte.extra_revive": "One More Bottle! You win a PRIZE!!",
+  "message.apocrypha.holy_grail_revive": "temporarily empty",
 
 
 

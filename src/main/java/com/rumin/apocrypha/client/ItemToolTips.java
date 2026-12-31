@@ -33,6 +33,7 @@ public class ItemToolTips {
                     //食物与饮品
                     Map.entry(ModItems.OOZING_ROTTEN_FLESH.get(), "tooltip.apocrypha.oozing_rotten_flesh"),
                     Map.entry(ModItems.MAGIC_POWER_POTION.get(), "tooltip.apocrypha.magic_power_potion"),
+                    Map.entry(ModItems.SPIRTE.get(), "tooltip.apocrypha.spirte"),
 
                     //塔罗
                     Map.entry(ModItems.FOOL_CARD.get(), "tooltip.apocrypha.fool_card"),
@@ -65,6 +66,7 @@ public class ItemToolTips {
                     Map.entry(ModItems.THORNS_CROWN.get(), "tooltip.apocrypha.thorns_crown"),
                     Map.entry(ModItems.MATINS.get(), "tooltip.apocrypha.matins"),
                     Map.entry(ModItems.RED_STEW.get(), "tooltip.apocrypha.red_stew"),
+                    Map.entry(ModItems.HOLY_GRAIL.get(), "tooltip.apocrypha.holy_grail"),
                     Map.entry(ModItems.BERSERK_BLOOD_RING.get(), "tooltip.apocrypha.berserk_blood_ring")
             );
         }

@@ -191,6 +191,10 @@ public class ModItems {
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
                     .useCooldown(3.0F)
                     .rarity(Rarity.EPIC));
+    public static final DeferredItem<Item> HOLY_GRAIL = ITEMS.registerSimpleItem("holy_grail",
+            props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
+                    .useCooldown(3.0F)
+                    .rarity(Rarity.EPIC));
     public static final DeferredItem<Item> BERSERK_BLOOD_RING = ITEMS.registerSimpleItem("berserk_blood_ring",
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
                     .useCooldown(3.0F)

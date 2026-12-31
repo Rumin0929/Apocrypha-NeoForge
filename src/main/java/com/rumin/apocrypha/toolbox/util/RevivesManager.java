@@ -17,6 +17,7 @@ public class RevivesManager {
     @SubscribeEvent
     public static void consumeRevives(LivingDeathEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer serverPlayer)) return;
+        if (serverPlayer.isCreative())return;
 
         //        已使用的复活（死亡？）次数+1
         int revives = serverPlayer.getData(ModAttachments.REVIVES);
@@ -26,6 +27,8 @@ public class RevivesManager {
     @SubscribeEvent
     public static void remindRevives(PlayerEvent.PlayerRespawnEvent event) {
         ServerPlayer serverPlayer = event.getEntity();
+        if (serverPlayer.isCreative())return;
+
         Difficulty difficulty = serverPlayer.level().getServer().getWorldData().getDifficulty();
         int revives = serverPlayer.getData(ModAttachments.REVIVES);
         int revivesLimit;

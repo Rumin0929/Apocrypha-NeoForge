@@ -3,6 +3,7 @@ package com.rumin.apocrypha.world.effect;
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.world.attribute.ModAttributes;
 import com.rumin.apocrypha.world.effect.relic.BerserkBloodRingEffect;
+import com.rumin.apocrypha.world.effect.relic.HolyGrailEffect;
 import com.rumin.apocrypha.world.effect.relic.MatinsEffect;
 import com.rumin.apocrypha.world.effect.relic.WaferEffect;
 import net.minecraft.core.registries.Registries;
@@ -103,10 +104,10 @@ public class ApocryphaMobEffects {
                 {
                     addAttributeModifier(Attributes.ATTACK_DAMAGE,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.thorns_crown"),
-                            3.0, AttributeModifier.Operation.ADD_VALUE);
+                            2.0, AttributeModifier.Operation.ADD_VALUE);
                     addAttributeModifier(ModAttributes.MAGIC_POWER,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.thorns_crown"),
-                            40, AttributeModifier.Operation.ADD_VALUE);
+                            30, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
     public static final DeferredHolder<MobEffect, MobEffect> MATINS =
@@ -116,13 +117,21 @@ public class ApocryphaMobEffects {
                 {
                     addAttributeModifier(Attributes.ATTACK_DAMAGE,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.red_stew"),
-                            5.0, AttributeModifier.Operation.ADD_VALUE);
+                            4.0, AttributeModifier.Operation.ADD_VALUE);
                     addAttributeModifier(ModAttributes.MAGIC_POWER,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.red_stew"),
-                            20, AttributeModifier.Operation.ADD_VALUE);
+                            15, AttributeModifier.Operation.ADD_VALUE);
                     addAttributeModifier(Attributes.BLOCK_BREAK_SPEED,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.red_stew"),
                             0.2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+                }
+            });
+    public static final DeferredHolder<MobEffect, MobEffect> HOLY_GRAIL =
+            EFFECTS.register("holy_grail", () -> new HolyGrailEffect(MobEffectCategory.BENEFICIAL, 1) {
+                {
+                    addAttributeModifier(ModAttributes.MAGIC_POWER,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.holy_grail"),
+                            40, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
     public static final DeferredHolder<MobEffect, MobEffect> BERSERK_BLOOD_RING =
