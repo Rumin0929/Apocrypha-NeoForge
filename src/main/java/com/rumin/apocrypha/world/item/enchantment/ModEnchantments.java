@@ -15,13 +15,26 @@ public class ModEnchantments {
     public static final ResourceKey<Enchantment> FOOL_UPRIGHT =
             ResourceKey.create(Registries.ENCHANTMENT,
                     Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "fool_upright"));
+    public static final ResourceKey<Enchantment> TOWER_UPRIGHT =
+            ResourceKey.create(Registries.ENCHANTMENT,
+                    Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "tower_upright"));
 
     public static int getFoolUprightLevel(Level level, ItemStack stack) {
-        Holder<Enchantment> holder=level.registryAccess()
+        Holder<Enchantment> holder = level.registryAccess()
                 .lookupOrThrow(Registries.ENCHANTMENT)
                 .get(ModEnchantments.FOOL_UPRIGHT)
                 .orElse(null);
-        if (holder==null)return 0;
+        if (holder == null) return 0;
         return stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).getLevel(holder);
     }
+
+    public static int getTowerUprightLevel(Level level, ItemStack itemStack) {
+        Holder<Enchantment> holder = level.registryAccess()
+                .lookupOrThrow(Registries.ENCHANTMENT)
+                .get(ModEnchantments.TOWER_UPRIGHT)
+                .orElse(null);
+        if (holder == null) return 0;
+        return itemStack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).getLevel(holder);
+    }
+
 }

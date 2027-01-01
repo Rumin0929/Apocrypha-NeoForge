@@ -49,7 +49,6 @@ public class SpirteItem extends Item {
 
                     serverPlayer.setData(ModAttachments.EXTRA_REVIVE_ANIMATION_ID, ExtraReviveAnimationId.SPIRTE);
                     level.broadcastEntityEvent(serverPlayer, (byte) 35);
-                    serverPlayer.setData(ModAttachments.EXTRA_REVIVE_ANIMATION_ID, 0);
 
                     serverPlayer.sendOverlayMessage(
                             Component.translatable("message.apocrypha.spirte.extra_revive")

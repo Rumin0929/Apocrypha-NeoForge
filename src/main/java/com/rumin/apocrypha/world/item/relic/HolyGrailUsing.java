@@ -25,7 +25,6 @@ public final class HolyGrailUsing {
 
         serverPlayer.setData(ModAttachments.EXTRA_REVIVE_ANIMATION_ID, ExtraReviveAnimationId.HOLY_GRAIL);
         serverPlayer.level().broadcastEntityEvent(serverPlayer, (byte) 35);
-        serverPlayer.setData(ModAttachments.EXTRA_REVIVE_ANIMATION_ID, 0);
 
         serverPlayer.sendOverlayMessage(
                 Component.translatable("message.apocrypha.holy_grail_revive")

@@ -18,6 +18,7 @@ public class ExtraReviveAnimationMixin {
     @Inject(method = "findTotem", at = @At(value = "HEAD"), cancellable = true)
     private static void apocrypha$getAnimation(Player player, CallbackInfoReturnable<ItemStack> cir) {
         int id = player.getData(ModAttachments.EXTRA_REVIVE_ANIMATION_ID);
+        player.setData(ModAttachments.EXTRA_REVIVE_ANIMATION_ID, 0);
         switch (id) {
             case ExtraReviveAnimationId.HOLY_GRAIL:
                 cir.setReturnValue(ModItems.HOLY_GRAIL.get().getDefaultInstance());
