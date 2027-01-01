@@ -3,6 +3,7 @@ package com.rumin.apocrypha.world.item;
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.expansion.ModEnumParams;
 import com.rumin.apocrypha.world.entity.ModEntities;
+import com.rumin.apocrypha.world.item.food_and_drinks.SpirteItem;
 import com.rumin.apocrypha.world.item.magic_item.*;
 import com.rumin.apocrypha.world.item.projectile.CrackedEchoItem;
 import com.rumin.apocrypha.world.item.tarot_card.*;
@@ -10,7 +11,6 @@ import com.rumin.apocrypha.world.item.weapon.OozingSwordItem;
 import com.rumin.apocrypha.world.item.weapon.SwordOfShechemItem;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.component.DeathProtection;
 import net.minecraft.world.item.component.UseEffects;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.bus.api.IEventBus;
@@ -78,6 +78,8 @@ public class ModItems {
     public static final DeferredItem<Item> SPIRTE = ITEMS.registerItem("spirte",
             SpirteItem::new,
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.SPIRTE).component(DataComponents.FOOD, ModFoods.SPIRTE));
+    public static final DeferredItem<Item> SCULK_BOTTLE = ITEMS.registerSimpleItem("sculk_bottle",
+            () -> new Item.Properties().component(DataComponents.CONSUMABLE, ModConsumables.SCULK_BOTTLE));
 
     //    原材料
     public static final DeferredItem<Item> RAW_SILVER = ITEMS.registerSimpleItem("raw_silver");

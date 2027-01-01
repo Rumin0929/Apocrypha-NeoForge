@@ -78,6 +78,7 @@ public class ModCreativeModeTabs {
             event.accept(ModItems.OOZING_ROTTEN_FLESH);
             event.accept(ModItems.MAGIC_POWER_POTION);
             event.accept(ModItems.SPIRTE);
+            event.accept(ModItems.SCULK_BOTTLE);
         }
     }
 

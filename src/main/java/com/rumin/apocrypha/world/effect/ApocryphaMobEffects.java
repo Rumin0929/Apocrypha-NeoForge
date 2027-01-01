@@ -86,6 +86,9 @@ public class ApocryphaMobEffects {
             });
     public static final DeferredHolder<MobEffect, MobEffect> DIVINE_RETRIBUTION =
             EFFECTS.register("divine_retribution", () -> new DivineRetributionEffect(MobEffectCategory.HARMFUL, 6933444));
+    public static final DeferredHolder<MobEffect, MobEffect> SCULK_OMEN =
+            EFFECTS.register("sculk_omen", () -> new MobEffect(MobEffectCategory.NEUTRAL, 338482) {
+            });
 
 
     //  圣遗物

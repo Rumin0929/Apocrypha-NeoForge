@@ -1,4 +1,4 @@
-package com.rumin.apocrypha.world.item;
+package com.rumin.apocrypha.world.item.food_and_drinks;
 
 import com.rumin.apocrypha.attachment.ModAttachments;
 import com.rumin.apocrypha.toolbox.util.ExtraReviveAnimationId;

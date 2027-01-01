@@ -74,7 +74,7 @@ public class ModConsumables {
                     )
             ).build();
 
-    //    食物
+    //    食物与饮品
     public static final Consumable OOZING_ROTTEN_FLESH = ModConsumables.defaultFood()
             .onConsume(
                     new ApplyStatusEffectsConsumeEffect(
@@ -90,6 +90,10 @@ public class ModConsumables {
                     )
             ).build();
     public static final Consumable SPIRTE = ModConsumables.defaultDrink().build();
+    public static final Consumable SCULK_BOTTLE = ModConsumables.defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(
+                    new MobEffectInstance(ApocryphaMobEffects.SCULK_OMEN, 3600 * 20, 0)
+            )).build();
 
 
     //    圣遗物
