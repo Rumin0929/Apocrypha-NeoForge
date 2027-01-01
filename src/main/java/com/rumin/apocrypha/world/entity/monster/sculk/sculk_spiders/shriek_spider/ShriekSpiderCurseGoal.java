@@ -26,7 +26,7 @@ public class ShriekSpiderCurseGoal extends Goal {
     private static final int COOLDOWN_TICKS_NEED = 220;
     private static final int STAGGER_TICKS_NEED = 30;
     private static final int CURSE_TICKS = 260;
-    private static final int FORCE_CHARGE_TICKS = -100;
+    private static final int FORCE_CHARGE_TICKS = -80;
 
     private static final double KEEP_AWAY_SPEED = 1.3;
 

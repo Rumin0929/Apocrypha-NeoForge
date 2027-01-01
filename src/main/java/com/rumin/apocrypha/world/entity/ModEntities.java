@@ -100,7 +100,7 @@ public class ModEntities {
                 .build());
         event.put(MINION_VEX.get(), Vex.createAttributes().build());
         event.put(SCULK_ZOMBIE.get(), Zombie.createAttributes()
-                .add(Attributes.ATTACK_DAMAGE, 5)
+                .add(Attributes.ATTACK_DAMAGE, 6)
                 .add(Attributes.MAX_HEALTH, 28)
                 .add(Attributes.ARMOR, 8)
                 .build());

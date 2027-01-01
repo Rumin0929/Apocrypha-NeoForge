@@ -26,7 +26,7 @@ public class SodomFireAndBrimstoneItem extends Item {
     private static final int MAGIC_CONDUCTION = 40;
     private static final int MAGIC_STORAGE = 300;
 
-    private static final double BASE_EXPERIENCE_COST = 10.12; //常态约16
+    private static final double BASE_EXPERIENCE_COST = 12.02; //常态约19
     private static final double BASE_DAMAGE = 11;
 
     private static final int CHARGE_TICK = 30;

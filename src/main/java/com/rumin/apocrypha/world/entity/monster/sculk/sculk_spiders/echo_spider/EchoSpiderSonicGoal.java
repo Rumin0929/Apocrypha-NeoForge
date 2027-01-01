@@ -25,7 +25,7 @@ public class EchoSpiderSonicGoal extends Goal {
     private static final int CHARGE_TICKS_NEED = 60;
     private static final int COOLDOWN_TICKS_NEED = 160;
     private static final int STAGGER_TICKS_NEED = 30;
-    private static final int FORCE_CHARGE_TICKS = -100;
+    private static final int FORCE_CHARGE_TICKS = -80;
 
     private static final double KEEP_AWAY_SPEED = 1.25;
     private static final double BACKOFF_SPEED = 0.75;
