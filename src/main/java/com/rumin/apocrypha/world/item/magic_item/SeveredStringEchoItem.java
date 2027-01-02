@@ -1,7 +1,6 @@
 package com.rumin.apocrypha.world.item.magic_item;
 
 import com.rumin.apocrypha.toolbox.functions.SonicAttack;
-import com.rumin.apocrypha.toolbox.util.ExpManager;
 import com.rumin.apocrypha.toolbox.util.MagicItemUsing;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -29,7 +28,7 @@ public class SeveredStringEchoItem extends Item {
     private static final int MAGIC_STORAGE = 150;
 
     private static final double BASE_EXPERIENCE_COST = 5.37; //常态约6
-    private static final double BASE_DAMAGE = 4;
+    private static final double BASE_DAMAGE = 5;
 
     private static final int MAX_ATTACK_COUNT = 7;
     private static final int[] TICKS_NEED_PER_ATTACK = {0, 20, 30, 40, 45, 50, 55};

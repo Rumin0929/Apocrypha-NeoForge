@@ -2,6 +2,7 @@ package com.rumin.apocrypha.world.item;
 
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.expansion.ModEnumParams;
+import com.rumin.apocrypha.tags.ModItemTags;
 import com.rumin.apocrypha.world.entity.ModEntities;
 import com.rumin.apocrypha.world.item.food_and_drinks.SpirteItem;
 import com.rumin.apocrypha.world.item.magic_item.*;
@@ -56,13 +57,17 @@ public class ModItems {
             props -> props.stacksTo(1).component(DataComponents.USE_EFFECTS, new UseEffects(false, true, 1.0F)));
     public static final DeferredItem<Item> ECHO_STAFF = ITEMS.registerItem("echo_staff",
             EchoStaffItem::new,
-            props -> props.durability(350));
+            props -> props.durability(350)
+                    .repairable(ModItemTags.SCULK_REPAIR_MATERIALS));
     public static final DeferredItem<Item> SHRIEK_HORN = ITEMS.registerItem("shriek_horn",
             ShriekHornItem::new,
-            props -> props.durability(350).useCooldown(2.0F));
+            props -> props.durability(350)
+                    .repairable(ModItemTags.SCULK_REPAIR_MATERIALS)
+                    .useCooldown(2.0F));
     public static final DeferredItem<Item> SEVERED_STRING_ECHO = ITEMS.registerItem("severed_string_echo",
             SeveredStringEchoItem::new,
-            props -> props.durability(350)
+            props -> props.durability(470)
+                    .repairable(ModItemTags.SCULK_REPAIR_MATERIALS)
                     .component(DataComponents.USE_EFFECTS, new UseEffects(false, true, 0.5F))
                     .useCooldown(0.4F));
     public static final DeferredItem<Item> CRACKED_ECHO = ITEMS.registerItem("cracked_echo",
