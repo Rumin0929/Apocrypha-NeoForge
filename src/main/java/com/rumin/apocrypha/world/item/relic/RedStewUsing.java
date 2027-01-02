@@ -1,6 +1,7 @@
 package com.rumin.apocrypha.world.item.relic;
 
 import com.rumin.apocrypha.Apocrypha;
+import com.rumin.apocrypha.attachment.ModAttachments;
 import com.rumin.apocrypha.tags.ModEffectTags;
 import com.rumin.apocrypha.tags.ModItemTags;
 import com.rumin.apocrypha.toolbox.util.IrremovableEffect;
@@ -30,7 +31,7 @@ public final class RedStewUsing {
         if (!itemId.equals(redStewId)) return;
 
 //        随机移除1~3个神圣标签圣遗物效果
-        int maxCost = serverPlayer.getRandom().nextInt(1, 4);
+        int removeCounts = serverPlayer.getRandom().nextInt(1, 4);
         List<MobEffectInstance> holyEffects = new ArrayList<>();
         for (MobEffectInstance instance : serverPlayer.getActiveEffects()) {
             if (instance.is(ApocryphaMobEffects.RED_STEW)) continue;
@@ -38,21 +39,30 @@ public final class RedStewUsing {
                 holyEffects.add(instance);
             }
         }
-        int holyCounts = holyEffects.size();
-        if (holyCounts < maxCost) {
-            maxCost = holyCounts;
+        int holyEffectCounts = holyEffects.size();
+        if (holyEffectCounts < removeCounts) {
+            removeCounts = holyEffectCounts;
         }
 
-        while (maxCost > 0) {
+        while (removeCounts > 0) {
             int index = serverPlayer.getRandom().nextInt(holyEffects.size());
             MobEffectInstance instance = holyEffects.remove(index);
             IrremovableEffect.remove(serverPlayer, instance.getEffect());
-            maxCost--;
+            removeCounts--;
         }
 
 //        玩家状态回满
         serverPlayer.heal(serverPlayer.getMaxHealth());
         serverPlayer.getFoodData().setFoodLevel(20);
         serverPlayer.getFoodData().setSaturation(20);
+
+//        修正神圣值
+        holyEffectCounts = 0;
+        for (MobEffectInstance instance : serverPlayer.getActiveEffects()) {
+            if (instance.getEffect().is(ModEffectTags.HOLY)) {
+                holyEffectCounts++;
+            }
+        }
+        serverPlayer.setData(ModAttachments.HOLY,holyEffectCounts);
     }
 }

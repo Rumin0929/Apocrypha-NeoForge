@@ -60,13 +60,15 @@ public class ItemToolTips {
                     Map.entry(ModItems.CARD_MOON.get(), "tooltip.apocrypha.card_moon"),
                     Map.entry(ModItems.CARD_SUN.get(), "tooltip.apocrypha.card_sun"),
 
-                    //圣遗物
+                    //神圣圣遗物
                     Map.entry(ModItems.WAFER.get(), "tooltip.apocrypha.wafer"),
                     Map.entry(ModItems.ETERNAL_HEART.get(), "tooltip.apocrypha.eternal_heart"),
                     Map.entry(ModItems.THORNS_CROWN.get(), "tooltip.apocrypha.thorns_crown"),
                     Map.entry(ModItems.MATINS.get(), "tooltip.apocrypha.matins"),
                     Map.entry(ModItems.RED_STEW.get(), "tooltip.apocrypha.red_stew"),
                     Map.entry(ModItems.HOLY_GRAIL.get(), "tooltip.apocrypha.holy_grail"),
+
+                    //血族圣遗物
                     Map.entry(ModItems.BERSERK_BLOOD_RING.get(), "tooltip.apocrypha.berserk_blood_ring")
             );
         }

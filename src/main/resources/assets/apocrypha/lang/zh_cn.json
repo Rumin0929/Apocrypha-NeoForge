@@ -31,7 +31,6 @@
   "item.apocrypha.matins": "晨祷",
   "item.apocrypha.red_stew": "红豆汤",
   "item.apocrypha.holy_grail": "圣杯",
-  "item.apocrypha.berserk_blood_ring": "血戒·狂暴",
 
   "effect.apocrypha.wafer":"圣饼",
   "effect.apocrypha.eternal_heart": "永恒之心",
@@ -39,6 +38,9 @@
   "effect.apocrypha.matins": "晨祷",
   "effect.apocrypha.red_stew": "红豆汤",
   "effect.apocrypha.holy_grail": "圣杯",
+
+  "item.apocrypha.berserk_blood_ring": "血戒·狂暴",
+
   "effect.apocrypha.berserk_blood_ring": "血戒·狂暴",
 
   "item.apocrypha.silver_pickaxe": "银镐",
@@ -160,7 +162,8 @@
   "enchantment.apocrypha.tower_upright": "塔",
 
   "itemGroup1.apocrypha":"塔罗",
-  "itemGroup2.apocrypha":"圣遗物",
+  "itemGroup2.apocrypha":"神圣圣遗物",
+  "itemGroup3.apocrypha": "血族圣遗物",
 
   "death.attack.destined_death": "命中注定的死亡",
   "death.attack.sonic_wave": "%1$s 被一道音波尖啸抹除了",

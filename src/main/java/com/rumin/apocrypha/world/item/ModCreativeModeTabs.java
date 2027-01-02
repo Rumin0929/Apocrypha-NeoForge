@@ -1,5 +1,6 @@
 package com.rumin.apocrypha.world.item;
 
+import com.mojang.serialization.Codec;
 import com.rumin.apocrypha.Apocrypha;
 import com.rumin.apocrypha.world.block.ModBlocks;
 import net.minecraft.core.registries.Registries;
@@ -146,9 +147,9 @@ public class ModCreativeModeTabs {
 
                     }).build());
 
-    //    圣遗物物品栏
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> RELIC_TAB =
-            CREATIVE_MODE_TABS.register("relic", () -> CreativeModeTab.builder()
+    //    神圣圣遗物
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> HOLY_RELIC_TAB =
+            CREATIVE_MODE_TABS.register("holy_relic_tab", () -> CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup2.apocrypha"))
                     .withTabsBefore(TAROT_TAB.getId())
                     .icon(() -> new ItemStack(ModItems.WAFER.get()))
@@ -159,9 +160,19 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.MATINS);
                         output.accept(ModItems.RED_STEW);
                         output.accept(ModItems.HOLY_GRAIL);
-                        output.accept(ModItems.BERSERK_BLOOD_RING);
 
                     }).build());
+
+    //    血族圣遗物
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> VAMPIRE_RELIC_TAB =
+            CREATIVE_MODE_TABS.register("vampire_relic_tab", () -> CreativeModeTab.builder()
+                    .title(Component.translatable("itemGroup3.apocrypha"))
+                    .withTabsBefore(HOLY_RELIC_TAB.getId())
+                    .icon(() -> new ItemStack(ModItems.BERSERK_BLOOD_RING.get()))
+                    .displayItems(((itemDisplayParameters, output) -> {
+                        output.accept(ModItems.BERSERK_BLOOD_RING);
+
+                    })).build());
 
     public static void register(IEventBus eventBus) {
         CREATIVE_MODE_TABS.register(eventBus);

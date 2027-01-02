@@ -2,8 +2,6 @@ package com.rumin.apocrypha.world.item.tarot_card;
 
 import com.rumin.apocrypha.attachment.ModAttachments;
 import com.rumin.apocrypha.toolbox.util.IrremovableEffect;
-import com.rumin.apocrypha.toolbox.functions.DoomCurse;
-import com.rumin.apocrypha.toolbox.functions.TeleportInvulnerability;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -35,9 +33,14 @@ public class FoolCardItem extends Item {
                 serverPlayer.setExperienceLevels(0);//归零经验等级
 
                 IrremovableEffect.removeAll(serverPlayer);//清除所有状态效果，无论正常情况下能否移除
-                player.setData(ModAttachments.DOOM_TIME, 0L);//清除可能的死亡诅咒标记
-                player.setData(ModAttachments.TELEPORT_INVULNERABILITY, false);//清除可能的传送无敌标记
-                player.setData(ModAttachments.REVIVES, 0);//恢复剩余复活次数
+                serverPlayer.setData(ModAttachments.DOOM_TIME, 0L);//清除可能的死亡诅咒标记
+                serverPlayer.setData(ModAttachments.TELEPORT_INVULNERABILITY, false);//清除可能的传送无敌标记
+                serverPlayer.setData(ModAttachments.REVIVES, 0);//恢复剩余复活次数
+
+                //圣遗物计数都恢复0
+                serverPlayer.setData(ModAttachments.HOLY, 0);
+                serverPlayer.setData(ModAttachments.VAMPIRE, 0);
+
                 serverPlayer.teleport(TeleportTransition.createDefault(serverPlayer, TeleportTransition.DO_NOTHING));//传送回世界出生点
             }
 

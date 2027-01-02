@@ -62,7 +62,20 @@ public final class ModAttachments {
                     () -> AttachmentType.builder(() -> 0)
                             .sync(ByteBufCodecs.INT)
                             .build());
-//    该Attachment里存的数字id用于决定额外生命动画展示的贴图，不同数字对应关系见ExtraReviveAnimationId.java
+    //    该Attachment里存的数字id用于决定额外生命动画展示的贴图，不同数字对应关系见ExtraReviveAnimationId.java
+
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> HOLY =
+            ATTACHMENT_TYPES.register("holy",
+                    () -> AttachmentType.builder(() -> 0)
+                            .sync(ByteBufCodecs.INT)
+                            .serialize(Codec.INT.fieldOf("holy"))
+                            .build());
+    public static final DeferredHolder<AttachmentType<?>, AttachmentType<Integer>> VAMPIRE =
+            ATTACHMENT_TYPES.register("vampire",
+                    () -> AttachmentType.builder(() -> 0)
+                            .sync(ByteBufCodecs.INT)
+                            .serialize(Codec.INT.fieldOf("vampire"))
+                            .build());
 
     public static void register(IEventBus bus) {
         ATTACHMENT_TYPES.register(bus);

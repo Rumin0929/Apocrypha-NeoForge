@@ -177,7 +177,7 @@ public class ModItems {
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.TAROT_CARD).useCooldown(1.0F));
 
 
-    //    圣遗物
+    //    神圣圣遗物
     public static final DeferredItem<Item> WAFER = ITEMS.registerSimpleItem("wafer",
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
                     .useCooldown(3.0F)
@@ -202,6 +202,9 @@ public class ModItems {
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
                     .useCooldown(3.0F)
                     .rarity(Rarity.EPIC));
+
+
+    //    血族圣遗物
     public static final DeferredItem<Item> BERSERK_BLOOD_RING = ITEMS.registerSimpleItem("berserk_blood_ring",
             props -> props.component(DataComponents.CONSUMABLE, ModConsumables.RELIC)
                     .useCooldown(3.0F)

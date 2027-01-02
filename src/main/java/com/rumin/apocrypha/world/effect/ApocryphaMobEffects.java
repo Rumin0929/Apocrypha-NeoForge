@@ -34,6 +34,9 @@ public class ApocryphaMobEffects {
                     addAttributeModifier(Attributes.ATTACK_DAMAGE,
                             Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.ghost"),
                             0.35, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+                    addAttributeModifier(ModAttributes.MAGIC_POWER,
+                            Identifier.fromNamespaceAndPath(Apocrypha.MOD_ID, "effect.ghost"),
+                            40, AttributeModifier.Operation.ADD_VALUE);
 
                 }
             });
@@ -91,7 +94,7 @@ public class ApocryphaMobEffects {
             });
 
 
-    //  圣遗物
+    //  神圣圣遗物
     public static final DeferredHolder<MobEffect, MobEffect> WAFER =
             EFFECTS.register("wafer", () -> new WaferEffect(MobEffectCategory.BENEFICIAL, 15526857));
     public static final DeferredHolder<MobEffect, MobEffect> ETERNAL_HEART =
@@ -137,6 +140,9 @@ public class ApocryphaMobEffects {
                             40, AttributeModifier.Operation.ADD_VALUE);
                 }
             });
+
+
+    //  血族圣遗物
     public static final DeferredHolder<MobEffect, MobEffect> BERSERK_BLOOD_RING =
             EFFECTS.register("berserk_blood_ring", () -> new BerserkBloodRingEffect(MobEffectCategory.BENEFICIAL, 7606302));
 

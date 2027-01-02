@@ -31,7 +31,6 @@
   "item.apocrypha.matins": "Matins",
   "item.apocrypha.red_stew": "Red Stew",
   "item.apocrypha.holy_grail": "Holy Grail",
-  "item.apocrypha.berserk_blood_ring": "Blood Ring: Berserk",
 
   "effect.apocrypha.wafer": "The Wafer",
   "effect.apocrypha.eternal_heart": "Heart of Eternity",
@@ -39,6 +38,9 @@
   "effect.apocrypha.matins": "Matins",
   "effect.apocrypha.red_stew": "Red Stew",
   "effect.apocrypha.holy_grail": "Holy Grail",
+
+  "item.apocrypha.berserk_blood_ring": "Blood Ring: Berserk",
+
   "effect.apocrypha.berserk_blood_ring": "Blood Ring: Berserk",
 
   "item.apocrypha.silver_pickaxe": "Silver Pickaxe",
@@ -161,7 +163,8 @@
   "enchantment.apocrypha.tower_upright": "The Tower",
 
   "itemGroup1.apocrypha": "Tarot",
-  "itemGroup2.apocrypha": "Relic",
+  "itemGroup2.apocrypha": "Relic of Holy",
+  "itemGroup3.apocrypha": "Relic of Vampire",
 
   "death.attack.destined_death": "Destined death",
   "death.attack.sonic_wave": "%1$s was obliterated by a sonically-charged shriek",
